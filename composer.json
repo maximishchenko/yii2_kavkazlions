@@ -24,7 +24,8 @@
         "yii2tech/config": "^1.0",
         "npm-asset/fancyapps--ui": "^6.1",
         "vova07/yii2-imperavi-widget": "*",
-        "npm-asset/swiper": "^14.4"
+        "npm-asset/swiper": "^14.4",
+        "kartik-v/yii2-widget-datetimepicker": "^1.5"
     },
     "require-dev": {
         "yiisoft/yii2-debug": "~2.1.0",

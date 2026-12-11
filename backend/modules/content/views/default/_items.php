@@ -110,6 +110,26 @@ use hail812\adminlte\widgets\SmallBox;
                                         'linkUrl' => Url::to(['/content/documents'])
                                     ]) ?>
                                 </div>
+                                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                    <?= SmallBox::widget([
+                                        'title' => Yii::t('app', 'CHRONICLES CATEGORIES'),
+                                        'text' => Yii::t('app', 'CHRONICLES CATEGORIES Edit'),
+                                        'icon' => 'fas fa-book',
+                                        'theme' => 'success',
+                                        'linkText' => Yii::t('app', 'GO_LINK'),
+                                        'linkUrl' => Url::to(['/content/chronicles-category'])
+                                    ]) ?>
+                                </div>
+                                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                    <?= SmallBox::widget([
+                                        'title' => Yii::t('app', 'CHRONICLES'),
+                                        'text' => Yii::t('app', 'CHRONICLES Edit'),
+                                        'icon' => 'fas fa-book',
+                                        'theme' => 'success',
+                                        'linkText' => Yii::t('app', 'GO_LINK'),
+                                        'linkUrl' => Url::to(['/content/chronicles'])
+                                    ]) ?>
+                                </div>
                             </div>
                         </div>
                     </div>

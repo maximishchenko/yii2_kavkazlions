@@ -28,7 +28,7 @@ trait FileTrait
     public function uploadFile(string $fileAttribute, string $fileField, string $uploadPath, bool $multiple = false): void
     {
         /** @var \yii\db\ActiveRecord $this */
-        if (!$multiple) {
+        if (!$multiple && !$this->$fileAttribute) {
            $this->$fileAttribute = UploadedFile::getInstance($this, $fileAttribute);
         } 
 
