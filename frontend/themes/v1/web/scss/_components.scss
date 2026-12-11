@@ -4,6 +4,30 @@
 .section-title h2 { margin: 0; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
 .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); overflow-wrap: anywhere; }
+.chronicles-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chronicles-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.chronicles-list .card-img img { object-fit: contain; }
+.chronicles-list .card-img--with-image { background: var(--surface); }
+.chronicles-list a.card-link, .chronicles-cards a.card-link { display: block; color: inherit; text-decoration: none; }
+.chronicles-list a.card-link:hover .card-body h3, .chronicles-cards a.card-link:hover .card-body h3 { color: var(--link); }
+
+.chronicles-list .card-img img, .chronicles-cards .card-img img { transition: transform .3s ease; }
+.chronicles-list a.card-link:hover .card-img img, .chronicles-cards .card:hover .card-img img { transform: scale(1.08); }
+
+.chronicle-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.chronicle-detail__image img { display: block; width: 100%; border-radius: var(--radius); }
+
+.chronicle-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0 0; }
+.chronicle-gallery__link { display: block; overflow: hidden; border-radius: 6px; }
+.chronicle-gallery__item { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; transition: transform .3s ease; }
+.chronicle-gallery__link:hover .chronicle-gallery__item { transform: scale(1.08); }
+
+.chronicle-news { margin: 32px 0 0; }
+.chronicle-news .benefits-track { --benefits-visible: 3; }
+.chronicle-news .benefits-slide { flex-basis: calc((100% - (var(--benefits-visible) - 1) * var(--benefits-gap)) / var(--benefits-visible)); }
+.chronicle-news__slide { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; }
+.chronicle-news__slide:hover .chronicle-news__name { color: var(--link); }
+.chronicle-news__name { font-weight: 600; color: var(--text); }
 .home-benefits { margin: 32px 0 40px; }
 .home-benefits .section-title { margin: 0 0 18px; }
 .benefits-slider { position: relative; min-width: 0; }

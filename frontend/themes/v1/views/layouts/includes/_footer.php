@@ -32,6 +32,11 @@ use yii\helpers\Url;
                         </a>
                     </li>
                     <li>
+                        <a href="<?= Url::toRoute('/chronicles') ?>">
+                            <?= Yii::t('app', 'Chronicles') ?>
+                        </a>
+                    </li>
+                    <li>
                         <a href="<?= Url::toRoute('/sponsors') ?>">
                             <?= Yii::t('app', 'Sponsors') ?>
                         </a>

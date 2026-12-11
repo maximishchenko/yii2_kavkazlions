@@ -643,6 +643,88 @@ main {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   overflow-wrap: anywhere;
 }
+.chronicles-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.chronicles-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.chronicles-list .card-img img {
+  object-fit: contain;
+}
+.chronicles-list .card-img--with-image {
+  background: var(--surface);
+}
+.chronicles-list a.card-link, .chronicles-cards a.card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.chronicles-list a.card-link:hover .card-body h3, .chronicles-cards a.card-link:hover .card-body h3 {
+  color: var(--link);
+}
+.chronicles-list .card-img img, .chronicles-cards .card-img img {
+  transition: transform 0.3s ease;
+}
+.chronicles-list a.card-link:hover .card-img img, .chronicles-cards .card:hover .card-img img {
+  transform: scale(1.08);
+}
+.chronicle-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.chronicle-detail__image img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+}
+.chronicle-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 24px 0 0;
+}
+.chronicle-gallery__link {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.chronicle-gallery__item {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.3333333333;
+  object-fit: cover;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+}
+.chronicle-gallery__link:hover .chronicle-gallery__item {
+  transform: scale(1.08);
+}
+.chronicle-news {
+  margin: 32px 0 0;
+}
+.chronicle-news .benefits-track {
+  --benefits-visible: 3;
+}
+.chronicle-news .benefits-slide {
+  flex-basis: calc((100% - (var(--benefits-visible) - 1) * var(--benefits-gap)) / var(--benefits-visible));
+}
+.chronicle-news__slide {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.chronicle-news__slide:hover .chronicle-news__name {
+  color: var(--link);
+}
+.chronicle-news__name {
+  font-weight: 600;
+  color: var(--text);
+}
 .home-benefits {
   margin: 32px 0 40px;
 }
@@ -1591,13 +1673,16 @@ table.data th {
 }
 @media (max-width: 900px) {
   /* текст подписи не заходит под плавающие кнопки */
-  .cards-4, .partner-services-list {
+  .cards-4, .partner-services-list, .chronicles-list, .chronicles-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .benefits-track {
+    --benefits-visible: 2;
+  }
+  .chronicle-news .benefits-track {
     --benefits-visible: 2;
   }
   .benefits-slide {
@@ -1618,12 +1703,21 @@ table.data th {
 }
 @media (max-width: 760px) {
   /* на телефоне места хватает: прежние размеры пунктов и контактов */
-  .cards-4, .partner-services-list {
+  .cards-4, .partner-services-list, .chronicles-list, .chronicles-cards {
     grid-template-columns: 1fr;
+  }
+  .chronicle-detail {
+    grid-template-columns: 1fr;
+  }
+  .chronicle-gallery {
+    grid-template-columns: repeat(2, 1fr);
   }
   .benefits-track {
     --benefits-visible: 1;
     --benefits-peek: clamp(28px, 10vw, 44px);
+  }
+  .chronicle-news .benefits-track {
+    --benefits-visible: 1;
   }
   .benefits-slide {
     flex-basis: calc(100% - var(--benefits-gap) - var(--benefits-peek));

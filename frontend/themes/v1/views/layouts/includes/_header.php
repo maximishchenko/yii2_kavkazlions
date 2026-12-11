@@ -25,23 +25,11 @@ use yii\helpers\Url;
                         <?= Yii::t('app', 'History') ?>
                     </a>
                 </li>
-                <!-- <li class="has-sub">
-                    <a href="/khronika/">
-                        Хроника событий
+                <li>
+                    <a href="<?= Url::toRoute('/chronicles') ?>">
+                        <?= Yii::t('app', 'Chronicles') ?>
                     </a>
-                    <ul>
-                        <li>
-                            <a href="/khronika/karate/">
-                                Всестилевое каратэ
-                            </a>
-                        </li>
-                        <li>
-                            <a href="/khronika/kikboksing/">
-                                Кикбоксинг
-                            </a>
-                        </li>
-                    </ul>
-                </li> -->
+                </li>
                 <li class="has-sub">
                     <a href="javascript::void(0);">
                         <?= Yii::t('app', 'Sponsors') ?>
