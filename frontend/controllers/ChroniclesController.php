@@ -51,7 +51,7 @@ final class ChroniclesController extends BaseController
         $category = $this->findCategory($slug);
 
         $query = Chronicles::find()
-            ->where(['category_id' => $category->id])
+            ->andWhere(['category_id' => $category->id])
             ->andWhere('YEAR(FROM_UNIXTIME(published_at)) = :year', ['year' => $year])
             ->orderBy(['published_at' => SORT_DESC]);
 
@@ -75,7 +75,7 @@ final class ChroniclesController extends BaseController
         $category = $this->findCategory($slug);
 
         $model = Chronicles::find()
-            ->where(['category_id' => $category->id, 'slug' => $chronicleSlug])
+            ->andWhere(['category_id' => $category->id, 'slug' => $chronicleSlug])
             ->one();
 
         if ($model === null) {
@@ -83,7 +83,7 @@ final class ChroniclesController extends BaseController
         }
 
         $latest = Chronicles::find()
-            ->where(['!=', 'id', $model->id])
+            ->andWhere(['!=', 'id', $model->id])
             ->orderBy(['published_at' => SORT_DESC])
             ->limit(6)
             ->all();
@@ -101,7 +101,7 @@ final class ChroniclesController extends BaseController
     private function findCategory(string $slug): ChroniclesCategory
     {
         $category = ChroniclesCategory::find()
-            ->where(['slug' => $slug])
+            ->andWhere(['slug' => $slug])
             ->one();
 
         if ($category === null) {
