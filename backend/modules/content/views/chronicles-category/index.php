@@ -7,6 +7,7 @@ use backend\widgets\SetColumn;
 use common\models\Status;
 use yii\grid\GridView;
 use yii\helpers\ArrayHelper;
+use yii\widgets\LinkPager;
 
 /** @var yii\web\View $this */
 /** @var backend\modules\content\models\search\ChroniclesCategorySearch $searchModel */
@@ -25,6 +26,9 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
+        'pager' => [
+            'class' => LinkPager::class
+        ],
         'columns' => [
             ['class' => 'yii\grid\SerialColumn'],
 
