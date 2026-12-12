@@ -129,6 +129,7 @@ return [
     'Chronicle Category Image Hint' => 'Изображение категории хроники событий',
     'Chronicles' => 'Хроника событий',
     'Chronicle Name' => 'Наименование',
+    'Chronicle Name Unique In Year' => 'Запись с таким наименованием уже существует в выбранном году публикации',
     'Chronicle Name Hint' => 'Наименование события хроники',
     'Chronicle Category' => 'Категория хроники',
     'Chronicle Category Hint' => 'Связь с категорией хроники событий',

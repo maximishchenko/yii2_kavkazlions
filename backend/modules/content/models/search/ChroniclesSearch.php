@@ -67,22 +67,22 @@ final class ChroniclesSearch extends Chronicles
         }
 
         $query->andFilterWhere([
-            'id' => $this->id,
-            'category_id' => $this->category_id,
-            'sort' => $this->sort,
-            'status' => $this->status,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
-            'created_by' => $this->created_by,
-            'updated_by' => $this->updated_by,
+            'chronicles.id' => $this->id,
+            'chronicles.category_id' => $this->category_id,
+            'chronicles.sort' => $this->sort,
+            'chronicles.status' => $this->status,
+            'chronicles.created_at' => $this->created_at,
+            'chronicles.updated_at' => $this->updated_at,
+            'chronicles.created_by' => $this->created_by,
+            'chronicles.updated_by' => $this->updated_by,
         ]);
 
-        $query->andFilterWhere(['like', 'name', $this->name])
-            ->andFilterWhere(['like', 'slug', $this->slug])
-            ->andFilterWhere(['like', 'image', $this->image])
-            ->andFilterWhere(['like', 'comment', $this->comment])
-            ->andFilterWhere(['like', 'description', $this->description])
-            ->andFilterWhere(['YEAR(FROM_UNIXTIME(published_at))' => $this->published_year]);
+        $query->andFilterWhere(['like', 'chronicles.name', $this->name])
+            ->andFilterWhere(['like', 'chronicles.slug', $this->slug])
+            ->andFilterWhere(['like', 'chronicles.image', $this->image])
+            ->andFilterWhere(['like', 'chronicles.comment', $this->comment])
+            ->andFilterWhere(['like', 'chronicles.description', $this->description])
+            ->andFilterWhere(['YEAR(FROM_UNIXTIME(chronicles.published_at))' => $this->published_year]);
 
         return $dataProvider;
     }

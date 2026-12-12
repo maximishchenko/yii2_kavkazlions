@@ -36,13 +36,39 @@ class Chronicles extends CommonChronicles
     {
         return ArrayHelper::merge(parent::rules(), [
             [['name', 'category_id'], 'required'],
-            [['name'], 'unique'],
+            [['name'], 'validateNameUniqueInYear'],
             [['mediaFiles'], 'safe'],
             ['status', 'in', 'range' => array_keys(Status::getStatusesArray())],
             [['sort'], 'default', 'value'=> Sort::DEFAULT_SORT_VALUE->value],
             [['status'], 'default', 'value'=> Status::STATUS_BLOCKED->value],
             [['imageFile'], 'image', 'skipOnEmpty' => true, 'extensions' => 'webp png jpg jpeg', 'maxSize' => 2 * 1024 * 1024],
         ]);
+    }
+
+    /**
+     * Проверка уникальности названия в пределах года публикации.
+     */
+    public function validateNameUniqueInYear(string $attribute): void
+    {
+        if ($this->hasErrors('name') || $this->hasErrors('published_at')) {
+            return;
+        }
+
+        $query = self::find()->andWhere(['name' => $this->$attribute]);
+
+        if (!empty($this->published_at)) {
+            $query->andWhere('YEAR(FROM_UNIXTIME(published_at)) = :year', [':year' => date('Y', (int) $this->published_at)]);
+        } else {
+            $query->andWhere(['published_at' => null]);
+        }
+
+        if (!$this->isNewRecord) {
+            $query->andWhere(['!=', 'id', $this->id]);
+        }
+
+        if ($query->exists()) {
+            $this->addError($attribute, Yii::t('app', 'Chronicle Name Unique In Year'));
+        }
     }
 
     public function attributeLabels(): array
