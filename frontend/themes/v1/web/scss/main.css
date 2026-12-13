@@ -650,7 +650,24 @@ main {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .chronicles-cards {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.chronicles-year-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+.chronicles-year-head .page-title {
+  margin-bottom: 0;
+}
+.chronicles-year-head .sidebar {
+  flex: 0 1 300px;
+  width: 100%;
+}
+.chronicles-year-head .sidebar .box {
+  margin-bottom: 0;
 }
 .chronicles-list .card-img img {
   object-fit: contain;
@@ -1798,6 +1815,14 @@ table.data th {
   }
   .chronicle-detail {
     grid-template-columns: 1fr;
+  }
+  .chronicles-year-head {
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .chronicles-year-head .sidebar {
+    flex-basis: auto;
   }
   .chronicle-gallery {
     grid-template-columns: repeat(2, 1fr);

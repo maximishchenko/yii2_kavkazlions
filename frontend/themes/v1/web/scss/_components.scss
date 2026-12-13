@@ -5,7 +5,11 @@
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
 .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); overflow-wrap: anywhere; }
 .chronicles-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.chronicles-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.chronicles-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.chronicles-year-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; margin-bottom: 24px; }
+.chronicles-year-head .page-title { margin-bottom: 0; }
+.chronicles-year-head .sidebar { flex: 0 1 300px; width: 100%; }
+.chronicles-year-head .sidebar .box { margin-bottom: 0; }
 .chronicles-list .card-img img { object-fit: contain; }
 .chronicles-list .card-img--with-image { background: var(--surface); }
 .chronicles-list a.card-link, .chronicles-cards a.card-link { display: block; color: inherit; text-decoration: none; }

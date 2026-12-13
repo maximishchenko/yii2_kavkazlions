@@ -42,6 +42,8 @@
 @media (max-width: 760px) {
   .cards-4, .partner-services-list, .chronicles-list, .chronicles-cards { grid-template-columns: 1fr; }
   .chronicle-detail { grid-template-columns: 1fr; }
+  .chronicles-year-head { flex-direction: column; gap: 16px; margin-bottom: 20px; }
+  .chronicles-year-head .sidebar { flex-basis: auto; }
   .chronicle-gallery { grid-template-columns: repeat(2, 1fr); }
   .benefits-track { --benefits-visible: 1; --benefits-peek: clamp(28px, 10vw, 44px); }
   .chronicle-news .benefits-track { --benefits-visible: 1; }
