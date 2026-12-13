@@ -3,6 +3,7 @@
 /** @var yii\web\View $this */
 /** @var frontend\models\Advantages[] $advantages */
 /** @var frontend\models\ChroniclesCategory[] $categories */
+/** @var frontend\models\Contacts[] $contacts */
 
 use frontend\assets\SwiperAsset;
 use yii\helpers\Html;
@@ -155,5 +156,26 @@ document.querySelectorAll('.chronicles-main-slider').forEach(function (el) {
 });
 JS, \yii\web\View::POS_END);
         ?>
+
+        <?php
+        $mapPoints = [];
+        foreach ($contacts as $contact) {
+            if (!is_numeric($contact->latitude) || !is_numeric($contact->longitude)) {
+                continue;
+            }
+
+            $mapPoints[] = [
+                'latitude' => (float) $contact->latitude,
+                'longitude' => (float) $contact->longitude,
+                'name' => $contact->name,
+                'address' => $contact->address,
+                'phone' => $contact->phone,
+                'email' => $contact->email,
+            ];
+        }
+        ?>
+        <div class="map-ph" data-maps-api-key="<?= Yii::$app->configManager->getItemValue('mapApiKey') ?>" data-points="<?= Html::encode(\yii\helpers\Json::encode($mapPoints)) ?>">
+            <?= Yii::t('app', 'Map was here') ?>
+        </div>
     <?php endif; ?>
 </div>

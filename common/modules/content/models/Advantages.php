@@ -62,7 +62,6 @@ abstract class Advantages extends BaseSluggableCrudModel
     {
         return [
             'id' => Yii::t('app', 'ID Hint'),
-            'name' => Yii::t('app', 'Name Hint'),
             'image' => Yii::t('app', 'Image Hint'),
             'slug' => Yii::t('app', 'Slug Hint'),
             'sort' => Yii::t('app', 'Sort Hint'),

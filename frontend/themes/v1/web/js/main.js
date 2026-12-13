@@ -305,7 +305,7 @@
           }));
         });
         if (points.length > 1) {
-          map.setBounds(map.geoObjects.getBounds(), {checkZoomRange: true});
+          map.setBounds(map.geoObjects.getBounds(), {checkZoomRange: true, zoomMargin: 60});
         }
       });
     };
