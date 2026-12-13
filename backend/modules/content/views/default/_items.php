@@ -130,6 +130,16 @@ use hail812\adminlte\widgets\SmallBox;
                                         'linkUrl' => Url::to(['/content/chronicles'])
                                     ]) ?>
                                 </div>
+                                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                    <?= SmallBox::widget([
+                                        'title' => Yii::t('app', 'ADVANTAGES'),
+                                        'text' => Yii::t('app', 'ADVANTAGES Edit'),
+                                        'icon' => 'fas fa-book',
+                                        'theme' => 'success',
+                                        'linkText' => Yii::t('app', 'GO_LINK'),
+                                        'linkUrl' => Url::to(['/content/advantages'])
+                                    ]) ?>
+                                </div>
                             </div>
                         </div>
                     </div>

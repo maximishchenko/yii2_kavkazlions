@@ -42,4 +42,8 @@ return [
     'Documents' => 'Документация',
     'Attachments' => 'Вложения',
     'Briefly About The Main' => 'Коротко о главном',
+    'Our Advantages' => 'Наши преимущества',
+    'School Advantages' => 'Преимущества школы',
+    'Previous Advantage' => 'Предыдущее преимущество',
+    'Next Advantage' => 'Следующее преимущество',
 ];

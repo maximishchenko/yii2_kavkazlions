@@ -37,7 +37,7 @@
 .benefits-slider.is-dragging .benefits-track { cursor: grabbing; }
 .benefits-slide img { -webkit-user-drag: none; }
 .benefits-slide { flex: 0 0 calc((100% - 48px) / 4); min-width: 0; overflow-wrap: anywhere; }
-.benefits-slide .card-img { flex: none; }
+.benefits-slide .card-img { flex: none; aspect-ratio: 1 / 1; }
 .benefits-controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 .benefits-btn { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text); font-size: 1.5rem; line-height: 1; cursor: pointer; }
 .benefits-btn:hover:not(:disabled) { background: var(--brand); }

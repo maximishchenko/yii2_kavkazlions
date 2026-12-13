@@ -768,6 +768,7 @@ main {
 }
 .benefits-slide .card-img {
   flex: none;
+  aspect-ratio: 1;
 }
 .benefits-controls {
   display: flex;

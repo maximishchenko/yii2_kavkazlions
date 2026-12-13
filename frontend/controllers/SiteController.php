@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace frontend\controllers;
 
 use frontend\controllers\BaseController;
+use frontend\models\Advantages;
 use frontend\models\ChroniclesCategory;
 use yii\web\ErrorAction;
 
@@ -21,6 +22,10 @@ final class SiteController extends BaseController
 
     public function actionIndex(): string
     {
+        $advantages = Advantages::find()
+            ->orderBy(['sort' => SORT_ASC])
+            ->all();
+
         $categories = ChroniclesCategory::find()
             ->orderBy(['sort' => SORT_ASC])
             ->with([
@@ -32,6 +37,7 @@ final class SiteController extends BaseController
             ->all();
 
         return $this->render('index', [
+            'advantages' => $advantages,
             'categories' => $categories,
         ]);
     }

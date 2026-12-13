@@ -143,4 +143,11 @@ return [
     'Chronicle Published At' => 'Дата публикации',
     'Chronicle Published At Hint' => 'Задать собственную дату публикации',
     'Published Year' => 'Год',
+    'ADVANTAGES' => 'Преимущества',
+    'Advantages' => 'Преимущества',
+    'ADVANTAGES Edit' => 'Наполнение раздела "Преимущества"',
+    'Advantages Name' => 'Наименование',
+    'Advantages Name Hint' => 'Текст наименования преимущества',
+    'Advantages Image' => 'Изображение',
+    'Advantages Image Hint' => 'Изображение преимущества, отображаемое на сайте',
 ];
