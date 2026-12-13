@@ -66,13 +66,20 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
 
             <?php foreach ($categories as $category): ?>
                 <div class="chronicles-main-block">
-                    <h3 class="chronicles-main-block__title">
-                        <?= Html::a(Html::encode($category->name), ['/chronicles/view', 'slug' => $category->slug]) ?>
-                    </h3>
+                    <div class="chronicles-main-block__head">
+                        <h3 class="chronicles-main-block__title">
+                            <?= Html::a(Html::encode($category->name), ['/chronicles/view', 'slug' => $category->slug]) ?>
+                        </h3>
+                        <?= Html::a(
+                            Yii::t('app', 'All Events') . ' →',
+                            ['/chronicles/view', 'slug' => $category->slug],
+                            ['class' => 'chronicles-main-block__more']
+                        ) ?>
+                    </div>
 
                     <div class="swiper chronicles-main-slider">
                         <div class="swiper-wrapper">
-                            <?php foreach ($category->chronicles as $chronicle): ?>
+                            <?php foreach (array_slice($category->chronicles, 0, 10) as $chronicle): ?>
                                 <div class="swiper-slide">
                                     <?php
                                     $imageContent = '';
@@ -117,12 +124,13 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
                                 </div>
                             <?php endforeach; ?>
                         </div>
-                        <?php if (count($category->chronicles) > 1): ?>
-                            <div class="swiper-pagination"></div>
-                            <div class="swiper-button-prev"></div>
-                            <div class="swiper-button-next"></div>
-                        <?php endif; ?>
                     </div>
+                    <?php if (count($category->chronicles) > 1): ?>
+                        <div class="chronicles-main-controls">
+                            <button type="button" class="benefits-btn swiper-button-prev" aria-label="<?= Yii::t('app', 'Previous Advantage') ?>">‹</button>
+                            <button type="button" class="benefits-btn swiper-button-next" aria-label="<?= Yii::t('app', 'Next Advantage') ?>">›</button>
+                        </div>
+                    <?php endif; ?>
                 </div>
             <?php endforeach; ?>
         </section>
@@ -138,10 +146,6 @@ document.querySelectorAll('.chronicles-main-slider').forEach(function (el) {
             640: { slidesPerView: 2.2 },
             1024: { slidesPerView: 3.3 },
             1280: { slidesPerView: 4.3 },
-        },
-        pagination: {
-            el: el.querySelector('.swiper-pagination'),
-            clickable: true,
         },
         navigation: {
             nextEl: el.querySelector('.swiper-button-next'),

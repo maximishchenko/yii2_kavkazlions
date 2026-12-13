@@ -1238,6 +1238,25 @@ main {
 .chronicles-main-block {
   margin-bottom: 32px;
 }
+.chronicles-main-block__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.chronicles-main-block__head .chronicles-main-block__title {
+  margin: 0;
+}
+.chronicles-main-block__more {
+  flex: none;
+  color: var(--link);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.chronicles-main-block__more:hover {
+  text-decoration: underline;
+}
 .chronicles-main-block__title {
   margin: 0 0 14px;
   font-size: 1.15rem;

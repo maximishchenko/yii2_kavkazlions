@@ -46,4 +46,5 @@ return [
     'School Advantages' => 'Преимущества школы',
     'Previous Advantage' => 'Предыдущее преимущество',
     'Next Advantage' => 'Следующее преимущество',
+    'All Events' => 'Все события',
 ];
