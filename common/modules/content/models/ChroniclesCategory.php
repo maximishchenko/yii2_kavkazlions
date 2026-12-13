@@ -14,6 +14,7 @@ use Yii;
  * @property string $name
  * @property string|null $image
  * @property string|null $parallax_image
+ * @property string|null $parallax_text
  * @property string|null $slug
  * @property int|null $sort
  * @property int|null $status
@@ -40,7 +41,7 @@ abstract class ChroniclesCategory extends BaseSluggableCrudModel
             [['image', 'slug', 'sort', 'status', 'comment', 'description', 'created_at', 'updated_at', 'created_by', 'updated_by'], 'default', 'value' => null],
             [['name'], 'required'],
             [['sort', 'status', 'created_at', 'updated_at', 'created_by', 'updated_by'], 'integer'],
-            [['comment', 'description'], 'string'],
+            [['comment', 'description', 'parallax_text'], 'string'],
             [['name', 'image', 'parallax_image', 'slug'], 'string', 'max' => 255],
         ];
     }
@@ -52,6 +53,7 @@ abstract class ChroniclesCategory extends BaseSluggableCrudModel
             'name' => Yii::t('app', 'Name'),
             'image' => Yii::t('app', 'Image'),
             'parallax_image' => Yii::t('app', 'Image'),
+            'parallax_text' => Yii::t('app', 'Parallax Text'),
             'slug' => Yii::t('app', 'Slug'),
             'sort' => Yii::t('app', 'Sort'),
             'status' => Yii::t('app', 'Status'),
@@ -71,6 +73,7 @@ abstract class ChroniclesCategory extends BaseSluggableCrudModel
             'name' => Yii::t('app', 'Name Hint'),
             'image' => Yii::t('app', 'Image Hint'),
             'parallax_image' => Yii::t('app', 'Parallax Image Hint'),
+            'parallax_text' => Yii::t('app', 'Parallax Text Hint'),
             'slug' => Yii::t('app', 'Slug Hint'),
             'sort' => Yii::t('app', 'Sort Hint'),
             'status' => Yii::t('app', 'Status Hint'),

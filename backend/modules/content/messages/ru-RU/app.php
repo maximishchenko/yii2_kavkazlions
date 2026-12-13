@@ -152,4 +152,6 @@ return [
     'Advantages Image Hint' => 'Изображение преимущества, отображаемое на сайте',
     'Chronicle Category Parallax Image' => 'Изображение parallax',
     'Chronicle Category Parallax Image Hint' => 'Загрузка изображения секции parallax',
+    'Parallax Text' => 'Текст parallax',
+    'Parallax Text Hint' => 'Текст секции parallax',
 ];

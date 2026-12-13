@@ -10,6 +10,7 @@ use yii\helpers\Url;
     <?= $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
 
     <?= $form->field($model, 'sort')->textInput(['maxlength' => true, 'type' => 'number']) ?>
+    <?= $form->field($model, 'parallax_text')->textarea(['rows' => 6]) ?>
     <?= $form->field($model, 'status')->checkbox() ?>
 </div>
 <div class="col-md-6">

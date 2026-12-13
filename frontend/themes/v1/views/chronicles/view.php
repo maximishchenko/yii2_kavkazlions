@@ -16,8 +16,11 @@ $this->params['breadcrumbs'][] = $category->name;
 </h1>
 
 <?php if ($parallaxImageUrl = $category->getParallaxImageUrl()): ?>
-    <section class="home-parallax" style="background-image: url('<?= Html::encode($parallaxImageUrl) ?>')" aria-hidden="true">
+    <section class="home-parallax chronicle-category-parallax" style="background-image: url('<?= Html::encode($parallaxImageUrl) ?>')">
         <div class="home-parallax-overlay"></div>
+        <?php if ($category->parallax_text): ?>
+            <div class="home-parallax-content prose"><?= Html::decode($category->parallax_text) ?></div>
+        <?php endif; ?>
     </section>
 <?php endif; ?>
 
@@ -46,7 +49,10 @@ $this->params['breadcrumbs'][] = $category->name;
 </div>
 
 <?php if ($parallaxImageUrl): ?>
-    <section class="home-parallax" style="background-image: url('<?= Html::encode($parallaxImageUrl) ?>')" aria-hidden="true">
+    <section class="home-parallax chronicle-category-parallax" style="background-image: url('<?= Html::encode($parallaxImageUrl) ?>')">
         <div class="home-parallax-overlay"></div>
+        <?php if ($category->parallax_text): ?>
+            <div class="home-parallax-content prose"><?= Html::decode($category->parallax_text) ?></div>
+        <?php endif; ?>
     </section>
 <?php endif; ?>

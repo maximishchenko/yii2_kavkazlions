@@ -137,6 +137,10 @@
   padding: 40px var(--gutter);
   max-width: 860px;
 }
+.chronicle-category-parallax .home-parallax-content {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.5;
+}
 .home-parallax-title {
   font-size: clamp(1.4rem, 3.2vw, 2.2rem);
   font-weight: 800;
