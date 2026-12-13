@@ -45,6 +45,10 @@ $this->params['breadcrumbs'][] = $model->name;
     </div>
 </div>
 
+    </div>
+    <?= $this->render('_sidebar', ['categories' => $categories, 'category' => $category]) ?>
+</div>
+
 <?php if ($model->chroniclesMedia): ?>
     <div class="chronicle-gallery">
         <?php foreach ($model->chroniclesMedia as $media): ?>
@@ -67,10 +71,6 @@ $this->params['breadcrumbs'][] = $model->name;
         <?php endforeach; ?>
     </div>
 <?php endif; ?>
-
-    </div>
-    <?= $this->render('_sidebar', ['categories' => $categories, 'category' => $category]) ?>
-</div>
 
 <?php if ($latest): ?>
     <section class="chronicle-news benefits-slider" data-benefits-slider>
