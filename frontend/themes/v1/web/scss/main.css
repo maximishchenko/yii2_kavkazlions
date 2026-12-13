@@ -1061,7 +1061,9 @@ main {
 .pagination {
   display: flex;
   gap: 6px;
-  margin-top: 24px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
   flex-wrap: wrap;
 }
 .pagination a, .pagination span {
@@ -1072,7 +1074,7 @@ main {
   background: var(--surface);
   text-decoration: none;
 }
-.pagination .current {
+.pagination .active, .pagination .active a {
   background: var(--brand);
   color: #fff;
   border-color: var(--brand);

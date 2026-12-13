@@ -6,6 +6,7 @@
 /** @var int $year */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
+use yii\widgets\LinkPager;
 use yii\widgets\ListView;
 
 $this->title = Yii::t('app', 'Chronicle Category Title {name}', ['name' => $category->name]) . ' — ' . Yii::t('app', 'Archive {year}', ['year' => $year]);
@@ -22,11 +23,12 @@ $this->params['breadcrumbs'][] = (string) $year;
         <?= ListView::widget([
             'dataProvider' => $dataProvider,
             'itemView' => '_chronicle',
-            'layout' => "{items}\n{pager}",
+            'layout' => '{items}',
             'options' => ['tag' => 'div', 'class' => 'cards chronicles-cards'],
             'itemOptions' => ['tag' => 'article', 'class' => 'card'],
             'emptyText' => '',
         ]) ?>
+        <?= LinkPager::widget(['pagination' => $dataProvider->getPagination()]) ?>
     </div>
     <?= $this->render('_sidebar', ['categories' => $categories, 'category' => $category]) ?>
 </div>

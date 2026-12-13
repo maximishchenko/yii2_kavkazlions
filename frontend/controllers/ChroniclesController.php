@@ -58,6 +58,7 @@ final class ChroniclesController extends BaseController
         $dataProvider = new \yii\data\ActiveDataProvider([
             'query' => $query,
             'sort' => false,
+            'pagination' => ['pageSize' => 21],
         ]);
 
         $categories = ChroniclesCategory::find()->all();

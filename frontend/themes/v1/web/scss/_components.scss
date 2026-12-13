@@ -188,9 +188,9 @@
 .year-grid a { color: var(--text); display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; text-align: center; text-decoration: none; font-weight: 600; }
 .year-grid a:hover { background: var(--brand); color: #fff; }
 
-.pagination { display: flex; gap: 6px; margin-top: 24px; flex-wrap: wrap; }
+.pagination { display: flex; gap: 6px; margin: 24px 0 0; padding: 0; list-style: none; flex-wrap: wrap; }
 .pagination a, .pagination span { color: var(--text); padding: 6px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); text-decoration: none; }
-.pagination .current { background: var(--brand); color: #fff; border-color: var(--brand); }
+.pagination .active, .pagination .active a { background: var(--brand); color: #fff; border-color: var(--brand); }
 
 /* people */
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
