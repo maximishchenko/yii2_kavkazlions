@@ -26,6 +26,11 @@ class ChroniclesCategory extends CommonChroniclesCategory
         return $this->image ? '/' . self::UPLOAD_PATH . $this->image : null;
     }
 
+    public function getParallaxImageUrl(): ?string
+    {
+        return $this->parallax_image ? '/' . self::UPLOAD_PATH . $this->parallax_image : null;
+    }
+
     public function getImageWebpUrl(): ?string
     {
         if (!$this->image) {

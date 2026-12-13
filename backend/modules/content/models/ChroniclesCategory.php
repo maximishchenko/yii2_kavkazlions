@@ -18,6 +18,13 @@ class ChroniclesCategory extends CommonChroniclesCategory
     use FileTrait;
     
     /**
+     * Объект изображения parallax для загрузки.
+     *
+     * @var mixed | null $parallaxImageFile
+     */
+    public $parallaxImageFile = null;
+    
+    /**
      * Объект изображения логотипа для загрузки.
      *
      * @var mixed | null $imageFile
@@ -33,6 +40,7 @@ class ChroniclesCategory extends CommonChroniclesCategory
             [['sort'], 'default', 'value'=> Sort::DEFAULT_SORT_VALUE->value],
             [['status'], 'default', 'value'=> Status::STATUS_BLOCKED->value],
             [['imageFile'], 'image', 'skipOnEmpty' => true, 'extensions' => 'webp png jpg jpeg', 'maxSize' => 2 * 1024 * 1024],
+            [['parallaxImageFile'], 'image', 'skipOnEmpty' => true, 'extensions' => 'webp png jpg jpeg', 'maxSize' => 2 * 1024 * 1024],
         ]);
     }
 
@@ -42,6 +50,7 @@ class ChroniclesCategory extends CommonChroniclesCategory
             'name' => Yii::t('app', 'Chronicle Category Name'),
             'description' => Yii::t('app', 'Chronicle Category Description'),
             'imageFile' => Yii::t('app', 'Chronicle Category Image'),
+            'parallaxImageFile' => Yii::t('app', 'Chronicle Category Parallax Image'),
         ]);
     }
 
@@ -51,6 +60,7 @@ class ChroniclesCategory extends CommonChroniclesCategory
             'name' => Yii::t('app', 'Chronicle Category Name Hint'),
             'description' => Yii::t('app', 'Chronicle Category Description Hint'),
             'imageFile' => Yii::t('app', 'Chronicle Category Image Hint'),
+            'parallaxImageFile' => Yii::t('app', 'Chronicle Category Parallax Image Hint'),
         ]);
     }
 
@@ -73,6 +83,7 @@ class ChroniclesCategory extends CommonChroniclesCategory
 
                     if ($this->validate()) {
                         $this->uploadFile('imageFile', 'image', self::UPLOAD_PATH);
+                        $this->uploadFile('parallaxImageFile', 'parallax_image', self::UPLOAD_PATH);
                     } else {
                         foreach ($this->getErrors() as $key => $value) {
                             Yii::debug($key.': '.$value[0]);
@@ -92,6 +103,7 @@ class ChroniclesCategory extends CommonChroniclesCategory
                 return false;
             } else {
                 $this->deleteSingleFile('image', self::UPLOAD_PATH);
+                $this->deleteSingleFile('parallax_image', self::UPLOAD_PATH);
                 return true;
             }
         } else {

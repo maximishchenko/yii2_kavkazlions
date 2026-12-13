@@ -15,6 +15,12 @@ $this->params['breadcrumbs'][] = $category->name;
     <?= $this->title ?>
 </h1>
 
+<?php if ($parallaxImageUrl = $category->getParallaxImageUrl()): ?>
+    <section class="home-parallax" style="background-image: url('<?= Html::encode($parallaxImageUrl) ?>')" aria-hidden="true">
+        <div class="home-parallax-overlay"></div>
+    </section>
+<?php endif; ?>
+
 <div class="layout">
     <div class="content">
         <h2><?= Yii::t('app', 'Archives By Year') ?></h2>
@@ -38,3 +44,9 @@ $this->params['breadcrumbs'][] = $category->name;
     </div>
     <?= $this->render('_sidebar', ['categories' => $categories, 'category' => $category]) ?>
 </div>
+
+<?php if ($parallaxImageUrl): ?>
+    <section class="home-parallax" style="background-image: url('<?= Html::encode($parallaxImageUrl) ?>')" aria-hidden="true">
+        <div class="home-parallax-overlay"></div>
+    </section>
+<?php endif; ?>

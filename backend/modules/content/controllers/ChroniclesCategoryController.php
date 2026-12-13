@@ -14,6 +14,7 @@ final class ChroniclesCategoryController extends BaseCrudController
 {
     const VERBS_ACTIONS = [
         'delete-image' => ['POST'],
+        'delete-parallax-image' => ['POST'],
     ];
 
     public function actionIndex(): string
@@ -85,6 +86,24 @@ final class ChroniclesCategoryController extends BaseCrudController
         $file = $model->getPath(ChroniclesCategory::UPLOAD_PATH, $model->image);
         $model->removeSingleFileIfExist($file);
         $model->image = null;
+        $model->save();
+        Yii::$app->session->setFlash('danger', 'Запись удалена!');
+        return $this->redirect(Yii::$app->request->referrer);
+    }
+    
+    /**
+     * Удаление единственного изображения
+     *
+     * @param int $id ID записи в которой удаляется изображение
+     * @return Response
+     */
+    public function actionDeleteParallaxImage(int $id): Response
+    {
+        /** @var ChroniclesCategory $model */
+        $model = $this->findModel($id);
+        $file = $model->getPath(ChroniclesCategory::UPLOAD_PATH, $model->parallax_image);
+        $model->removeSingleFileIfExist($file);
+        $model->parallax_image = null;
         $model->save();
         Yii::$app->session->setFlash('danger', 'Запись удалена!');
         return $this->redirect(Yii::$app->request->referrer);
