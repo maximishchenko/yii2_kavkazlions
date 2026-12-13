@@ -706,8 +706,7 @@ main {
   transform: scale(1.08);
 }
 .chronicle-news {
-  width: calc(100% + 2 * var(--gutter));
-  margin: 32px calc(-1 * var(--gutter)) 0;
+  margin: 32px 0 0;
 }
 .chronicle-news .benefits-track {
   --benefits-visible: 3;
@@ -1811,6 +1810,9 @@ table.data th {
     --benefits-visible: 1;
   }
   .benefits-slide {
+    flex-basis: calc(100% - var(--benefits-gap) - var(--benefits-peek));
+  }
+  .chronicle-news .benefits-slide {
     flex-basis: calc(100% - var(--benefits-gap) - var(--benefits-peek));
   }
   .benefits-track::after {

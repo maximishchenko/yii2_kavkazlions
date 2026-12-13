@@ -22,7 +22,7 @@
 .chronicle-gallery__item { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; transition: transform .3s ease; }
 .chronicle-gallery__link:hover .chronicle-gallery__item { transform: scale(1.08); }
 
-.chronicle-news { width: calc(100% + 2 * var(--gutter)); margin: 32px calc(-1 * var(--gutter)) 0; }
+.chronicle-news { margin: 32px 0 0; }
 .chronicle-news .benefits-track { --benefits-visible: 3; }
 .chronicle-news .benefits-slide { flex-basis: calc((100% - (var(--benefits-visible) - 1) * var(--benefits-gap)) / var(--benefits-visible)); }
 .chronicle-news__slide { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; }

@@ -46,6 +46,7 @@
   .benefits-track { --benefits-visible: 1; --benefits-peek: clamp(28px, 10vw, 44px); }
   .chronicle-news .benefits-track { --benefits-visible: 1; }
   .benefits-slide { flex-basis: calc(100% - var(--benefits-gap) - var(--benefits-peek)); }
+  .chronicle-news .benefits-slide { flex-basis: calc(100% - var(--benefits-gap) - var(--benefits-peek)); }
   .benefits-track::after { content: ""; flex: 0 0 var(--benefits-peek); }
   .float-btns { right: 10px; bottom: 10px; --pulse-r: 10px; }
   .float-btns a { height: 46px; min-width: 46px; border-radius: 23px; }
