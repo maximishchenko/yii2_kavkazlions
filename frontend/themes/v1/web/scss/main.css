@@ -706,7 +706,8 @@ main {
   transform: scale(1.08);
 }
 .chronicle-news {
-  margin: 32px 0 0;
+  width: calc(100% + 2 * var(--gutter));
+  margin: 32px calc(-1 * var(--gutter)) 0;
 }
 .chronicle-news .benefits-track {
   --benefits-visible: 3;

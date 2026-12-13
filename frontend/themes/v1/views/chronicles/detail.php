@@ -68,6 +68,10 @@ $this->params['breadcrumbs'][] = $model->name;
     </div>
 <?php endif; ?>
 
+    </div>
+    <?= $this->render('_sidebar', ['categories' => $categories, 'category' => $category]) ?>
+</div>
+
 <?php if ($latest): ?>
     <section class="chronicle-news benefits-slider" data-benefits-slider>
         <h2 class="section-title"><?= Yii::t('app', 'Latest News') ?></h2>
@@ -104,6 +108,3 @@ $this->params['breadcrumbs'][] = $model->name;
         </div>
     </section>
 <?php endif; ?>
-    </div>
-    <?= $this->render('_sidebar', ['categories' => $categories, 'category' => $category]) ?>
-</div>
