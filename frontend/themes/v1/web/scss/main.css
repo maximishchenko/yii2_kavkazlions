@@ -700,6 +700,10 @@ main {
   width: 100%;
   border-radius: var(--radius);
 }
+.chronicle-detail__image-link {
+  display: block;
+  cursor: zoom-in;
+}
 .chronicle-gallery {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

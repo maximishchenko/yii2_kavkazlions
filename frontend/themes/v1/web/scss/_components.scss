@@ -20,6 +20,7 @@
 
 .chronicle-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 .chronicle-detail__image img { display: block; width: 100%; border-radius: var(--radius); }
+.chronicle-detail__image-link { display: block; cursor: zoom-in; }
 
 .chronicle-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0 0; }
 .chronicle-gallery__link { display: block; overflow: hidden; border-radius: 6px; }

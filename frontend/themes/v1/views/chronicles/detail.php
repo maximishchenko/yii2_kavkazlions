@@ -25,12 +25,14 @@ $this->params['breadcrumbs'][] = $model->name;
     <div class="chronicle-detail__media">
         <?php if ($imageUrl = $model->getImageUrl()): ?>
             <div class="chronicle-detail__image">
-                <picture>
-                    <?php if ($webpUrl = $model->getImageWebpUrl()): ?>
-                        <source srcset="<?= Html::encode($webpUrl) ?>" type="image/webp">
-                    <?php endif; ?>
-                    <?= Html::img($imageUrl, ['alt' => $model->name, 'loading' => 'lazy']) ?>
-                </picture>
+                <a href="<?= Html::encode($imageUrl) ?>" data-fancybox="chronicle-media" data-caption="<?= Html::encode($model->name) ?>" class="chronicle-detail__image-link">
+                    <picture>
+                        <?php if ($webpUrl = $model->getImageWebpUrl()): ?>
+                            <source srcset="<?= Html::encode($webpUrl) ?>" type="image/webp">
+                        <?php endif; ?>
+                        <?= Html::img($imageUrl, ['alt' => $model->name, 'loading' => 'lazy']) ?>
+                    </picture>
+                </a>
             </div>
         <?php endif; ?>
     </div>
