@@ -66,6 +66,8 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
             </div>
 
             <?php foreach ($categories as $category): ?>
+                <?= $this->render('@frontend/views/chronicles/_parallax', ['category' => $category]) ?>
+
                 <div class="chronicles-main-block">
                     <div class="chronicles-main-block__head">
                         <h3 class="chronicles-main-block__title">
