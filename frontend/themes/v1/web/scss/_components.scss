@@ -30,6 +30,10 @@
 .chronicle-news .benefits-track { --benefits-visible: 3; }
 .chronicle-news .benefits-slide { flex-basis: calc((100% - (var(--benefits-visible) - 1) * var(--benefits-gap)) / var(--benefits-visible)); }
 .chronicle-news__slide { display: flex; flex-direction: column; gap: 8px; color: inherit; text-decoration: none; }
+.chronicle-news__slide .card-img img { transition: transform .3s ease; }
+@media (hover: hover) {
+  .chronicle-news__slide:hover .card-img img { transform: scale(1.08); }
+}
 .chronicle-news__slide:hover .chronicle-news__name { color: var(--link); }
 .chronicle-news__name { font-weight: 600; color: var(--text); }
 .home-benefits { margin: 32px 0 40px; }

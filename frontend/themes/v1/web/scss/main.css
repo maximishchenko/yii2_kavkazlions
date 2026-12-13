@@ -738,6 +738,14 @@ main {
   color: inherit;
   text-decoration: none;
 }
+.chronicle-news__slide .card-img img {
+  transition: transform 0.3s ease;
+}
+@media (hover: hover) {
+  .chronicle-news__slide:hover .card-img img {
+    transform: scale(1.08);
+  }
+}
 .chronicle-news__slide:hover .chronicle-news__name {
   color: var(--link);
 }
