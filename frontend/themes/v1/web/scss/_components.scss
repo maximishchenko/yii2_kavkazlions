@@ -157,6 +157,7 @@
 
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .card-img { aspect-ratio: 16/10; width: 100%; overflow: hidden; background-color: #1e1311; background-image: url(/assets/img/card-placeholder.webp), linear-gradient(135deg, #3a2a24, var(--brand)); background-position: center, center; background-size: cover, cover; background-repeat: no-repeat, no-repeat; }
+.card-img picture { display: block; width: 100%; height: 100%; }
 .card-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .partner-service-gallery { position: relative; }
 .partner-service-gallery img { position: absolute; inset: 0; opacity: 0; }
@@ -225,6 +226,22 @@
 .history-item__title { margin-bottom: 16px; }
 .history-item__content > :last-child { margin-bottom: 0; }
 .history-item--no-image { grid-template-columns: 1fr; }
+
+/* chronicles main page sliders */
+.chronicles-main-section { margin-bottom: 36px; }
+.chronicles-main-block { margin-bottom: 32px; }
+.chronicles-main-block__title { margin: 0 0 14px; font-size: 1.15rem; text-transform: uppercase; }
+.chronicles-main-block__title a { color: var(--text); text-decoration: none; }
+.chronicles-main-block__title a:hover { color: var(--link); }
+.chronicles-main-slider { position: relative; overflow: hidden; padding-bottom: 34px; }
+.chronicles-main-slider .swiper-slide { height: auto; }
+.chronicles-main-slider .card { height: 100%; }
+.chronicles-main-slider .card-date { color: var(--muted); font-size: .85rem; }
+.chronicles-main-slider .card-body h4 { margin: 0; font-size: 1rem; }
+.chronicles-main-slider a.card-link { color: var(--text); text-decoration: none; }
+.chronicles-main-slider .swiper-button-prev, .chronicles-main-slider .swiper-button-next { top: calc(50% - 17px); width: 36px; height: 36px; border-radius: 50%; background: #00000066; --swiper-navigation-color: #fff; }
+.chronicles-main-slider .swiper-button-prev::after, .chronicles-main-slider .swiper-button-next::after { font-size: 15px; }
+.chronicles-main-slider .swiper-pagination { bottom: 6px; }
 
 /* docs */
 .doc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }

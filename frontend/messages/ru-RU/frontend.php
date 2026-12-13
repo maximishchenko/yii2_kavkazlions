@@ -41,4 +41,5 @@ return [
     'Documents Title' => 'Документация',
     'Documents' => 'Документация',
     'Attachments' => 'Вложения',
+    'Briefly About The Main' => 'Коротко о главном',
 ];
