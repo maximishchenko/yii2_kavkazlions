@@ -72,6 +72,8 @@ $this->params['breadcrumbs'][] = $model->name;
     </div>
 <?php endif; ?>
 
+<?= $this->render('_parallax', ['category' => $category]) ?>
+
 <?php if ($latest): ?>
     <section class="chronicle-news benefits-slider" data-benefits-slider>
         <h2 class="section-title"><?= Yii::t('app', 'Latest News') ?></h2>
