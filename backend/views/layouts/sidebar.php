@@ -35,6 +35,7 @@ use yii\helpers\Html;
                 'items' => [
                     ['label' => Yii::t('app', 'MANAGEMENT_MODULE'), 'url' => ['/management/default/index'], 'iconStyle' => 'far', 'iconClassAdded' => 'text-danger', 'visible' => true,],
                     ['label' => Yii::t('app', 'CONTENT_MODULE'), 'url' => ['/content/default/index'], 'iconStyle' => 'far', 'iconClassAdded' => 'text-success', 'visible' => true,],
+                    ['label' => Yii::t('app', 'SEO_MODULE'), 'url' => ['/seo/default/index'], 'iconStyle' => 'far', 'iconClassAdded' => 'text-info', 'visible' => true,],
 
                 ],
             ]);

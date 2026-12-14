@@ -4,6 +4,7 @@ use yii\i18n\PhpMessageSource;
 use yii\log\FileTarget;
 use backend\modules\management\Module as ManagementModule;
 use backend\modules\content\Module as ContentModule;
+use backend\modules\seo\Module as SeoModule;
 
 $params = array_merge(
     require __DIR__ . '/../../common/config/params.php',
@@ -26,6 +27,9 @@ return [
         ],
         'content' => [
             'class' => ContentModule::class,
+        ],
+        'seo' => [
+            'class' => SeoModule::class,
         ],
     ],
     'components' => [

@@ -33,6 +33,8 @@
   .benefits-track { --benefits-visible: 2; }
   .chronicle-news .benefits-track { --benefits-visible: 2; }
   .benefits-slide { flex-basis: calc((100% - 16px) / 2); }
+  .events-announces { flex-direction: column; gap: 16px; }
+  .events-announces > .events-announce { margin-bottom: 0; }
   .layout { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .slider { aspect-ratio: 16/9; }

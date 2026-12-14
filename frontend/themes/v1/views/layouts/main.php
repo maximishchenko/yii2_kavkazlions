@@ -36,6 +36,8 @@ $contacts = Contacts::find()->all();
 
 <?= $this->render('includes/_footer', ['contacts' => $contacts]) ?>
 
+<?= $this->render('includes/_floating-buttons') ?>
+
 <?php $this->endBody() ?>
 </body>
 </html>

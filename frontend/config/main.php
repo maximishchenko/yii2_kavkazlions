@@ -106,6 +106,8 @@ return [
                 'sponsors' => 'sponsors/index',
                 'sponsors/partners-services' => 'sponsors/partners-services',
                 'sponsors/partners-services/<slug:[\w-]+>' => 'sponsors/partners-services-view',
+                'calendar/<slug:[\w-]+>' => 'calendar/view',
+                'calendar' => 'calendar/index',
             ],
         ],
     ],

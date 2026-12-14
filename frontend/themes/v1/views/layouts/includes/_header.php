@@ -30,6 +30,11 @@ use yii\helpers\Url;
                         <?= Yii::t('app', 'Chronicles') ?>
                     </a>
                 </li>
+                <li>
+                    <a href="<?= Url::toRoute('/calendar') ?>">
+                        <?= Yii::t('app', 'Calendar Title') ?>
+                    </a>
+                </li>
                 <li class="has-sub">
                     <a href="javascript::void(0);">
                         <?= Yii::t('app', 'Sponsors') ?>

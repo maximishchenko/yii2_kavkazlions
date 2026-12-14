@@ -13,6 +13,8 @@ $this->title = Yii::t('app', 'Main Page Title');
 $categories = array_values(array_filter($categories, fn($category) => !empty($category->chronicles)));
 ?>
 <div class="site-index">
+    <?= $this->render('@frontend/views/calendar/_announces') ?>
+
     <?php if ($advantages): ?>
         <section class="home-benefits" aria-labelledby="benefits-title">
             <div class="section-title">
