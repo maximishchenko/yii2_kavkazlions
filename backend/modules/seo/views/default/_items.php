@@ -50,6 +50,16 @@ use hail812\adminlte\widgets\SmallBox;
                                         'linkUrl' => Url::to(['/seo/meta-tags'])
                                     ]) ?>
                                 </div>
+                                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                    <?= SmallBox::widget([
+                                        'title' => Yii::t('app', 'Redirects'),
+                                        'text' => Yii::t('app', 'Redirects Edit'),
+                                        'icon' => 'fas fa-pen',
+                                        'theme' => 'info',
+                                        'linkText' => Yii::t('app', 'GO_LINK'),
+                                        'linkUrl' => Url::to(['/seo/redirects'])
+                                    ]) ?>
+                                </div>
                             </div>
                         </div>
                     </div>

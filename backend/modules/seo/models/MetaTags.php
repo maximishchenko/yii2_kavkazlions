@@ -17,17 +17,57 @@ class MetaTags extends CommonMetaTags
 
     public function rules(): array
     {
-        return ArrayHelper::merge(parent::rules(), [
+        // Check uniqueness against the stored path after validating the full URL.
+        $rules = array_filter(parent::rules(), static fn(array $rule): bool =>
+            $rule[1] !== 'unique' || $rule[0] !== ['url']
+        );
+
+        return ArrayHelper::merge($rules, [
             ['status', 'in', 'range' => array_keys(Status::getStatusesArray())],
             [['sort'], 'default', 'value'=> Sort::DEFAULT_SORT_VALUE->value],
             [['status'], 'default', 'value'=> Status::STATUS_BLOCKED->value],
             ['url', 'required'],
-            ['url', 'match', 'pattern' => '~^/(?!/)[^?#\s\\\\]*$~D'],
+            ['url', 'url'],
+            ['url', 'validateDomain'],
+            ['url', 'unique', 'targetAttribute' => ['urlPath' => 'url']],
             [['og_url', 'og_image'], 'url', 'defaultScheme' => 'https'],
             ['og_sitename', 'default', 'value'=> Yii::$app->urlManager->hostInfo],
             [['og_type'], 'default', 'value'=> OgTypes::WEBSITE->value],
             [['og_type'], 'in', 'range' => array_keys(OgTypes::getOgTypesArray())],
         ]);
+    }
+
+    public function validateDomain(string $attribute): void
+    {
+        $host = parse_url(Yii::$app->urlManager->hostInfo, PHP_URL_HOST);
+        $urlHost = parse_url($this->$attribute, PHP_URL_HOST);
+        if (!is_string($host) || !is_string($urlHost) || strcasecmp($urlHost, $host) !== 0) {
+            $this->addError($attribute, Yii::t('app', 'MetaTags Invalid Domain', ['host' => $host]));
+        }
+    }
+
+    public function getUrlPath(): string
+    {
+        return parse_url($this->url, PHP_URL_PATH) ?? '/';
+    }
+
+    public function beforeSave($insert): bool
+    {
+        if (!parent::beforeSave($insert)) {
+            return false;
+        }
+
+        $this->url = $this->getUrlPath();
+        return true;
+    }
+
+    public function afterFind(): void
+    {
+        parent::afterFind();
+
+        if ($this->url !== null) {
+            $this->url = rtrim(Yii::$app->urlManager->hostInfo, '/') . $this->url;
+        }
     }
 
     public function attributeLabels(): array
@@ -49,7 +89,7 @@ class MetaTags extends CommonMetaTags
     public function attributeHints(): array
     {
         return ArrayHelper::merge(parent::attributeHints(), [
-            'url' => Yii::t('app', 'MetaTags Url Hint'),
+            'url' => Yii::t('app', 'MetaTags Url Hint', ['hostInfo' => Yii::$app->urlManager->hostInfo]),
             'meta_title' => Yii::t('app', 'Meta Title Hint'),
             'meta_keywords' => Yii::t('app', 'Meta Keywords Hint'),
             'meta_description' => Yii::t('app', 'Meta Description Hint'),
