@@ -2,6 +2,7 @@
 
 use yii\i18n\PhpMessageSource;
 use yii\log\FileTarget;
+use frontend\modules\seo\Module as SeoModule;
 
 $params = array_merge(
     require __DIR__ . '/../../common/config/params.php',
@@ -18,6 +19,11 @@ return [
     'basePath' => dirname(__DIR__),
     'bootstrap' => ['log'],
     'controllerNamespace' => 'frontend\controllers',
+    'modules' => [
+        'seo' => [
+            'class' => SeoModule::class,
+        ],
+    ],
     // 'on beforeRequest' => function () {
     //     if (Yii::$app->configManager->getItemValue('isWebSiteOffline') == true) {
     //         Yii::$app->catchAll = [

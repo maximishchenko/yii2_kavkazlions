@@ -35,6 +35,8 @@
   .benefits-slide { flex-basis: calc((100% - 16px) / 2); }
   .events-announces { flex-direction: column; gap: 16px; }
   .events-announces > .events-announce { margin-bottom: 0; }
+  .events-countdown { gap: 8px; }
+  .events-countdown-value { font-size: 1.4rem; }
   .layout { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .slider { aspect-ratio: 16/9; }

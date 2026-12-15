@@ -8,4 +8,6 @@ $this->params['breadcrumbs'] = [['label' => $this->title]];
 
     <?= $this->renderFile('@backend/modules/content/views/default/_items.php'); ?>
 
+    <?= $this->renderFile('@backend/modules/seo/views/default/_items.php'); ?>
+
 </div>

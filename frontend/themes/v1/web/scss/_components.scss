@@ -553,14 +553,15 @@ table.data th { background: var(--brand); color: #fff; }
   display: flex;
   gap: 12px;
   margin-top: 14px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 .events-countdown-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 72px;
-  padding: 10px 12px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 8px;
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--radius);

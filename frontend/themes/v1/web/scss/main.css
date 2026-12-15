@@ -1947,14 +1947,15 @@ table.data th {
   display: flex;
   gap: 12px;
   margin-top: 14px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 .events-countdown-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 72px;
-  padding: 10px 12px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 8px;
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -2128,6 +2129,12 @@ table.data th {
   }
   .events-announces > .events-announce {
     margin-bottom: 0;
+  }
+  .events-countdown {
+    gap: 8px;
+  }
+  .events-countdown-value {
+    font-size: 1.4rem;
   }
   .layout {
     grid-template-columns: 1fr;
