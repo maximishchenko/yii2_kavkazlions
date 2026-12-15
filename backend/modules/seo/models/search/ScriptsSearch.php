@@ -33,7 +33,6 @@ final class ScriptsSearch extends Scripts
             return $dataProvider;
         }
 
-        // grid filtering conditions
         $query->andFilterWhere([
             'id' => $this->id,
             'sort' => $this->sort,

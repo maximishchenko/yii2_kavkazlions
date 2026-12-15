@@ -4,12 +4,16 @@
 /** @var string $content */
 
 use frontend\models\Contacts;
+use frontend\modules\seo\components\SeoProperties\PagePropertyManager;
 use frontend\modules\seo\components\SeoScripts\SeoScriptsManager;
 use frontend\themes\v1\assets\AppAsset;
 use yii\bootstrap5\Html;
 
+// die(print_r($_SERVER));
 
+(new PagePropertyManager($this))->register();
 (new SeoScriptsManager($this))->register();
+
 
 AppAsset::register($this);
 $contacts = Contacts::find()->all();

@@ -40,6 +40,16 @@ use hail812\adminlte\widgets\SmallBox;
                                         'linkUrl' => Url::to(['/seo/scripts'])
                                     ]) ?>
                                 </div>
+                                <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+                                    <?= SmallBox::widget([
+                                        'title' => Yii::t('app', 'Meta Tags'),
+                                        'text' => Yii::t('app', 'Meta Tags Edit'),
+                                        'icon' => 'fas fa-pen',
+                                        'theme' => 'info',
+                                        'linkText' => Yii::t('app', 'GO_LINK'),
+                                        'linkUrl' => Url::to(['/seo/meta-tags'])
+                                    ]) ?>
+                                </div>
                             </div>
                         </div>
                     </div>

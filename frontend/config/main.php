@@ -101,6 +101,7 @@ return [
             'showScriptName' => false,
             'rules' => [
                 '' => 'site/index',
+                'sitemap.xml' => 'seo/sitemap/sitemap',
                 'management/<companySlug:[\w-]+>/<slug:[\w-]+>' => 'management/leader',
                 'management/<slug:[\w-]+>' => 'management/view',
                 'documents/category/<slug:[\w-]+>' => 'documents/category',
