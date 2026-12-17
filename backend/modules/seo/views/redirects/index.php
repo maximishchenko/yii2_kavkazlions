@@ -1,15 +1,12 @@
 <?php
 
-use backend\modules\seo\models\Redirects;
 use backend\widgets\BaseCrudActionColumn;
 use backend\widgets\LinkColumn;
 use backend\widgets\ListButtonsWidget;
 use backend\widgets\SetColumn;
 use common\models\Status;
+use common\modules\seo\enums\RedirectCodes;
 use yii\bootstrap5\LinkPager;
-use yii\helpers\Html;
-use yii\helpers\Url;
-use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\helpers\ArrayHelper;
 
@@ -44,14 +41,23 @@ $this->params['breadcrumbs'][] = $this->title;
             [
                 'class' => LinkColumn::class,
                 'attribute' => 'source_url',
-                'format' => 'url',
+                'format' => 'raw',
                 'contentOptions' => ['class' => 'text-wrap'],
                 'headerOptions' => array(
                     'class' => 'sort-numerical',
                 ),
             ],
-            'destination_url:url',
-            'redirect_code',
+            'destination_url',
+            [
+                'class' => SetColumn::class,
+                'filter' => RedirectCodes::getRedirectCodesArray(),
+                'attribute' => 'redirect_code',
+                'name' => function($data) {
+                    return ArrayHelper::getValue(RedirectCodes::getRedirectCodesArray(), $data->redirect_code);
+                },
+                'contentOptions' => ['style' => 'width:100px;'],
+                'cssCLasses' => RedirectCodes::getRedirectCodeCssClasses(),
+            ],
             [
                 'class' => SetColumn::class,
                 'filter' => Status::getStatusesArray(),

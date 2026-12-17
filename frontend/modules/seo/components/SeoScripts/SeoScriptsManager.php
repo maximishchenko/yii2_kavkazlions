@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace frontend\modules\seo\components\SeoScripts;
 
 
-use common\modules\seo\models\ScriptPositions;
+use common\modules\seo\enums\ScriptPositions;
 use frontend\modules\seo\models\Scripts;
 use yii\web\View;
 

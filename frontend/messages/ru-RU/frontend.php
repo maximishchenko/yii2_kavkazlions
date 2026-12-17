@@ -69,4 +69,5 @@ return [
     'REGIONAL' => 'Региональное',
     'RUSSIAN' => 'Всероссийское',
     'WORLD' => 'Международное',
+    'The requested page does not exist.' => 'Запрашиваемая страница не найдена',
 ];

@@ -1,6 +1,6 @@
 <?php
 
-use common\modules\content\models\EventLevels;
+use common\modules\content\enums\EventLevels;
 use kartik\datetime\DateTimePicker;
 use vova07\imperavi\Widget;
 

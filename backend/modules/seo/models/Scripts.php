@@ -7,7 +7,7 @@ namespace backend\modules\seo\models;
 use backend\modules\seo\models\query\ScriptsQuery;
 use common\models\Sort;
 use common\models\Status;
-use common\modules\seo\models\ScriptPositions;
+use common\modules\seo\enums\ScriptPositions;
 use common\modules\seo\models\Scripts as CommonScripts;
 use Yii;
 use yii\helpers\ArrayHelper;

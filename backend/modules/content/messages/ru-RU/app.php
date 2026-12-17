@@ -187,4 +187,15 @@ return [
     'Event Age To Must Be Greater Than Or Equal To Age From' => 'Максимальный возраст должен быть больше минимального',
     'Event Description' => 'Описание мероприятия',
     'Event Description Hint' => 'Текст описания мероприятия',
+    'Slider' => 'Слайдер',
+    'Slider Edit' => 'Управление слайдером',
+    'Sliders' => 'Слайдер',
+    'Slider Name' => 'Наименование',
+    'Slider Name Hint' => 'Наименование слайда. Служебное поле.',
+    'Slider Url Target' => 'Вкладка',
+    'Slider Url Target Hint' => 'Вкладка открытия URL слайдера',
+    'Url target self' => 'Текущая вкладка',
+    'Url target blank' => 'Новая вкладка',
+    'Slider Url' => 'Ссылка для перехода',
+    'Slider Url Hint' => 'Ссылка, которая будет открыта после нажатия на слайд'
 ];

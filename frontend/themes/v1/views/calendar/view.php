@@ -1,6 +1,6 @@
 <?php
 
-use common\modules\content\models\EventLevels;
+use common\modules\content\enums\EventLevels;
 use frontend\assets\FancyboxAsset;
 use frontend\models\Events;
 use yii\helpers\Html;

@@ -8,7 +8,7 @@ use backend\modules\seo\models\query\MetaTagsQuery;
 use common\models\Sort;
 use common\models\Status;
 use common\modules\seo\models\MetaTags as CommonMetaTags;
-use common\modules\seo\models\OgTypes;
+use common\modules\seo\enums\OgTypes;
 use Yii;
 use yii\helpers\ArrayHelper;
 

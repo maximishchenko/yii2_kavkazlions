@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace common\modules\content\models;
+namespace common\modules\content\enums;
 
 use Yii;
 

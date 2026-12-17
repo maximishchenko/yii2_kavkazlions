@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace common\modules\seo\models;
+namespace common\modules\seo\enums;
 
 use Yii;
 
@@ -23,7 +23,7 @@ enum RedirectCodes: int {
     public static function getRedirectCodeCssClasses(): array
     {
         return [
-            static::CODE_301->value => 'success',
+            static::CODE_301->value => 'warning',
             static::CODE_302->value => 'info',
         ];
     }

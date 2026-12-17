@@ -9,7 +9,7 @@ use backend\modules\content\models\query\EventsQuery;
 use backend\traits\FileTrait;
 use common\models\Sort;
 use common\models\Status;
-use common\modules\content\models\EventLevels;
+use common\modules\content\enums\EventLevels;
 use Yii;
 use yii\helpers\ArrayHelper;
 

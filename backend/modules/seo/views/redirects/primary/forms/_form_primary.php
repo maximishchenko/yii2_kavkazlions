@@ -2,7 +2,7 @@
 
 /** @var backend\modules\seo\models\Redirects $model */
 
-use common\modules\seo\models\RedirectCodes;
+use common\modules\seo\enums\RedirectCodes;
 
 /** @var backend\widgets\BaseActiveForm $form */
 ?>

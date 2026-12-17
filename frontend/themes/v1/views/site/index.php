@@ -4,14 +4,64 @@
 /** @var frontend\models\Advantages[] $advantages */
 /** @var frontend\models\ChroniclesCategory[] $categories */
 /** @var frontend\models\Contacts[] $contacts */
+/** @var frontend\models\Slider[] $sliders */
 
+use common\modules\content\enums\MediaType;
 use frontend\assets\SwiperAsset;
+use frontend\models\Slider;
 use yii\helpers\Html;
 
 $this->title = Yii::t('app', 'Main Page Title');
 
 $categories = array_values(array_filter($categories, fn($category) => !empty($category->chronicles)));
 ?>
+<?php if ($sliders): ?>
+    <section class="hero" aria-label="<?= Yii::t('app', 'Gallery') ?>">
+        <div class="slider">
+            <div class="slider-track">
+                <?php foreach ($sliders as $n => $slide): ?>
+                    <?php
+                    $isVideo = $slide->media_type === MediaType::Video->value;
+                    $mediaUrl = '/' . Slider::UPLOAD_PATH . $slide->media;
+                    $caption = $slide->comment ?: $slide->name;
+
+                    $mediaContent = $isVideo
+                        ? Html::tag('video', Html::tag('source', '', ['src' => $mediaUrl, 'type' => 'video/webm']), [
+                            'class' => 'slide-media',
+                            'muted' => true,
+                            'playsinline' => true,
+                            'preload' => 'metadata',
+                            'aria-label' => $slide->name,
+                        ])
+                        : Html::img($mediaUrl, [
+                            'class' => 'slide-img',
+                            'alt' => $slide->name,
+                            'loading' => $n === 0 ? null : 'lazy',
+                            'decoding' => 'async',
+                        ]);
+
+                    $slideContent = $mediaContent . ($caption ? Html::tag('div', Html::encode($caption), ['class' => 'slide-caption container']) : '');
+                    $slideOptions = ['class' => 'slide' . ($isVideo ? ' slide-video' : '') . ($n === 0 ? ' is-active' : '')];
+
+                    if ($slide->url) {
+                        $slideContent = Html::a($slideContent, $slide->url, [
+                            'target' => $slide->url_target ?: null,
+                            'rel' => $slide->url_target === '_blank' ? 'noopener' : null,
+                        ]);
+                    }
+
+                    echo Html::tag('div', $slideContent, $slideOptions);
+                    ?>
+                <?php endforeach; ?>
+            </div>
+            <?php if (count($sliders) > 1): ?>
+                <button type="button" class="slider-btn prev" aria-label="<?= Yii::t('app', 'Back') ?>">‹</button>
+                <button type="button" class="slider-btn next" aria-label="<?= Yii::t('app', 'Forward') ?>">›</button>
+                <div class="slider-dots"></div>
+            <?php endif; ?>
+        </div>
+    </section>
+<?php endif; ?>
 <div class="site-index">
     <?= $this->render('@frontend/views/calendar/_announces') ?>
 

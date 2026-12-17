@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace frontend\modules\seo\models;
 
-use common\modules\seo\models\RedirectCodes;
+use common\modules\seo\enums\RedirectCodes;
 use common\modules\seo\models\Redirects as CommonRedirects;
 use frontend\modules\seo\models\query\RedirectsQuery;
 use yii\web\Request;

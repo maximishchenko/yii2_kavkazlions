@@ -1,0 +1,9 @@
+/* error page */
+.error-page { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 0 72px; min-height: 50vh; }
+.error-page__code { font-size: clamp(6rem, 18vw, 12rem); font-weight: 800; line-height: 1; color: var(--brand); text-shadow: 0 8px 40px #c8102e55; letter-spacing: .05em; }
+.error-page__title { font-size: clamp(1.4rem, 3vw, 2rem); margin: 12px 0 10px; }
+.error-page__text { color: var(--muted); max-width: 520px; margin: 0 0 28px; }
+.error-page__actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.error-page__actions .btn--ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+.error-page__actions .btn--ghost:hover { border-color: var(--brand); color: var(--link); background: transparent; }
+.error-page__message { margin-top: 28px; max-width: 640px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: var(--radius); padding: 14px 18px; color: var(--muted); font-size: .95rem; text-align: left; }

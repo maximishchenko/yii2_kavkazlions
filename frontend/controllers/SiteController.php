@@ -8,6 +8,7 @@ use frontend\controllers\BaseController;
 use frontend\models\Advantages;
 use frontend\models\ChroniclesCategory;
 use frontend\models\Contacts;
+use frontend\models\Slider;
 use yii\web\ErrorAction;
 
 final class SiteController extends BaseController
@@ -39,10 +40,16 @@ final class SiteController extends BaseController
 
         $contacts = Contacts::find()->all();
 
+        $sliders = Slider::find()
+            ->active()
+            ->orderBy(['sort' => SORT_ASC])
+            ->all();
+
         return $this->render('index', [
             'advantages' => $advantages,
             'categories' => $categories,
             'contacts' => $contacts,
+            'sliders' => $sliders,
         ]);
     }
 }

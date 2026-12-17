@@ -5,7 +5,7 @@ use backend\widgets\LinkColumn;
 use backend\widgets\ListButtonsWidget;
 use backend\widgets\SetColumn;
 use common\models\Status;
-use common\modules\seo\models\ScriptPositions;
+use common\modules\seo\enums\ScriptPositions;
 use yii\bootstrap5\LinkPager;
 use yii\grid\GridView;
 use yii\helpers\ArrayHelper;

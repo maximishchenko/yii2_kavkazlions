@@ -26,7 +26,7 @@ use kartik\datetime\DateTimePicker;
         echo "<br>";
     ?>
     
-    <?= $form->field($model, 'sort')->textInput(['maxlength' => true, 'type' => 'number']) ?>
+    <?php // echo $form->field($model, 'sort')->textInput(['maxlength' => true, 'type' => 'number']) ?>
     <?= $form->field($model, 'status')->checkbox() ?>
 </div>
 <div class="col-md-6">

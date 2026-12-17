@@ -7,7 +7,7 @@ namespace backend\modules\seo\models;
 use backend\modules\seo\models\query\RedirectsQuery;
 use common\models\Sort;
 use common\models\Status;
-use common\modules\seo\models\RedirectCodes;
+use common\modules\seo\enums\RedirectCodes;
 use common\modules\seo\models\Redirects as CommonRedirects;
 use Yii;
 use yii\helpers\ArrayHelper;

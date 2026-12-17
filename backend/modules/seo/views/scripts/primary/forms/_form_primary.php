@@ -2,7 +2,7 @@
 
 /** @var backend\modules\seo\models\Scripts $model */
 
-use common\modules\seo\models\ScriptPositions;
+use common\modules\seo\enums\ScriptPositions;
 
 /** @var backend\widgets\BaseActiveForm $form */
 ?>

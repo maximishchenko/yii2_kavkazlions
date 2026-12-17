@@ -1,6 +1,6 @@
 <?php
 
-use common\modules\seo\models\OgTypes;
+use common\modules\seo\enums\OgTypes;
 
 /** @var backend\modules\seo\models\MetaTags $model */
 /** @var backend\widgets\BaseActiveForm $form */

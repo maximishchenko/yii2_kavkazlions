@@ -1,7 +1,7 @@
 <?php
 
 use backend\modules\content\models\Events;
-use common\modules\content\models\EventLevels;
+use common\modules\content\enums\EventLevels;
 use backend\widgets\BaseCrudActionColumn;
 use backend\widgets\LinkColumn;
 use backend\widgets\ListButtonsWidget;
@@ -9,8 +9,6 @@ use backend\widgets\SetColumn;
 use common\models\Status;
 use kartik\daterange\DateRangePicker;
 use yii\bootstrap5\LinkPager;
-use yii\helpers\Url;
-use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\helpers\ArrayHelper;
 

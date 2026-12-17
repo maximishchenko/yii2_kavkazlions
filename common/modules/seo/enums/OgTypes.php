@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace common\modules\seo\models;
+namespace common\modules\seo\enums;
 
 use Yii;
 

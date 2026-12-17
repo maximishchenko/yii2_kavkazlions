@@ -34,3 +34,7 @@
 .slider-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 2; }
 .slider-dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; background: #fff6; cursor: pointer; padding: 0; }
 .slider-dots button.is-active { background: var(--brand); }
+
+/* hero на главной: слайдер во всю ширину/высоту экрана под фиксированной шапкой */
+.home .hero { margin: calc(-1 * (var(--nav-top, 4.75rem) + 48px)) calc(-1 * var(--gutter)) 0; }
+.home .slide-caption { padding-bottom: 36px; }
