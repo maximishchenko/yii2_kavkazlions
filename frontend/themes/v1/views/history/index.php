@@ -48,6 +48,14 @@ $parallaxImageStyle = $parallaxImageUrl
             'data-animate' => true,
         ];
     },
+    'afterItem' => static function ($model, $key, $index) use ($dataProvider, $parallaxImageUrl, $parallaxImageStyle): ?string {
+        if (!$parallaxImageUrl || ($index + 1) % 2 !== 0 || $index >= $dataProvider->getCount() - 1) {
+            return null;
+        }
+        return '<section class="home-parallax history-parallax" data-animate' . $parallaxImageStyle . '>'
+            . '<div class="home-parallax-overlay"></div>'
+            . '</section>';
+    },
     'emptyText' => '',
 ]) ?>
 

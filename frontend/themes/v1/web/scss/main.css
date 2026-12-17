@@ -1184,8 +1184,11 @@ main {
   gap: 48px;
   align-items: center;
 }
-.history-item:nth-child(even) .history-item__image {
+.history-item:nth-of-type(even) .history-item__image {
   order: 2;
+}
+.history-list > .history-parallax {
+  margin: 0;
 }
 .history-item__image {
   position: relative;
@@ -2345,7 +2348,7 @@ table.data th {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  .history-item:nth-child(even) .history-item__image {
+  .history-item:nth-of-type(even) .history-item__image {
     order: 0;
   }
 }

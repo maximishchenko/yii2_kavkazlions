@@ -218,7 +218,8 @@
 /* history */
 .history-list { display: grid; gap: 48px; margin: 32px 0; }
 .history-item { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: center; }
-.history-item:nth-child(even) .history-item__image { order: 2; }
+.history-item:nth-of-type(even) .history-item__image { order: 2; }
+.history-list > .history-parallax { margin: 0; }
 .history-item__image { position: relative; overflow: hidden; aspect-ratio: 16/9; border-radius: var(--radius); background: var(--surface); }
 .history-item__background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(20px); transform: scale(1.15); }
 .history-item__image a { position: relative; display: block; height: 100%; cursor: zoom-in; }
