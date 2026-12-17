@@ -1,5 +1,7 @@
 <?php
 
+use yii\caching\DummyCache;
+use yii\caching\FileCache;
 use yii\i18n\PhpMessageSource;
 use yii\log\FileTarget;
 use frontend\modules\seo\Module as SeoModule;
@@ -48,6 +50,9 @@ return [
         ],
         'session' => [
             'name' => 'advanced-frontend',
+        ],
+        'cache' => [
+            'class' => YII_ENV_PROD ? FileCache::class : DummyCache::class,
         ],
         'assetManager' => [
             'bundles' => YII_ENV_PROD ? require(__DIR__.'/assets-prod.php') : [],
