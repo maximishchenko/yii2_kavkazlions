@@ -26,6 +26,8 @@ $this->registerJsFile($publishedRes[1].'/control_sidebar.js', ['depends' => '\ha
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php $this->registerCsrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
+    <?php $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/png', 'sizes' => '32x32', 'href' => '/favicon-32x32.png']) ?>
+    <?php $this->registerLinkTag(['rel' => 'apple-touch-icon', 'href' => '/apple-touch-icon.png']) ?>
     <?php $this->head() ?>
 </head>
 <body class="hold-transition sidebar-mini">
