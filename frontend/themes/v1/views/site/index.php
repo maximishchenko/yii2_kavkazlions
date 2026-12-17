@@ -55,8 +55,6 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
                 <?php endforeach; ?>
             </div>
             <?php if (count($sliders) > 1): ?>
-                <button type="button" class="slider-btn prev" aria-label="<?= Yii::t('app', 'Back') ?>">‹</button>
-                <button type="button" class="slider-btn next" aria-label="<?= Yii::t('app', 'Forward') ?>">›</button>
                 <div class="slider-dots"></div>
             <?php endif; ?>
         </div>
@@ -133,6 +131,10 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
                     </div>
 
                     <div class="swiper chronicles-main-slider">
+                        <?php if (count($category->chronicles) > 1): ?>
+                            <button type="button" class="benefits-btn swiper-button-prev" aria-label="<?= Yii::t('app', 'Previous Advantage') ?>">‹</button>
+                            <button type="button" class="benefits-btn swiper-button-next" aria-label="<?= Yii::t('app', 'Next Advantage') ?>">›</button>
+                        <?php endif; ?>
                         <div class="swiper-wrapper">
                             <?php foreach (array_slice($category->chronicles, 0, 10) as $chronicle): ?>
                                 <div class="swiper-slide">
@@ -180,12 +182,6 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
                             <?php endforeach; ?>
                         </div>
                     </div>
-                    <?php if (count($category->chronicles) > 1): ?>
-                        <div class="chronicles-main-controls">
-                            <button type="button" class="benefits-btn swiper-button-prev" aria-label="<?= Yii::t('app', 'Previous Advantage') ?>">‹</button>
-                            <button type="button" class="benefits-btn swiper-button-next" aria-label="<?= Yii::t('app', 'Next Advantage') ?>">›</button>
-                        </div>
-                    <?php endif; ?>
                 </div>
             <?php endforeach; ?>
         </section>

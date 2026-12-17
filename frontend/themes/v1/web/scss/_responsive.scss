@@ -19,7 +19,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-loading, .home-loading-ring, .home-loading-bars span { transition: none; animation: none; }
+  .home-loading { transition: none; }
+  .home-loading-logo, .home-loading-indicator::after { animation: none; }
   .leader-profile__photo img { transition: none; }
   .slider-track { transition: none; }
   .benefits-track { transition: none; }

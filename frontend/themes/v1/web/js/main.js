@@ -252,8 +252,10 @@
         showPoster();
       }
     }
-    slider.querySelector('.prev').addEventListener('click', function () { go(i - 1); });
-    slider.querySelector('.next').addEventListener('click', function () { go(i + 1); });
+    var prevBtn = slider.querySelector('.prev');
+    var nextBtn = slider.querySelector('.next');
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(i - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(i + 1); });
     slides.forEach(function (slide) {
       slide.addEventListener('pointerdown', function (event) { startDrag(event, slide); });
       slide.addEventListener('dragstart', function (event) {
