@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace frontend\controllers;
 
 use frontend\controllers\BaseController;
+use frontend\models\MaterialsImages;
 use frontend\models\PartnerServices;
 use frontend\models\search\PartnerServicesSearch;
 use frontend\models\search\PartnersSearch;
@@ -22,6 +23,7 @@ final class SponsorsController extends BaseController
 
         return $this->render('index', [
             'dataProvider' => $dataProvider,
+            'parallaxImageUrl' => $this->getParallaxImageUrl('sponsorsIndexParallaxImageID'),
         ]);
     }
 
@@ -40,6 +42,7 @@ final class SponsorsController extends BaseController
             'sponsorsBottomProposal' => $sponsorsBottomProposal,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'parallaxImageUrl' => $this->getParallaxImageUrl('sponsorsProposalParallaxImageID'),
         ]);
     }
 
@@ -57,6 +60,7 @@ final class SponsorsController extends BaseController
             'sponsorsServices' => $sponsorsServices,
             'sponsorsBottomServices' => $sponsorsBottomServices,
             'dataProvider' => $dataProvider,
+            'parallaxImageUrl' => $this->getParallaxImageUrl('partnersServicesParallaxImageID'),
         ]);
     }
 
@@ -72,6 +76,7 @@ final class SponsorsController extends BaseController
             'sponsorsServices' => $sponsorsServices,
             'sponsorsBottomServices' => $sponsorsBottomServices,
             'model' => $model,
+            'parallaxImageUrl' => $this->getParallaxImageUrl('partnersServicesViewParallaxImageID'),
         ]);
     }
 
@@ -84,5 +89,16 @@ final class SponsorsController extends BaseController
         }
 
         throw new NotFoundHttpException(Yii::t('app', 'The requested page does not exist.'));
+    }
+
+    private function getParallaxImageUrl(string $configKey): ?string
+    {
+        $imageID = Yii::$app->configManager->getItemValue($configKey);
+
+        if (!is_numeric($imageID) || (int) $imageID <= 0) {
+            return null;
+        }
+
+        return MaterialsImages::find()->where(['id' => (int) $imageID])->one()?->getImageUrl();
     }
 }

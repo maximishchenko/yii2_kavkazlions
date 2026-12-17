@@ -12,6 +12,7 @@ class Setting extends \yii\base\Model
     const TAB_SERVICES = 'services';
     const TAB_GLOBAL = 'global';
     const TAB_MATERIALS = 'materials';
+    const TAB_IMAGES = 'images';
 
     public static function getTabsArray(): array
     {
@@ -19,6 +20,7 @@ class Setting extends \yii\base\Model
             self::TAB_SERVICES => Yii::t('app', 'SETTING_SERVICES_TAB'),
             self::TAB_GLOBAL => Yii::t('app', 'SETTING_TAB_GLOBAL'),
             self::TAB_MATERIALS => Yii::t('app', 'TAB_MATERIALS'),
+            self::TAB_IMAGES => Yii::t('app', 'TAB_IMAGES'),
         ];
     }
 
@@ -28,6 +30,7 @@ class Setting extends \yii\base\Model
             self::TAB_SERVICES,
             self::TAB_GLOBAL,
             self::TAB_MATERIALS,
+            self::TAB_IMAGES,
         ];
     }
 
@@ -60,6 +63,14 @@ class Setting extends \yii\base\Model
                 'historyBottomParallaxTitleID',
                 'partnersServicesTopParallaxTitleID',
                 'partnersServicesBottomParallaxTitleID',
+            ],
+            self::TAB_IMAGES => [
+                'contactsParallaxImageID',
+                'sponsorsIndexParallaxImageID',
+                'sponsorsProposalParallaxImageID',
+                'partnersServicesParallaxImageID',
+                'partnersServicesViewParallaxImageID',
+                'historyParallaxImageID',
             ],
         ];
     }

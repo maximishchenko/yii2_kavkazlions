@@ -3,12 +3,18 @@
 /** @var yii\web\View $this */
 
 use frontend\models\Contacts;
+use yii\helpers\Html;
 
 /** @var string $contactsParallaxTitle */
 /** @var string $contactsParallaxSubTitle */
+/** @var string|null $contactsParallaxImageUrl */
 /** @var Contacts | array $contacts */
 /** @var string $contactsBottomParallaxTitle */
 /** @var string $contactsBottomParallaxSubTitle */
+
+$contactsParallaxImageStyle = $contactsParallaxImageUrl
+    ? ' style="background-image: url(\'' . Html::encode($contactsParallaxImageUrl) . '\')"'
+    : '';
 
 $this->title = Yii::t('app', 'Contact Title');
 $this->params['breadcrumbs'][] = $this->title;
@@ -105,7 +111,7 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
 
-        <section class="contacts-parallax">
+        <section class="contacts-parallax"<?= $contactsParallaxImageStyle ?>>
             <div class="contacts-parallax-overlay"></div>
             <div class="contacts-parallax-content">
                 <?php if ($contactsParallaxTitle): ?>
@@ -142,7 +148,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <?= Yii::t('app', 'Map was here') ?>
         </div>
 
-        <section class="contacts-parallax">
+        <section class="contacts-parallax"<?= $contactsParallaxImageStyle ?>>
             <div class="contacts-parallax-overlay"></div>
             <div class="contacts-parallax-content">
                 <?php if ($contactsBottomParallaxTitle): ?>

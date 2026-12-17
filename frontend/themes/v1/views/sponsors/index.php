@@ -4,16 +4,21 @@ use yii\helpers\Html;
 use yii\widgets\ListView;
 
 /** @var yii\data\ActiveDataProvider $dataProvider */
+/** @var string|null $parallaxImageUrl */
 
 $this->title = Yii::t('app', 'Sponsors Title');
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Sponsors'), 'url' => ['/sponsors']];
 $this->params['breadcrumbs'][] = $this->title;
+
+$parallaxImageStyle = $parallaxImageUrl
+    ? ' style="background-image: url(\'' . Html::encode($parallaxImageUrl) . '\')"'
+    : '';
 ?>
 <h1 class="page-title">
     <?= $this->title ?>
 </h1>
 
-<section class="home-parallax sponsors-parallax" aria-label="<?= $this->title ?>">
+<section class="home-parallax sponsors-parallax"<?= $parallaxImageStyle ?> aria-label="<?= $this->title ?>">
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">
@@ -38,7 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= $this->render('_sidebar', ['activePage' => 'index']) ?>
 </div>
 
-<section class="home-parallax sponsors-parallax" aria-label="<?= Yii::t('app', 'Sponsors Index Parallax Bottom Title') ?>">
+<section class="home-parallax sponsors-parallax"<?= $parallaxImageStyle ?> aria-label="<?= Yii::t('app', 'Sponsors Index Parallax Bottom Title') ?>">
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">

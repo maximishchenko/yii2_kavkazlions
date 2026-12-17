@@ -10,6 +10,11 @@ use yii\helpers\Html;
 
 /** @var yii\web\View $this */
 /** @var PartnerServices $model */
+/** @var string|null $parallaxImageUrl */
+
+$parallaxImageStyle = $parallaxImageUrl
+    ? ' style="background-image: url(\'' . Html::encode($parallaxImageUrl) . '\')"'
+    : '';
 
 FancyboxAsset::register($this);
 SwiperAsset::register($this);
@@ -38,7 +43,7 @@ $images = $model->partnerServicesImages;
 <h1 class="page-title">
     <?= Html::encode($this->title) ?>
 </h1>
-<section class="home-parallax partners-services-parallax">
+<section class="home-parallax partners-services-parallax"<?= $parallaxImageStyle ?>>
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">
@@ -89,7 +94,7 @@ $images = $model->partnerServicesImages;
 </div>
 
 
-<section class="home-parallax partners-services-parallax">
+<section class="home-parallax partners-services-parallax"<?= $parallaxImageStyle ?>>
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">

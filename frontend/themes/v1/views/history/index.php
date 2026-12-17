@@ -4,8 +4,10 @@
 /** @var yii\data\ActiveDataProvider $dataProvider */
 /** @var string | null $historyTopParallaxText */
 /** @var string | null $historyBottomParallaxText */
+/** @var string|null $parallaxImageUrl */
 
 use frontend\assets\FancyboxAsset;
+use yii\helpers\Html;
 use yii\widgets\ListView;
 
 FancyboxAsset::register($this);
@@ -13,12 +15,16 @@ $this->registerJs('Fancybox.bind("[data-fancybox]");', \yii\web\View::POS_END);
 
 $this->title = Yii::t('app', 'History Title');
 $this->params['breadcrumbs'][] = $this->title;
+
+$parallaxImageStyle = $parallaxImageUrl
+    ? ' style="background-image: url(\'' . Html::encode($parallaxImageUrl) . '\')"'
+    : '';
 ?>
 <h1 class="page-title">
     <?= $this->title ?>
 </h1>
 
-<section class="home-parallax history-parallax">
+<section class="home-parallax history-parallax"<?= $parallaxImageStyle ?>>
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">
@@ -44,7 +50,7 @@ $this->params['breadcrumbs'][] = $this->title;
     'emptyText' => '',
 ]) ?>
 
-<section class="home-parallax history-parallax">
+<section class="home-parallax history-parallax"<?= $parallaxImageStyle ?>>
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">

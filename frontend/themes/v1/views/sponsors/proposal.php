@@ -1,8 +1,15 @@
 <?php
 
+use yii\helpers\Html;
+
 /** @var yii\web\View $this */
 /** @var mixed $sponsorsProposal */
 /** @var mixed $sponsorsBottomProposal */
+/** @var string|null $parallaxImageUrl */
+
+$parallaxImageStyle = $parallaxImageUrl
+    ? ' style="background-image: url(\'' . Html::encode($parallaxImageUrl) . '\')"'
+    : '';
 
 $this->title = Yii::t('app', 'Sponsors Proposal Title');
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Sponsors'), 'url' => ['/sponsors']];
@@ -12,7 +19,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= $this->title ?>
 </h1>
 
-<section class="home-parallax sponsors-parallax" aria-label="<?= $this->title ?>">
+<section class="home-parallax sponsors-parallax"<?= $parallaxImageStyle ?> aria-label="<?= $this->title ?>">
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">
@@ -32,7 +39,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= $this->render('_sidebar', ['activePage' => 'proposal']) ?>
 </div>
 
-<section class="home-parallax sponsors-parallax" aria-label="<?= $this->title ?>">
+<section class="home-parallax sponsors-parallax"<?= $parallaxImageStyle ?> aria-label="<?= $this->title ?>">
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">

@@ -121,6 +121,15 @@ return [
             'type' => 'number',
         ],
     ],
+    'contactsParallaxImageID' => [
+        'path' => 'contactsParallaxImageID',
+        'label' => Yii::t('app', "CONTACTS_PARALLAX_IMAGE_ID"),
+        'description' => Yii::t('app', "MATERIALS_IMAGE_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
     'templateFooterSloganID' => [
         'path' => 'templateFooterSloganID',
         'label' => Yii::t('app', "TEMPLATE_FOOTER_SLOGAN_ID"),
@@ -197,6 +206,51 @@ return [
         'path' => 'partnersServicesBottomParallaxTitleID',
         'label' => Yii::t('app', "PARTNERS_SERVICES_PARALLAX_BOTOM_TITLE_ID"),
         'description' => Yii::t('app', "MATERIAL_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'sponsorsIndexParallaxImageID' => [
+        'path' => 'sponsorsIndexParallaxImageID',
+        'label' => Yii::t('app', "SPONSORS_INDEX_PARALLAX_IMAGE_ID"),
+        'description' => Yii::t('app', "MATERIALS_IMAGE_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'sponsorsProposalParallaxImageID' => [
+        'path' => 'sponsorsProposalParallaxImageID',
+        'label' => Yii::t('app', "SPONSORS_PROPOSAL_PARALLAX_IMAGE_ID"),
+        'description' => Yii::t('app', "MATERIALS_IMAGE_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'partnersServicesParallaxImageID' => [
+        'path' => 'partnersServicesParallaxImageID',
+        'label' => Yii::t('app', "PARTNERS_SERVICES_PARALLAX_IMAGE_ID"),
+        'description' => Yii::t('app', "MATERIALS_IMAGE_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'partnersServicesViewParallaxImageID' => [
+        'path' => 'partnersServicesViewParallaxImageID',
+        'label' => Yii::t('app', "PARTNERS_SERVICES_VIEW_PARALLAX_IMAGE_ID"),
+        'description' => Yii::t('app', "MATERIALS_IMAGE_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'historyParallaxImageID' => [
+        'path' => 'historyParallaxImageID',
+        'label' => Yii::t('app', "HISTORY_PARALLAX_IMAGE_ID"),
+        'description' => Yii::t('app', "MATERIALS_IMAGE_ID DESCRIPTION"),
         'value' => "",
         'inputOptions' => [
             'type' => 'number',

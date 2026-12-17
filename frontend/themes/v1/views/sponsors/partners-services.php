@@ -9,16 +9,21 @@ use yii\widgets\ListView;
 /** @var yii\data\ActiveDataProvider $dataProvider */
 /** @var mixed $sponsorsServices */
 /** @var mixed $sponsorsBottomServices */
+/** @var string|null $parallaxImageUrl */
 
 $this->title = Yii::t('app', 'Sponsors Partners Services');
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Sponsors'), 'url' => ['/sponsors']];
 $this->params['breadcrumbs'][] = $this->title;
+
+$parallaxImageStyle = $parallaxImageUrl
+    ? ' style="background-image: url(\'' . Html::encode($parallaxImageUrl) . '\')"'
+    : '';
 ?>
 <h1 class="page-title">
     <?= $this->title ?>
 </h1>
 
-<section class="home-parallax partners-services-parallax">
+<section class="home-parallax partners-services-parallax"<?= $parallaxImageStyle ?>>
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">
@@ -75,7 +80,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= $this->render('_sidebar', ['activePage' => 'partners-services']) ?>
 </div>
 
-<section class="home-parallax partners-services-parallax">
+<section class="home-parallax partners-services-parallax"<?= $parallaxImageStyle ?>>
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">

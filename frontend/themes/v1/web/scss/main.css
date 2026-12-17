@@ -825,22 +825,12 @@ main {
 .home-parallax-contacts {
   background-image: url(/images/static/parallax/bg-contacts.webp);
 }
-.sponsors-parallax {
-  background-image: url(/images/static/parallax/bg-sponsors.webp);
-}
-.partners-services-parallax {
-  background-image: url(/images/static/parallax/bg-partners-services.jpg);
-}
-.history-parallax {
-  background-image: url(/images/static/parallax/bg-history.jpg);
-}
 /* parallax section on contacts page */
 .contacts-parallax {
   position: relative;
   margin: 48px 0;
   border-radius: var(--radius);
   overflow: hidden;
-  background-image: url(/images/static/parallax/bg-contacts.webp);
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
