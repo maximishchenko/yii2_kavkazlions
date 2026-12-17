@@ -126,12 +126,13 @@ h3 {
   background-color: transparent;
   transition: background-color 0.2s, -webkit-backdrop-filter 0.2s, backdrop-filter 0.2s;
   color: #fff;
-  border-bottom: 4px solid var(--brand);
+  border-bottom: 4px solid transparent;
 }
 .header.is-scrolled {
   background-color: rgba(0, 0, 0, 0.3);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
+  border-bottom-color: var(--brand);
 }
 /* без поддержки размытия фон в 30 % не удержит текст: плотный тёмный фон */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
