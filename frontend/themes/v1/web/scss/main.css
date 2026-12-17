@@ -1973,12 +1973,23 @@ table.data th {
 .event-detail .events-table th {
   width: 180px;
 }
+.event-detail-countdown {
+  grid-column: 1 / -1;
+  max-width: 640px;
+}
+.event-detail-countdown .events-countdown {
+  margin-top: 0;
+}
 @media (max-width: 760px) {
   .event-detail-grid {
     grid-template-columns: 1fr;
   }
   .event-detail .events-table th {
     width: auto;
+  }
+  .event-detail-countdown {
+    grid-column: auto;
+    max-width: none;
   }
 }
 .events-announce-name a {

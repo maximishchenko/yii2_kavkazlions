@@ -64,6 +64,12 @@ if ($imageUrl !== null) {
                     </tbody>
                 </table>
 
+                <?php if ((int) $model->date_start > strtotime('today')): ?>
+                    <div class="event-detail-countdown">
+                        <?= $this->render('_countdown', ['deadline' => (int) $model->date_start]) ?>
+                    </div>
+                <?php endif; ?>
+
                 <?php if (!empty($model->description)): ?>
                     <div class="event-detail-description prose">
                         <?= $model->description ?>
