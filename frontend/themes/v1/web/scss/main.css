@@ -2142,6 +2142,12 @@ table.data th {
     background-attachment: fixed;
   }
 }
+/* внутренние parallax-блоки истории без fixed-фона на мобильных скрываем */
+@media (hover: none), (max-width: 900px) {
+  .history-list > .history-parallax {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .home-parallax, .contacts-parallax, .sponsors-parallax {
     background-attachment: scroll !important;
