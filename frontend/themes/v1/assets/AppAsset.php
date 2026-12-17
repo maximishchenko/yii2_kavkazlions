@@ -15,6 +15,7 @@ class AppAsset extends BaseAssetBundle
     ];
     public $js = [
         'js/main.js',
+        'js/maps.js',
         'js/countdown.js',
     ];
     public $jsOptions = [

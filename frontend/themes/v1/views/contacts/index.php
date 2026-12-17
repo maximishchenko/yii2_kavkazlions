@@ -127,26 +127,7 @@ $this->params['breadcrumbs'][] = $this->title;
             </div>
         </section>
 
-        <?php
-        $mapPoints = [];
-        foreach ($contacts as $contact) {
-            if (!is_numeric($contact->latitude) || !is_numeric($contact->longitude)) {
-                continue;
-            }
-
-            $mapPoints[] = [
-                'latitude' => (float) $contact->latitude,
-                'longitude' => (float) $contact->longitude,
-                'name' => $contact->name,
-                'address' => $contact->address,
-                'phone' => $contact->phone,
-                'email' => $contact->email,
-            ];
-        }
-        ?>
-        <div class="map-ph" data-animate data-maps-api-key="<?= Yii::$app->configManager->getItemValue('mapApiKey') ?>" data-points="<?= \yii\helpers\Html::encode(\yii\helpers\Json::encode($mapPoints)) ?>">
-            <?= Yii::t('app', 'Map was here') ?>
-        </div>
+        <?= $this->render('_map', ['contacts' => $contacts]) ?>
 
         <section class="contacts-parallax" data-animate<?= $contactsParallaxImageStyle ?>>
             <div class="contacts-parallax-overlay"></div>

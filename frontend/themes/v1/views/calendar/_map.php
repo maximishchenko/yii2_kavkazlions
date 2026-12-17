@@ -1,8 +1,6 @@
 <?php
 
 use frontend\models\Events;
-use yii\helpers\Html;
-use yii\helpers\Json;
 
 /** @var Events[] $models */
 
@@ -16,35 +14,17 @@ foreach ($models as $model) {
     $key = $model->latitude . ',' . $model->longitude;
     if (!isset($points[$key])) {
         $points[$key] = [
-            'latitude' => (float) $model->latitude,
-            'longitude' => (float) $model->longitude,
-            'name' => Html::encode(trim($model->location)),
+            'coordinates' => [(float) $model->longitude, (float) $model->latitude],
+            'name' => trim($model->location),
             'events' => [],
         ];
     }
-    $dates = Yii::$app->formatter->asDate($model->date_start);
-    if ((int) $model->date_end !== (int) $model->date_start) {
-        $dates .= ' — ' . Yii::$app->formatter->asDate($model->date_end);
-    }
-    $name = Html::encode($model->name);
-    $points[$key]['events'][] = Html::encode($dates) . '<br>' . ($model->slug
-        ? Html::a($name, ['/calendar/' . $model->slug])
-        : $name);
+    $points[$key]['events'][] = $model;
 }
 
-if (!$points || !($apiKey = Yii::$app->configManager->getItemValue('mapApiKey'))) {
-    return;
-}
-?>
-<section class="events-map" hidden>
-    <div class="section-title">
-        <h2><?= Yii::t('app', 'Calendar Map') ?></h2>
-    </div>
-    <div class="map-ph" data-maps-api-key="<?= Html::encode($apiKey) ?>"
-         data-points="<?= Html::encode(Json::encode(array_values($points))) ?>"></div>
-    <small>
-        <?= Yii::t('app', 'Calendar City Coordinates') ?>
-        <a href="https://www.geonames.org/">GeoNames</a>
-        (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
-    </small>
-</section>
+echo $this->render('@frontend/views/layouts/includes/_map', [
+    'points' => $points,
+    'title' => Yii::t('app', 'Calendar Map'),
+    'showTitle' => true,
+    'isCalendar' => true,
+]);

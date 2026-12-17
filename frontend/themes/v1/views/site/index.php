@@ -219,29 +219,7 @@ document.querySelectorAll('.chronicles-main-slider').forEach(function (el) {
 });
 JS, \yii\web\View::POS_END);
         ?>
-
-        <?php
-        $mapPoints = [];
-        foreach ($contacts as $contact) {
-            if (!is_numeric($contact->latitude) || !is_numeric($contact->longitude)) {
-                continue;
-            }
-
-            $mapPoints[] = [
-                'latitude' => (float) $contact->latitude,
-                'longitude' => (float) $contact->longitude,
-                'name' => $contact->name,
-                'address' => $contact->address,
-                'phone' => $contact->phone,
-                'email' => $contact->email,
-            ];
-        }
-        ?>
-        <div class="section-title" data-animate>
-            <h2><?= Yii::t('app', 'Training Locations') ?></h2>
-        </div>
-        <div class="map-ph" data-animate data-maps-api-key="<?= Yii::$app->configManager->getItemValue('mapApiKey') ?>" data-points="<?= Html::encode(\yii\helpers\Json::encode($mapPoints)) ?>">
-            <?= Yii::t('app', 'Map was here') ?>
-        </div>
     <?php endif; ?>
+
+    <?= $this->render('@frontend/views/contacts/_map', ['contacts' => $contacts, 'showTitle' => true]) ?>
 </div>

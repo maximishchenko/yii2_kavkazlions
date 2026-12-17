@@ -1,0 +1,142 @@
+/* Яндекс Карты */
+.club-map { margin-top: 24px; min-width: 0; }
+.club-map [hidden] { display: none; }
+.club-map small { display: block; color: var(--muted); margin-top: 8px; }
+.club-map__frame {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(450px, 36vw, 500px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #202125;
+}
+.club-map__frame.is-expanded {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  z-index: 100;
+}
+body:has(.club-map__frame.is-expanded) { overflow: hidden; }
+.club-map__canvas { position: absolute; inset: 0; z-index: 0; }
+.club-map__error { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+.club-map__tools {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  gap: 6px;
+}
+.club-map__tools button, .club-map__close {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: var(--text);
+  border: 1px solid #ffffff38;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 2px 10px #0006;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.club-map__tools button:hover, .club-map__close:hover,
+.club-map__tools button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); }
+.club-map__tools svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.club-map__tools [data-action="fit"] { margin-top: 6px; }
+
+.club-pin {
+  position: relative;
+  display: block;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--brand);
+  background: #fff url('/images/static/logo.webp') center / 94% no-repeat;
+  box-shadow: 0 3px 12px #000a;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s;
+}
+.club-pin:hover, .club-pin:focus-visible, .club-pin[aria-expanded="true"] {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 0 0 4px #c8102e55, 0 0 22px #c8102eaa;
+}
+.club-pin span {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 24px;
+  padding: 0 5px;
+  border: 2px solid #fff;
+  border-radius: 14px;
+  background: var(--brand);
+  color: #fff;
+  font: 700 12px/20px "Montserrat", sans-serif;
+}
+.club-map__panel {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 350px;
+  max-width: calc(100% - 90px);
+  max-height: calc(100% - 76px);
+  display: flex;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius);
+  border: 1px solid #ffffff26;
+  border-left: 4px solid var(--brand);
+  box-shadow: 0 8px 36px #0009;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.club-map__close { position: absolute; top: 8px; right: 10px; font-size: 24px; width: 34px; height: 34px; }
+.club-map__details { width: 100%; padding: 18px; overflow: auto; overscroll-behavior: contain; scrollbar-color: var(--brand) var(--line); }
+.club-map__details h3 { margin: 0 28px 14px 0; font-size: 1.05rem; }
+.club-map__details ul { margin: 0; padding: 0; list-style: none; }
+.club-map__details li { padding: 12px 0; border-top: 1px solid #ffffff26; font-weight: 600; }
+.club-map__details li:last-child { padding-bottom: 0; }
+.club-map__details li span { display: block; margin-bottom: 4px; color: var(--muted); font-size: .82rem; }
+.club-map__details a { text-decoration: none; overflow-wrap: anywhere; }
+.club-map__details a:hover { text-decoration: underline; }
+.club-map__details p { margin: 0 0 6px; }
+.club-map__details .btn { margin-top: 12px; }
+@media (max-width: 1024px) {
+  .club-map__frame { height: 380px; }
+}
+@media (max-width: 760px) {
+  .club-map[data-kind="venues"] .club-map__frame:not(.is-expanded) { height: 420px; }
+}
+@media (max-width: 600px) {
+  .club-map__frame { height: 320px; }
+  .club-pin { width: 46px; height: 46px; }
+  .club-map__tools { top: 10px; left: 10px; }
+  .club-map__panel { top: 10px; right: 10px; max-width: calc(100% - 72px); max-height: calc(100% - 68px); }
+  .club-map__details { padding: 14px; }
+  .club-map__details h3 { margin-right: 35px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .club-pin { animation: club-pin-in .28s ease-out; }
+  .club-map__panel { animation: club-panel-in .2s ease-out; }
+}
+@keyframes club-pin-in {
+  from { opacity: 0; transform: translate(-50%, -65%) scale(.8); }
+}
+@keyframes club-panel-in {
+  from { opacity: 0; transform: translateX(10px); }
+}
