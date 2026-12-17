@@ -26,7 +26,7 @@ $this->params['breadcrumbs'][] = (string) $year;
     'itemView' => '_chronicle',
     'layout' => '{items}',
     'options' => ['tag' => 'div', 'class' => 'cards chronicles-cards'],
-    'itemOptions' => ['tag' => 'article', 'class' => 'card'],
+    'itemOptions' => ['tag' => 'article', 'class' => 'card', 'data-animate' => true],
     'emptyText' => '',
 ]) ?>
 <?= LinkPager::widget(['pagination' => $dataProvider->getPagination()]) ?>

@@ -23,7 +23,7 @@ $leadersProvider = new ActiveDataProvider([
 </h1>
 
 <?php if ($model->description): ?>
-    <section class="home-parallax management-parallax"<?php if ($backgroundImageUrl = $model->getBackgroundImageUrl()): ?> style="background-image: url('<?= Html::encode($backgroundImageUrl) ?>')"<?php endif; ?>>
+    <section class="home-parallax management-parallax" data-animate<?php if ($backgroundImageUrl = $model->getBackgroundImageUrl()): ?> style="background-image: url('<?= Html::encode($backgroundImageUrl) ?>')"<?php endif; ?>>
         <div class="home-parallax-overlay"></div>
         <div class="home-parallax-content prose">
             <?= Html::decode($model->description) ?>
@@ -43,6 +43,7 @@ $leadersProvider = new ActiveDataProvider([
     'itemOptions' => [
         'tag' => 'div',
         'class' => 'person',
+        'data-animate' => true,
     ],
     'emptyText' => '',
 ]) ?>

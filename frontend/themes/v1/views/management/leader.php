@@ -21,7 +21,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= Html::encode($this->title) ?>
 </h1>
 
-<div class="leader-profile">
+<div class="leader-profile" data-animate>
     <div class="leader-profile__photo">
         <?php if ($imageUrl = $model->getImageUrl()): ?>
             <a href="<?= $imageUrl ?>" data-fancybox="leader-photo" data-caption="<?= Html::encode($model->name) ?>">

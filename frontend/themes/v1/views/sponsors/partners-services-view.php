@@ -43,7 +43,7 @@ $images = $model->partnerServicesImages;
 <h1 class="page-title">
     <?= Html::encode($this->title) ?>
 </h1>
-<section class="home-parallax partners-services-parallax"<?= $parallaxImageStyle ?>>
+<section class="home-parallax partners-services-parallax" data-animate<?= $parallaxImageStyle ?>>
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">
@@ -54,7 +54,7 @@ $images = $model->partnerServicesImages;
 
 <div class="layout">
     <div class="content">
-        <div class="leader-profile">
+        <div class="leader-profile" data-animate>
             <div class="leader-profile__photo">
                 <?php if ($images): ?>
                     <div class="swiper partner-service-slider">
@@ -94,7 +94,7 @@ $images = $model->partnerServicesImages;
 </div>
 
 
-<section class="home-parallax partners-services-parallax"<?= $parallaxImageStyle ?>>
+<section class="home-parallax partners-services-parallax" data-animate<?= $parallaxImageStyle ?>>
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">

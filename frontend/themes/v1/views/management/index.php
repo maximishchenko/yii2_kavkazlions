@@ -24,6 +24,7 @@ $this->params['breadcrumbs'][] = $this->title;
     'itemOptions' => [
         'tag' => 'div',
         'class' => 'person',
+        'data-animate' => true,
     ],
     'emptyText' => Yii::t('app', 'Management Companies Not Found'),
     'emptyTextOptions' => ['class' => 'management-companies__empty'],

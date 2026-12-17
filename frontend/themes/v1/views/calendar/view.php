@@ -25,7 +25,7 @@ if ($imageUrl !== null) {
 
 <div class="layout full">
     <div class="content">
-        <article class="event-detail">
+        <article class="event-detail" data-animate>
             <div class="event-detail-grid">
                 <?php if ($imageUrl !== null): ?>
                     <a class="event-detail-img-link" href="<?= Html::encode($imageUrl) ?>" data-fancybox="event" data-caption="<?= Html::encode($model->name) ?>">

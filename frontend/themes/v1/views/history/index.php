@@ -24,7 +24,7 @@ $parallaxImageStyle = $parallaxImageUrl
     <?= $this->title ?>
 </h1>
 
-<section class="home-parallax history-parallax"<?= $parallaxImageStyle ?>>
+<section class="home-parallax history-parallax" data-animate<?= $parallaxImageStyle ?>>
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">
@@ -45,12 +45,13 @@ $parallaxImageStyle = $parallaxImageUrl
         return [
             'tag' => 'article',
             'class' => 'history-item' . ($model->image ? '' : ' history-item--no-image'),
+            'data-animate' => true,
         ];
     },
     'emptyText' => '',
 ]) ?>
 
-<section class="home-parallax history-parallax"<?= $parallaxImageStyle ?>>
+<section class="home-parallax history-parallax" data-animate<?= $parallaxImageStyle ?>>
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">

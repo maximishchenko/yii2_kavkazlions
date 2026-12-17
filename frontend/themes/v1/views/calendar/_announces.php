@@ -76,9 +76,14 @@ $renderEvent = static function (Events $model): void {
 if (empty($currentEvents) && empty($nearestEvents) && empty($pastEvents)) {
     return;
 }
-?>
 
-<div class="events-announces">
+if (!empty($animate)): ?>
+    <div class="section-title home-events-title" data-animate>
+        <h2><?= Yii::t('app', 'Events Announcements') ?></h2>
+    </div>
+<?php endif; ?>
+
+<div class="events-announces"<?= !empty($animate) ? ' data-animate' : '' ?>>
 
 <?php if (!empty($currentEvents)): ?>
     <div class="events-announce events-announce--today">

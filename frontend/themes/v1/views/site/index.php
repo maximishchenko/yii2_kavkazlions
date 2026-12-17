@@ -51,7 +51,7 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
                         $caption .= Html::tag('div', $description, ['class' => 'slide-description']);
                     }
 
-                    $slideContent = $mediaContent . Html::tag('div', $caption, ['class' => 'slide-caption']);
+                    $slideContent = $mediaContent . Html::tag('div', $caption, ['class' => 'slide-caption' . ($n === 0 ? ' slide-caption--intro' : '')]);
                     $slideOptions = ['class' => 'slide' . ($isVideo ? ' slide-video' : '') . ($n === 0 ? ' is-active' : '')];
 
                     if ($url !== '') {
@@ -72,10 +72,10 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
     </section>
 <?php endif; ?>
 <div class="site-index">
-    <?= $this->render('@frontend/views/calendar/_announces') ?>
+    <?= $this->render('@frontend/views/calendar/_announces', ['animate' => true]) ?>
 
     <?php if ($advantages): ?>
-        <section class="home-benefits" aria-labelledby="benefits-title">
+        <section class="home-benefits" aria-labelledby="benefits-title" data-animate>
             <div class="section-title">
                 <h2 id="benefits-title"><?= Yii::t('app', 'Our Advantages') ?></h2>
             </div>
@@ -122,14 +122,14 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
 
     <?php if ($categories): ?>
         <section class="chronicles-main-section">
-            <div class="section-title">
+            <div class="section-title" data-animate>
                 <h2><?= Yii::t('app', 'Briefly About The Main') ?></h2>
             </div>
 
             <?php foreach ($categories as $category): ?>
-                <?= $this->render('@frontend/views/chronicles/_parallax', ['category' => $category]) ?>
+                <?= $this->render('@frontend/views/chronicles/_parallax', ['category' => $category, 'animate' => true]) ?>
 
-                <div class="chronicles-main-block">
+                <div class="chronicles-main-block" data-animate>
                     <div class="chronicles-main-block__head">
                         <h3 class="chronicles-main-block__title">
                             <?= Html::a(Html::encode($category->name), ['/chronicles/view', 'slug' => $category->slug]) ?>
@@ -235,7 +235,7 @@ JS, \yii\web\View::POS_END);
             ];
         }
         ?>
-        <div class="map-ph" data-maps-api-key="<?= Yii::$app->configManager->getItemValue('mapApiKey') ?>" data-points="<?= Html::encode(\yii\helpers\Json::encode($mapPoints)) ?>">
+        <div class="map-ph" data-animate data-maps-api-key="<?= Yii::$app->configManager->getItemValue('mapApiKey') ?>" data-points="<?= Html::encode(\yii\helpers\Json::encode($mapPoints)) ?>">
             <?= Yii::t('app', 'Map was here') ?>
         </div>
     <?php endif; ?>

@@ -22,7 +22,7 @@ foreach ($models as $model) {
     <?= $this->title ?>
 </h1>
 
-<?= $this->render('_announces', ['models' => $models]) ?>
+<?= $this->render('_announces', ['models' => $models, 'animate' => true]) ?>
 
 <div class="layout full">
     <div class="content">
@@ -31,7 +31,7 @@ foreach ($models as $model) {
                 <h2 class="events-year-title"><?= $year ?></h2>
                 <div class="events-list">
                     <?php foreach ($yearEvents as $model): ?>
-                        <div class="event-card">
+                        <div class="event-card" data-animate>
                             <div class="event-card-head">
                                 <span class="event-card-dates">
                                     <?= Html::encode(Yii::$app->formatter->asDate($model->date_start)) ?>

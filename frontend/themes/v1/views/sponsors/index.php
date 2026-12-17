@@ -18,7 +18,7 @@ $parallaxImageStyle = $parallaxImageUrl
     <?= $this->title ?>
 </h1>
 
-<section class="home-parallax sponsors-parallax"<?= $parallaxImageStyle ?> aria-label="<?= $this->title ?>">
+<section class="home-parallax sponsors-parallax" data-animate<?= $parallaxImageStyle ?> aria-label="<?= $this->title ?>">
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">
@@ -32,7 +32,7 @@ $parallaxImageStyle = $parallaxImageUrl
         <?= ListView::widget([
             'dataProvider' => $dataProvider,
             'options' => ['class' => 'sponsors-list'],
-            'itemOptions' => ['class' => 'sponsor-card'],
+            'itemOptions' => ['class' => 'sponsor-card', 'data-animate' => true],
             'itemView' => static function ($model) {
                 return Html::tag('h2', Html::encode($model->name), ['class' => 'sponsor-card-name']);
             },
@@ -43,7 +43,7 @@ $parallaxImageStyle = $parallaxImageUrl
     <?= $this->render('_sidebar', ['activePage' => 'index']) ?>
 </div>
 
-<section class="home-parallax sponsors-parallax"<?= $parallaxImageStyle ?> aria-label="<?= Yii::t('app', 'Sponsors Index Parallax Bottom Title') ?>">
+<section class="home-parallax sponsors-parallax" data-animate<?= $parallaxImageStyle ?> aria-label="<?= Yii::t('app', 'Sponsors Index Parallax Bottom Title') ?>">
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">

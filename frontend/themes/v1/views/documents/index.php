@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = $this->title;
     'itemView' => '_category',
     'layout' => '{items}',
     'options' => ['tag' => 'ul', 'class' => 'document-categories'],
-    'itemOptions' => ['tag' => 'li', 'class' => 'sponsor-card'],
+    'itemOptions' => ['tag' => 'li', 'class' => 'sponsor-card', 'data-animate' => true],
     'emptyText' => Yii::t('app', 'No categories found.'),
     'emptyTextOptions' => ['tag' => 'li'],
 ]) ?>

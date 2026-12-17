@@ -652,3 +652,48 @@ table.data th { background: var(--brand); color: #fff; }
     grid-column: auto;
   }
 }
+
+/* home sections spacing */
+.home .home-events-title {
+  margin: 64px 0 32px;
+}
+.home .events-announces {
+  margin: 0 0 64px;
+}
+.home .home-benefits {
+  margin: 64px 0;
+}
+.home .chronicles-main-section {
+  margin: 64px 0;
+}
+.home .chronicles-main-section > .section-title {
+  margin: 0 0 32px;
+}
+.home .home-parallax {
+  margin: 64px 0;
+}
+.home .chronicles-main-block {
+  margin-bottom: 64px;
+}
+.home .map-ph {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .home .home-events-title {
+    margin: 40px 0 24px;
+  }
+  .home .events-announces {
+    margin: 0 0 40px;
+  }
+  .home .home-benefits,
+  .home .chronicles-main-section,
+  .home .home-parallax {
+    margin: 40px 0;
+  }
+  .home .chronicles-main-section > .section-title {
+    margin-bottom: 24px;
+  }
+  .home .chronicles-main-block {
+    margin-bottom: 40px;
+  }
+}

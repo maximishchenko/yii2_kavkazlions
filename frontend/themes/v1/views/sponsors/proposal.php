@@ -19,7 +19,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= $this->title ?>
 </h1>
 
-<section class="home-parallax sponsors-parallax"<?= $parallaxImageStyle ?> aria-label="<?= $this->title ?>">
+<section class="home-parallax sponsors-parallax" data-animate<?= $parallaxImageStyle ?> aria-label="<?= $this->title ?>">
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">
@@ -31,7 +31,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="layout">
     <div class="content">
         <?php if ($sponsorsProposal): ?>
-            <div class="prose">
+            <div class="prose" data-animate>
                 <?= $sponsorsProposal ?>
             </div>
         <?php endif; ?>
@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= $this->render('_sidebar', ['activePage' => 'proposal']) ?>
 </div>
 
-<section class="home-parallax sponsors-parallax"<?= $parallaxImageStyle ?> aria-label="<?= $this->title ?>">
+<section class="home-parallax sponsors-parallax" data-animate<?= $parallaxImageStyle ?> aria-label="<?= $this->title ?>">
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">

@@ -23,7 +23,7 @@ $parallaxImageStyle = $parallaxImageUrl
     <?= $this->title ?>
 </h1>
 
-<section class="home-parallax partners-services-parallax"<?= $parallaxImageStyle ?>>
+<section class="home-parallax partners-services-parallax" data-animate<?= $parallaxImageStyle ?>>
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">
@@ -37,7 +37,7 @@ $parallaxImageStyle = $parallaxImageUrl
         <?= ListView::widget([
             'dataProvider' => $dataProvider,
             'options' => ['class' => 'cards partner-services-list'],
-            'itemOptions' => ['tag' => 'article', 'class' => 'card'],
+            'itemOptions' => ['tag' => 'article', 'class' => 'card', 'data-animate' => true],
             'itemView' => static function ($model) {
                 $imageContent = '';
 
@@ -80,7 +80,7 @@ $parallaxImageStyle = $parallaxImageUrl
     <?= $this->render('_sidebar', ['activePage' => 'partners-services']) ?>
 </div>
 
-<section class="home-parallax partners-services-parallax"<?= $parallaxImageStyle ?>>
+<section class="home-parallax partners-services-parallax" data-animate<?= $parallaxImageStyle ?>>
     <div class="home-parallax-overlay"></div>
     <div class="home-parallax-content">
         <h2 class="home-parallax-title">

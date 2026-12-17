@@ -23,6 +23,7 @@ $this->params['breadcrumbs'][] = $this->title;
     'itemOptions' => [
         'tag' => 'article',
         'class' => 'card',
+        'data-animate' => true,
     ],
     'emptyText' => '',
 ]) ?>

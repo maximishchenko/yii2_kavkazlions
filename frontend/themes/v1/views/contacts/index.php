@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="content">
         <div class="contact-grid">
             <?php if ($contacts): ?>
-            <div class="contact-card">
+            <div class="contact-card" data-animate>
                 <h3>
                     <?= Yii::t('app', 'Addresses') ?>
                 </h3>
@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 </p>
             </div>
             <?php endif; ?>
-            <div class="contact-card">
+            <div class="contact-card" data-animate>
                 <h3>
                     <?= Yii::t('app', 'Contacts Block') ?>
                 </h3>
@@ -71,7 +71,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 </p>
                 <?php endif; ?>
             </div>
-            <div class="contact-card">
+            <div class="contact-card" data-animate>
                 <h3>
                     <?= Yii::t('app', 'We are in socials') ?>
                 </h3>
@@ -111,7 +111,7 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
 
-        <section class="contacts-parallax"<?= $contactsParallaxImageStyle ?>>
+        <section class="contacts-parallax" data-animate<?= $contactsParallaxImageStyle ?>>
             <div class="contacts-parallax-overlay"></div>
             <div class="contacts-parallax-content">
                 <?php if ($contactsParallaxTitle): ?>
@@ -144,11 +144,11 @@ $this->params['breadcrumbs'][] = $this->title;
             ];
         }
         ?>
-        <div class="map-ph" data-maps-api-key="<?= Yii::$app->configManager->getItemValue('mapApiKey') ?>" data-points="<?= \yii\helpers\Html::encode(\yii\helpers\Json::encode($mapPoints)) ?>">
+        <div class="map-ph" data-animate data-maps-api-key="<?= Yii::$app->configManager->getItemValue('mapApiKey') ?>" data-points="<?= \yii\helpers\Html::encode(\yii\helpers\Json::encode($mapPoints)) ?>">
             <?= Yii::t('app', 'Map was here') ?>
         </div>
 
-        <section class="contacts-parallax"<?= $contactsParallaxImageStyle ?>>
+        <section class="contacts-parallax" data-animate<?= $contactsParallaxImageStyle ?>>
             <div class="contacts-parallax-overlay"></div>
             <div class="contacts-parallax-content">
                 <?php if ($contactsBottomParallaxTitle): ?>

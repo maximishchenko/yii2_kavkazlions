@@ -26,7 +26,7 @@ $this->params['breadcrumbs'][] = $this->title;
         'itemView' => '_category',
         'layout' => '{items}',
         'options' => ['tag' => 'ul', 'class' => 'document-categories'],
-        'itemOptions' => ['tag' => 'li', 'class' => 'sponsor-card'],
+        'itemOptions' => ['tag' => 'li', 'class' => 'sponsor-card', 'data-animate' => true],
     ]) ?>
 <?php endif; ?>
 <?php if ($documents->getCount() > 0): ?>
@@ -38,7 +38,7 @@ $this->params['breadcrumbs'][] = $this->title;
         },
         'layout' => '{items}',
         'options' => ['tag' => 'ul', 'class' => 'doc-list document-links'],
-        'itemOptions' => ['tag' => 'li'],
+        'itemOptions' => ['tag' => 'li', 'data-animate' => true],
     ]) ?>
 <?php endif; ?>
 </div>

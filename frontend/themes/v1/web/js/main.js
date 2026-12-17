@@ -13,6 +13,7 @@
       clearTimeout(loadingTimeout);
       clearTimeout(minimumDisplayTimeout);
       homeLoader.hidden = true;
+      document.body.classList.add('home-ready');
     }
     function hideAfterMinimumDisplay() {
       var remaining = minDisplayTime - (Date.now() - loaderShownAt);
@@ -22,6 +23,8 @@
     loadingTimeout = setTimeout(hideHomeLoader, 8000);
     if (document.readyState === 'complete') hideAfterMinimumDisplay();
     else window.addEventListener('load', hideAfterMinimumDisplay, {once: true});
+  } else if (document.body.classList.contains('home')) {
+    document.body.classList.add('home-ready');
   }
 
   // Мобильное меню
@@ -477,6 +480,29 @@
     window.addEventListener('resize', render);
     render();
   });
+
+  // Появление блоков при прокрутке
+  var revealSections = document.querySelectorAll('[data-animate]');
+  if (revealSections.length) {
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      revealSections.forEach(function (section) {
+        section.classList.add('is-visible');
+      });
+    } else {
+      var revealObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      revealSections.forEach(function (section) {
+        revealObserver.observe(section);
+      });
+    }
+  }
 
   document.querySelectorAll('[data-partner-service-gallery]').forEach(function (gallery) {
     var images = gallery.querySelectorAll('img');

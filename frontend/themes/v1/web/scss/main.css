@@ -2020,6 +2020,92 @@ table.data th {
     grid-column: auto;
   }
 }
+/* home sections spacing */
+.home .home-events-title {
+  margin: 64px 0 32px;
+}
+.home .events-announces {
+  margin: 0 0 64px;
+}
+.home .home-benefits {
+  margin: 64px 0;
+}
+.home .chronicles-main-section {
+  margin: 64px 0;
+}
+.home .chronicles-main-section > .section-title {
+  margin: 0 0 32px;
+}
+.home .home-parallax {
+  margin: 64px 0;
+}
+.home .chronicles-main-block {
+  margin-bottom: 64px;
+}
+.home .map-ph {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .home .home-events-title {
+    margin: 40px 0 24px;
+  }
+  .home .events-announces {
+    margin: 0 0 40px;
+  }
+  .home .home-benefits, .home .chronicles-main-section, .home .home-parallax {
+    margin: 40px 0;
+  }
+  .home .chronicles-main-section > .section-title {
+    margin-bottom: 24px;
+  }
+  .home .chronicles-main-block {
+    margin-bottom: 40px;
+  }
+}
+/* Появление блоков при прокрутке снизу вверх */
+.js [data-animate] {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  will-change: opacity, transform;
+}
+.js [data-animate].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+.js .contact-grid .contact-card:nth-child(2) {
+  transition-delay: 0.25s;
+}
+.js .contact-grid .contact-card:nth-child(3) {
+  transition-delay: 0.35s;
+}
+/* Появление текста первого слайда после скрытия заставки загрузки */
+.js .home .slide-caption--intro .slide-title, .js .home .slide-caption--intro .slide-description {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.js .home.home-ready .slide-caption--intro .slide-title, .js .home.home-ready .slide-caption--intro .slide-description {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+.js .home.home-ready .slide-caption--intro .slide-title {
+  transition-delay: 0.25s;
+}
+.js .home.home-ready .slide-caption--intro .slide-description {
+  transition-delay: 0.45s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-animate], .js .home .slide-caption--intro .slide-title, .js .home .slide-caption--intro .slide-description {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
 /* десктоп: эмблема слева, меню по центру страницы, контакты справа */
 @media (min-width: 761px) {
   .bar {

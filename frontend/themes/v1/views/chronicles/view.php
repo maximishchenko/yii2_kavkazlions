@@ -15,9 +15,9 @@ $this->params['breadcrumbs'][] = $category->name;
     <?= $this->title ?>
 </h1>
 
-<?= $this->render('_parallax', ['category' => $category]) ?>
+<?= $this->render('_parallax', ['category' => $category, 'animate' => true]) ?>
 
-<div class="layout">
+<div class="layout" data-animate>
     <div class="content">
         <h2><?= Yii::t('app', 'Archives By Year') ?></h2>
 
@@ -41,4 +41,4 @@ $this->params['breadcrumbs'][] = $category->name;
     <?= $this->render('_sidebar', ['categories' => $categories, 'category' => $category]) ?>
 </div>
 
-<?= $this->render('_parallax', ['category' => $category]) ?>
+<?= $this->render('_parallax', ['category' => $category, 'animate' => true]) ?>

@@ -19,7 +19,7 @@ $this->params['breadcrumbs'][] = ['label' => $category->name, 'url' => ['/chroni
 $this->params['breadcrumbs'][] = ['label' => date('Y', (int) $model->published_at), 'url' => ['/chronicles/year', 'slug' => $category->slug, 'year' => date('Y', (int) $model->published_at)]];
 $this->params['breadcrumbs'][] = $model->name;
 ?>
-<div class="layout">
+<div class="layout" data-animate>
     <div class="content">
         <div class="chronicle-detail">
     <div class="chronicle-detail__media">
@@ -52,7 +52,7 @@ $this->params['breadcrumbs'][] = $model->name;
 </div>
 
 <?php if ($model->chroniclesMedia): ?>
-    <div class="chronicle-gallery">
+    <div class="chronicle-gallery" data-animate>
         <?php foreach ($model->chroniclesMedia as $media): ?>
             <?php if ($media->media_type === ChroniclesMedia::MEDIA_TYPE_VIDEO): ?>
                 <?= Html::tag('video', '', [
@@ -74,10 +74,10 @@ $this->params['breadcrumbs'][] = $model->name;
     </div>
 <?php endif; ?>
 
-<?= $this->render('_parallax', ['category' => $category]) ?>
+<?= $this->render('_parallax', ['category' => $category, 'animate' => true]) ?>
 
 <?php if ($latest): ?>
-    <section class="chronicle-news benefits-slider" data-benefits-slider>
+    <section class="chronicle-news benefits-slider" data-benefits-slider data-animate>
         <h2 class="section-title"><?= Yii::t('app', 'Latest News') ?></h2>
         <div class="benefits-viewport">
             <div class="benefits-track">

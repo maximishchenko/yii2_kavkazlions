@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="layout">
 <div class="content">
 <?php if ($document->description): ?>
-    <div class="prose"><?= HtmlPurifier::process(Html::decode($document->description), static function ($config) {
+    <div class="prose" data-animate><?= HtmlPurifier::process(Html::decode($document->description), static function ($config) {
         $definition = $config->getHTMLDefinition(true);
         $definition->addElement('video', 'Inline', 'Flow', 'Common', [
             'src' => 'URI',
@@ -48,7 +48,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 $extension = pathinfo($attachment->attach, PATHINFO_EXTENSION);
                 $downloadName = $attachment->name . ($extension !== '' ? '.' . $extension : '');
                 ?>
-                <li>
+                <li data-animate>
                     <?= Html::beginTag('a', ['href' => '/' . DocumentsAttach::UPLOAD_PATH . rawurlencode($attachment->attach), 'download' => $downloadName]) ?>
                     <span class="doc-icon" aria-hidden="true">↓</span>
                     <div>
