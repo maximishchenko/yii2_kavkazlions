@@ -2074,6 +2074,12 @@ table.data th {
   transform: translateY(0);
   will-change: auto;
 }
+/* transform и will-change: transform на самом блоке ломают background-attachment: fixed */
+.js .home-parallax[data-animate], .js .contacts-parallax[data-animate], .js .sponsors-parallax[data-animate] {
+  transform: none;
+  will-change: opacity;
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
 .js .contact-grid .contact-card:nth-child(2) {
   transition-delay: 0.25s;
 }

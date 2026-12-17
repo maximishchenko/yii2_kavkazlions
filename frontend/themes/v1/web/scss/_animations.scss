@@ -12,6 +12,15 @@
   will-change: auto;
 }
 
+/* transform и will-change: transform на самом блоке ломают background-attachment: fixed */
+.js .home-parallax[data-animate],
+.js .contacts-parallax[data-animate],
+.js .sponsors-parallax[data-animate] {
+  transform: none;
+  will-change: opacity;
+  transition: opacity 1s cubic-bezier(.22, 1, .36, 1) .15s;
+}
+
 .js .contact-grid .contact-card:nth-child(2) {
   transition-delay: .25s;
 }
