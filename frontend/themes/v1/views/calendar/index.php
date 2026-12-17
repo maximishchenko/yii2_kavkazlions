@@ -75,5 +75,7 @@ foreach ($models as $model) {
         <?php else: ?>
             <p><?= Yii::t('app', 'Calendar No Events') ?></p>
         <?php endif; ?>
+
+        <?= $this->render('_map', ['models' => $models]) ?>
     </div>
 </div>

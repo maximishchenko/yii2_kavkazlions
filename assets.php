@@ -29,9 +29,15 @@ return [
         'basePath' => '@webroot/assets',
         'baseUrl' => '@web/assets',
         'linkAssets' => true,
+        'converter' => [
+            'class' => \lucidtaz\yii2scssphp\ScssAssetConverter::class,
+            'forceConvert' => true,
+        ],
         'appendTimestamp' => true,
         'hashCallback' => require __DIR__ . '/frontend/config/asset-hash.php',
         'bundles' => [
+            // Файлы WOFF2 для preload нельзя объединять с CSS.
+            \frontend\themes\v1\assets\FontPreloadAsset::class => false,
             'yii\web\JqueryAsset' => false,
             'yii\bootstrap\BootstrapPluginAsset' => false,
             'yii\bootstrap\BootstrapAsset' => false,

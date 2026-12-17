@@ -8,6 +8,7 @@ use frontend\controllers\BaseController;
 use frontend\models\Advantages;
 use frontend\models\ChroniclesCategory;
 use frontend\models\Contacts;
+use frontend\models\Events;
 use frontend\models\Slider;
 use yii\web\ErrorAction;
 
@@ -49,6 +50,7 @@ final class SiteController extends BaseController
             'advantages' => $advantages,
             'categories' => $categories,
             'contacts' => $contacts,
+            'events' => Events::find()->orderBy(['date_start' => SORT_DESC])->all(),
             'sliders' => $sliders,
         ]);
     }

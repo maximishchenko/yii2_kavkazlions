@@ -283,43 +283,60 @@
     go(0);
   }
 
-  // Яндекс.Карта на странице контактов
-  var mapEl = document.querySelector('.map-ph[data-maps-api-key]');
-  if (mapEl && mapEl.dataset.mapsApiKey) {
+  // Яндекс Карты на главной, в контактах и афише
+  var mapElements = document.querySelectorAll('.map-ph[data-maps-api-key]:not([data-maps-api-key=""])');
+  if (mapElements.length) {
     var mapScript = document.createElement('script');
-    mapScript.src = 'https://api-maps.yandex.ru/2.1/?apikey=' + encodeURIComponent(mapEl.dataset.mapsApiKey) + '&lang=ru_RU';
+    mapScript.src = 'https://api-maps.yandex.ru/2.1/?apikey=' + encodeURIComponent(mapElements[0].dataset.mapsApiKey) + '&lang=ru_RU';
     mapScript.onload = function () {
       ymaps.ready(function () {
-        var points = JSON.parse(mapEl.dataset.points || '[]');
-        if (!points.length) return;
-        mapEl.textContent = '';
-        mapEl.classList.add('is-loaded');
-        var map = new ymaps.Map(mapEl, {
-          center: [points[0].latitude, points[0].longitude],
-          zoom: 17,
-          controls: ['zoomControl', 'fullscreenControl']
-        });
-        map.behaviors.disable('scrollZoom');
-        points.forEach(function (point) {
-          var hint = [point.name, point.address, point.phone, point.email]
-            .filter(Boolean)
-            .join('<br>');
-          map.geoObjects.add(new ymaps.Placemark([point.latitude, point.longitude], {
-            hintContent: point.name,
-            balloonContent: hint
-          }, {
-            iconLayout: 'default#image',
-            iconImageHref: '/images/static/logo.webp',
-            iconImageSize: [56, 56],
-            iconImageOffset: [-28, -56]
-          }));
-        });
-        if (points.length > 1) {
-          map.setBounds(map.geoObjects.getBounds(), {checkZoomRange: true, zoomMargin: 60});
-        }
+        Array.prototype.forEach.call(mapElements, initMap);
       });
     };
     document.head.appendChild(mapScript);
+  }
+
+  function initMap(mapEl) {
+    var points = JSON.parse(mapEl.dataset.points || '[]');
+    if (!points.length) return;
+    var eventsSection = mapEl.closest('.events-map');
+    if (eventsSection) eventsSection.hidden = false;
+    mapEl.textContent = '';
+    mapEl.classList.add('is-loaded');
+    var map = new ymaps.Map(mapEl, {
+      center: [points[0].latitude, points[0].longitude],
+      zoom: eventsSection ? 10 : 17,
+      controls: ['zoomControl', 'fullscreenControl']
+    });
+    map.behaviors.disable('scrollZoom');
+    var logo = {href: '/images/static/logo.webp', size: [56, 56], offset: [-28, -56]};
+    var markers = eventsSection ? new ymaps.Clusterer({
+      clusterIcons: [logo],
+      clusterIconContentLayout: ymaps.templateLayoutFactory.createClass(
+        '<span class="events-map-count">{{ properties.geoObjects.length }}</span>'
+      )
+    }) : map.geoObjects;
+    points.forEach(function (point) {
+      var properties = {hintContent: point.name};
+      if (eventsSection) {
+        properties.balloonContentHeader = point.name;
+        properties.balloonContentBody = '<div class="events-map-list">' + point.events.join('<br><br>') + '</div>';
+      } else {
+        properties.balloonContent = [point.name, point.address, point.phone, point.email]
+          .filter(Boolean)
+          .join('<br>');
+      }
+      markers.add(new ymaps.Placemark([point.latitude, point.longitude], properties, {
+        iconLayout: 'default#image',
+        iconImageHref: logo.href,
+        iconImageSize: logo.size,
+        iconImageOffset: logo.offset
+      }));
+    });
+    if (eventsSection) map.geoObjects.add(markers);
+    if (points.length > 1) {
+      map.setBounds(map.geoObjects.getBounds(), {checkZoomRange: true, zoomMargin: 60});
+    }
   }
 
   // Преимущества на главной

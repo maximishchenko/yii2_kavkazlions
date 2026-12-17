@@ -4,6 +4,7 @@
 /** @var frontend\models\Advantages[] $advantages */
 /** @var frontend\models\ChroniclesCategory[] $categories */
 /** @var frontend\models\Contacts[] $contacts */
+/** @var frontend\models\Events[] $events */
 /** @var frontend\models\Slider[] $sliders */
 
 use common\modules\content\enums\MediaType;
@@ -72,7 +73,8 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
     </section>
 <?php endif; ?>
 <div class="site-index">
-    <?= $this->render('@frontend/views/calendar/_announces', ['animate' => true]) ?>
+    <?= $this->render('@frontend/views/calendar/_announces', ['models' => $events, 'animate' => true]) ?>
+    <?= $this->render('@frontend/views/calendar/_map', ['models' => $events]) ?>
 
     <?php if ($advantages): ?>
         <section class="home-benefits" aria-labelledby="benefits-title" data-animate>
@@ -235,6 +237,9 @@ JS, \yii\web\View::POS_END);
             ];
         }
         ?>
+        <div class="section-title" data-animate>
+            <h2><?= Yii::t('app', 'Training Locations') ?></h2>
+        </div>
         <div class="map-ph" data-animate data-maps-api-key="<?= Yii::$app->configManager->getItemValue('mapApiKey') ?>" data-points="<?= Html::encode(\yii\helpers\Json::encode($mapPoints)) ?>">
             <?= Yii::t('app', 'Map was here') ?>
         </div>

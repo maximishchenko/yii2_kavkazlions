@@ -8,6 +8,8 @@ use common\modules\content\models\Events as CommonEvents;
 use backend\modules\content\models\query\EventsQuery;
 use backend\traits\FileTrait;
 use common\models\Sort;
+use common\services\EventGeocoder;
+use common\services\GeoNamesClient;
 use common\models\Status;
 use common\modules\content\enums\EventLevels;
 use Yii;
@@ -97,6 +99,10 @@ class Events extends CommonEvents
     public function beforeSave($insert): bool
     {
         if (parent::beforeSave($insert)) {
+            if ($insert || $this->cityChanged((string) $this->getOldAttribute('location'))) {
+                $this->latitude = null;
+                $this->longitude = null;
+            }
             
             if(!Yii::$app instanceof \yii\console\Application) {
                 if (Yii::$app->request->isPost || Yii::$app->request->isPut) {
@@ -116,6 +122,29 @@ class Events extends CommonEvents
         return false;
     }
     
+    private function cityChanged(string $previousLocation): bool
+    {
+        return GeoNamesClient::normalize($previousLocation) !== GeoNamesClient::normalize($this->location);
+    }
+
+    public function afterSave($insert, $changedAttributes): void
+    {
+        parent::afterSave($insert, $changedAttributes);
+        if (!$insert && (!isset($changedAttributes['location']) || !$this->cityChanged($changedAttributes['location']))) {
+            return;
+        }
+
+        try {
+            $point = Yii::createObject(EventGeocoder::class)->fill((int) $this->id, $this->location);
+            foreach ($point ?? [] as $attribute => $value) {
+                $this->setAttribute($attribute, $value);
+                $this->setOldAttribute($attribute, $value);
+            }
+        } catch (\Throwable $e) {
+            Yii::warning("Events #{$this->id}: " . $e->getMessage(), __METHOD__);
+        }
+    }
+
     public function beforeDelete(): bool
     {
         if (parent::beforeDelete()) {

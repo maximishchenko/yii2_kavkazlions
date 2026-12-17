@@ -13,6 +13,8 @@ use Yii;
  * @property int $id
  * @property string $name
  * @property string $location
+ * @property string|null $latitude
+ * @property string|null $longitude
  * @property int $age_from
  * @property int $age_to
  * @property string|null $level

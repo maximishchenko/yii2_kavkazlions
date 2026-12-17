@@ -5,6 +5,7 @@ declare(strict_types=1);
 return [
     'params' => [
         'adminEmail' => 'admin@example.com',
+        'geonamesUsername' => '',
         'user.passwordResetTokenExpire' => 3600,
     ],
     'components' => [

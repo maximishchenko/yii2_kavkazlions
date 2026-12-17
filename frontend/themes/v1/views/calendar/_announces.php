@@ -4,11 +4,7 @@ use frontend\models\Events;
 use yii\helpers\Html;
 
 /** @var yii\web\View $this */
-/** @var Events[]|null $models */
-
-if (!isset($models)) {
-    $models = Events::find()->orderBy(['date_start' => SORT_DESC])->all();
-}
+/** @var Events[] $models */
 
 // Мероприятия, проводимые сегодня (включая начавшиеся ранее)
 $today = strtotime('today');
