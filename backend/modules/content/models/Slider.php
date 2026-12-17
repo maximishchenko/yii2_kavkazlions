@@ -66,6 +66,7 @@ class Slider extends CommonSlider
     {
         return ArrayHelper::merge(parent::attributeLabels(), [
             'name' => Yii::t('app', 'Slider Name'),
+            'description' => Yii::t('app', 'Slider Description'),
             'url' => Yii::t('app', 'Slider Url'),
             'url_target' => Yii::t('app', 'Slider Url Target'),
             'media' => Yii::t('app', 'Slider Media'),
@@ -78,6 +79,7 @@ class Slider extends CommonSlider
         return ArrayHelper::merge(parent::attributeHints(), [
             'name' => Yii::t('app', 'Slider Name Hint'),
             'media' => Yii::t('app', 'Slider Media Hint'),
+            'description' => Yii::t('app', 'Slider Description Hint'),
             'url' => Yii::t('app', 'Slider Url Hint'),
             'url_target' => Yii::t('app', 'Slider Url Target Hint'),
             'media_type' => Yii::t('app', 'Slider Media Type Hint'),

@@ -15,6 +15,7 @@ final class m261216_053559_create_slider_table extends BaseMigration
             'url' => $this->string(),
             'url_target' => $this->string(),
             'comment' => $this->text(),
+            'description' => $this->text(),
             'sort' => $this->integer(),
             'status' => $this->smallInteger(),
             'created_at' => $this->integer(),

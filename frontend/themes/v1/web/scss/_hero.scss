@@ -41,22 +41,64 @@
 .hero { background: var(--dark); color: #fff; }
 .slider { position: relative; overflow: hidden; aspect-ratio: 21/8; background: #000; min-width: 0; max-width: 100%; }
 .slider-track { display: flex; height: 100%; transition: transform 1s cubic-bezier(.4, 0, .2, 1); will-change: transform; }
-.slide { flex: 0 0 100%; height: 100%; position: relative; display: flex; align-items: flex-end; pointer-events: none; touch-action: pan-y; }
-.slide.is-active { pointer-events: auto; cursor: grab; }
+.slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+  pointer-events: none;
+  touch-action: pan-y;
+}
+.slide.is-active { pointer-events: auto; }
+div.slide.is-active:not(:only-child) { cursor: grab; }
+a.slide.is-active { cursor: pointer; }
+.slide:focus-visible { outline-offset: -4px; }
 .slide img, .slide-caption { -webkit-user-drag: none; }
 .slider.is-dragging, .slider.is-dragging .slide { -webkit-user-select: none; user-select: none; }
 .slider.is-dragging .slide.is-active { cursor: grabbing; }
 .slide-img, .slide-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
 .slide-media { opacity: 0; pointer-events: none; }
 .slide-video.is-playing .slide-media { opacity: 1; }
-/* затемнение верха слайда: белый текст прозрачной шапки читается над светлым небом */
-.slide::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 11rem; background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0)); pointer-events: none; }
-.slide-caption { position: relative; width: 100%; color: #fff; padding: 40px var(--gutter) 20px; background: linear-gradient(transparent, #000c); font-size: 1.3rem; font-weight: 600; }
-.slider-dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 2; }
-.slider-dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; background: #fff6; cursor: pointer; padding: 0; }
-.slider-dots button.is-active { background: var(--brand); }
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0006, transparent 11rem), linear-gradient(90deg, #0009, #0004);
+  pointer-events: none;
+}
+.slide-caption {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 6rem 4.5%;
+  overflow-wrap: anywhere;
+}
+.slide-title {
+  max-width: 15em;
+  margin: 0;
+  font-size: clamp(1.75rem, 5.6vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+.slide-description {
+  max-width: 32em;
+  margin-top: clamp(12px, 1.8vw, 28px);
+  font-size: clamp(.9375rem, 1.45vw, 1.25rem);
+  line-height: 1.55;
+}
+.slide-description > :first-child { margin-top: 0; }
+.slide-description > :last-child { margin-bottom: 0; }
+.slider-dots { position: absolute; bottom: 12px; left: 4.5%; display: flex; gap: 4px; z-index: 2; }
+.slider-dots button { width: 32px; height: 24px; border: 0; background: none; cursor: pointer; padding: 0; }
+.slider-dots button::before { content: ""; display: block; height: 3px; background: #fff6; }
+.slider-dots button.is-active::before { background: #fff; }
 
 /* hero на главной: слайдер во всю ширину/высоту экрана под фиксированной шапкой */
 .home .hero { margin: calc(-1 * (var(--nav-top, 4.75rem) + 48px)) calc(-1 * var(--gutter)) 0; }
-.home .slide-caption { padding-bottom: 36px; }
+.home .slider { aspect-ratio: auto; }
+.home .slider-track { height: auto; min-height: 100vh; min-height: 100svh; }
 

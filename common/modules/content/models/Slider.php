@@ -35,9 +35,9 @@ abstract class Slider extends BaseCrudModel
     public function rules(): array
     {
         return [
-            [['url', 'comment', 'sort', 'status', 'created_at', 'updated_at', 'created_by', 'updated_by'], 'default', 'value' => null],
+            [['url', 'comment', 'description', 'sort', 'status', 'created_at', 'updated_at', 'created_by', 'updated_by'], 'default', 'value' => null],
             [['name', 'media'], 'required'],
-            [['comment'], 'string'],
+            [['comment', 'description'], 'string'],
             [['sort', 'status', 'created_at', 'updated_at', 'created_by', 'updated_by'], 'integer'],
             [['name', 'media', 'url'], 'string', 'max' => 255],
         ];

@@ -7,9 +7,11 @@
 /** @var frontend\models\Slider[] $sliders */
 
 use common\modules\content\enums\MediaType;
+use common\modules\content\enums\UrlTargets;
 use frontend\assets\SwiperAsset;
 use frontend\models\Slider;
 use yii\helpers\Html;
+use yii\helpers\HtmlPurifier;
 
 $this->title = Yii::t('app', 'Main Page Title');
 
@@ -23,34 +25,43 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
                     <?php
                     $isVideo = $slide->media_type === MediaType::Video->value;
                     $mediaUrl = '/' . Slider::UPLOAD_PATH . $slide->media;
-                    $caption = $slide->comment ?: $slide->name;
+                    $description = trim((string) $slide->description);
+                    $url = trim((string) $slide->url);
 
                     $mediaContent = $isVideo
-                        ? Html::tag('video', Html::tag('source', '', ['src' => $mediaUrl, 'type' => 'video/webm']), [
+                        ? Html::tag('video', Html::tag('source', '', ['src' => $mediaUrl]), [
                             'class' => 'slide-media',
                             'muted' => true,
                             'playsinline' => true,
                             'preload' => 'metadata',
-                            'aria-label' => $slide->name,
+                            'aria-hidden' => 'true',
                         ])
                         : Html::img($mediaUrl, [
                             'class' => 'slide-img',
-                            'alt' => $slide->name,
+                            'alt' => '',
                             'loading' => $n === 0 ? null : 'lazy',
                             'decoding' => 'async',
                         ]);
 
-                    $slideContent = $mediaContent . ($caption ? Html::tag('div', Html::encode($caption), ['class' => 'slide-caption container']) : '');
-                    $slideOptions = ['class' => 'slide' . ($isVideo ? ' slide-video' : '') . ($n === 0 ? ' is-active' : '')];
-
-                    if ($slide->url) {
-                        $slideContent = Html::a($slideContent, $slide->url, [
-                            'target' => $slide->url_target ?: null,
-                            'rel' => $slide->url_target === '_blank' ? 'noopener' : null,
+                    $caption = Html::tag('h2', Html::encode($slide->name), ['class' => 'slide-title']);
+                    if ($description !== '') {
+                        $description = HtmlPurifier::process($description, [
+                            'HTML.Allowed' => 'p,br,strong,b,em,i,u,ul,ol,li',
                         ]);
+                        $caption .= Html::tag('div', $description, ['class' => 'slide-description']);
                     }
 
-                    echo Html::tag('div', $slideContent, $slideOptions);
+                    $slideContent = $mediaContent . Html::tag('div', $caption, ['class' => 'slide-caption']);
+                    $slideOptions = ['class' => 'slide' . ($isVideo ? ' slide-video' : '') . ($n === 0 ? ' is-active' : '')];
+
+                    if ($url !== '') {
+                        $target = UrlTargets::tryFrom((string) $slide->url_target) ?? UrlTargets::TARGET_SELF;
+                        $slideOptions['target'] = $target->value;
+                        $slideOptions['rel'] = $target === UrlTargets::TARGET_BLANK ? 'noopener' : null;
+                        echo Html::a($slideContent, $url, $slideOptions);
+                    } else {
+                        echo Html::tag('div', $slideContent, $slideOptions);
+                    }
                     ?>
                 <?php endforeach; ?>
             </div>
