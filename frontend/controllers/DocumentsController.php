@@ -7,6 +7,8 @@ namespace frontend\controllers;
 use frontend\controllers\BaseController;
 use frontend\models\DocumentsCategory;
 use frontend\models\Documents;
+use frontend\models\MaterialsImages;
+use frontend\widgets\MaterialsBlock;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\web\NotFoundHttpException;
@@ -20,7 +22,9 @@ final class DocumentsController extends BaseController
             'pagination' => false,
         ]);
 
-        return $this->render('index', ['dataProvider' => $dataProvider]);
+        return $this->render('index', array_merge([
+            'dataProvider' => $dataProvider,
+        ], $this->getParallaxData()));
     }
 
     public function actionCategory(string $slug): string
@@ -43,7 +47,7 @@ final class DocumentsController extends BaseController
             ->orderBy(['sort' => SORT_ASC, 'id' => SORT_ASC])
             ->all();
 
-        return $this->render('category', compact('category', 'categories', 'documents', 'rootCategories'));
+        return $this->render('category', array_merge(compact('category', 'categories', 'documents', 'rootCategories'), $this->getParallaxData()));
     }
 
     public function actionView(string $slug): string
@@ -59,6 +63,28 @@ final class DocumentsController extends BaseController
             ->orderBy(['sort' => SORT_ASC, 'id' => SORT_ASC])
             ->all();
 
-        return $this->render('view', compact('document', 'category', 'rootCategories'));
+        return $this->render('view', array_merge(compact('document', 'category', 'rootCategories'), $this->getParallaxData()));
+    }
+
+    private function getParallaxData(): array
+    {
+        $topParallaxTextID = Yii::$app->configManager->getItemValue('documentsTopParallaxTitleID');
+        $bottomParallaxTextID = Yii::$app->configManager->getItemValue('documentsBottomParallaxTitleID');
+        $topParallaxImageID = Yii::$app->configManager->getItemValue('documentsTopParallaxImageID');
+        $bottomParallaxImageID = Yii::$app->configManager->getItemValue('documentsBottomParallaxImageID');
+
+        $findParallaxImageUrl = static function ($imageID): ?string {
+            if (!is_numeric($imageID) || (int) $imageID <= 0) {
+                return null;
+            }
+            return MaterialsImages::find()->where(['id' => (int) $imageID])->one()?->getImageUrl();
+        };
+
+        return [
+            'topParallaxText' => MaterialsBlock::widget(['id' => $topParallaxTextID]),
+            'bottomParallaxText' => MaterialsBlock::widget(['id' => $bottomParallaxTextID]),
+            'topParallaxImageUrl' => $findParallaxImageUrl($topParallaxImageID),
+            'bottomParallaxImageUrl' => $findParallaxImageUrl($bottomParallaxImageID),
+        ];
     }
 }

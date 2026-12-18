@@ -76,6 +76,7 @@ return [
     'Calendar Today Events Announce' => 'Сегодня проходит',
     'Calendar Past Events Announce' => 'Завершённое мероприятие',
     'Events Announcements' => 'Анонсы мероприятий',
+    'Events Calendar' => 'Афиша мероприятий',
     'MUNITIPAL' => 'Муниципальное',
     'REGIONAL' => 'Региональное',
     'RUSSIAN' => 'Всероссийское',

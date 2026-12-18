@@ -7,7 +7,7 @@ use yii\helpers\Url;
 ?>
 <div class="col-md-6">
     <?= $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
-    <?= $form->field($model, 'sort')->textInput(['maxlength' => true, 'type' => 'number']) ?>
+    <?php // echo $form->field($model, 'sort')->textInput(['maxlength' => true, 'type' => 'number']) ?>
     <?= $form->field($model, 'status')->checkbox() ?>
 </div>
 <div class="col-md-6">

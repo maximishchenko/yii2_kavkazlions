@@ -8,6 +8,10 @@ use yii\helpers\HtmlPurifier;
 /** @var frontend\models\Documents $document */
 /** @var frontend\models\DocumentsCategory|null $category */
 /** @var frontend\models\DocumentsCategory[] $rootCategories */
+/** @var string|null $topParallaxText */
+/** @var string|null $bottomParallaxText */
+/** @var string|null $topParallaxImageUrl */
+/** @var string|null $bottomParallaxImageUrl */
 
 $this->title = $document->name;
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Documents Title'), 'url' => ['/documents/index']];
@@ -17,8 +21,16 @@ if ($category !== null) {
     }
 }
 $this->params['breadcrumbs'][] = $this->title;
+$parallaxParams = [
+    'topParallaxText' => $topParallaxText,
+    'bottomParallaxText' => $bottomParallaxText,
+    'topParallaxImageUrl' => $topParallaxImageUrl,
+    'bottomParallaxImageUrl' => $bottomParallaxImageUrl,
+];
 ?>
 <h1 class="page-title"><?= Html::encode($document->name) ?></h1>
+
+<?= $this->render('_parallax', ['position' => 'top'] + $parallaxParams) ?>
 
 <div class="layout">
 <div class="content">
@@ -66,3 +78,5 @@ $this->params['breadcrumbs'][] = $this->title;
 </div>
 <?= $this->render('_sidebar', ['rootCategories' => $rootCategories, 'category' => $category]) ?>
 </div>
+
+<?= $this->render('_parallax', ['position' => 'bottom'] + $parallaxParams) ?>

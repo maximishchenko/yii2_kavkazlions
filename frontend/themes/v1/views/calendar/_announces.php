@@ -5,6 +5,7 @@ use yii\helpers\Html;
 
 /** @var yii\web\View $this */
 /** @var Events[] $models */
+/** @var bool $calendarLink */
 
 // Мероприятия, проводимые сегодня (включая начавшиеся ранее)
 $today = strtotime('today');
@@ -76,6 +77,13 @@ if (empty($currentEvents) && empty($nearestEvents) && empty($pastEvents)) {
 if (!empty($animate)): ?>
     <div class="section-title home-events-title" data-animate>
         <h2><?= Yii::t('app', 'Events Announcements') ?></h2>
+        <?php if (!empty($calendarLink)): ?>
+            <?= Html::a(
+                Yii::t('app', 'Events Calendar') . ' →',
+                ['/calendar'],
+                ['class' => 'section-title__link']
+            ) ?>
+        <?php endif; ?>
     </div>
 <?php endif; ?>
 

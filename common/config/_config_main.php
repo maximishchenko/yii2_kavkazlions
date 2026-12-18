@@ -256,4 +256,40 @@ return [
             'type' => 'number',
         ],
     ],
+    'documentsTopParallaxTitleID' => [
+        'path' => 'documentsTopParallaxTitleID',
+        'label' => Yii::t('app', "DOCUMENTS_PARALLAX_TOP_TITLE_ID"),
+        'description' => Yii::t('app', "MATERIAL_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'documentsBottomParallaxTitleID' => [
+        'path' => 'documentsBottomParallaxTitleID',
+        'label' => Yii::t('app', "DOCUMENTS_PARALLAX_BOTOM_TITLE_ID"),
+        'description' => Yii::t('app', "MATERIAL_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'documentsTopParallaxImageID' => [
+        'path' => 'documentsTopParallaxImageID',
+        'label' => Yii::t('app', "DOCUMENTS_PARALLAX_TOP_IMAGE_ID"),
+        'description' => Yii::t('app', "MATERIALS_IMAGE_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'documentsBottomParallaxImageID' => [
+        'path' => 'documentsBottomParallaxImageID',
+        'label' => Yii::t('app', "DOCUMENTS_PARALLAX_BOTOM_IMAGE_ID"),
+        'description' => Yii::t('app', "MATERIALS_IMAGE_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
 ];

@@ -8,6 +8,10 @@ use yii\widgets\ListView;
 /** @var yii\data\ActiveDataProvider $categories */
 /** @var yii\data\ActiveDataProvider $documents */
 /** @var frontend\models\DocumentsCategory[] $rootCategories */
+/** @var string|null $topParallaxText */
+/** @var string|null $bottomParallaxText */
+/** @var string|null $topParallaxImageUrl */
+/** @var string|null $bottomParallaxImageUrl */
 
 $this->title = $category->name;
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Documents Title'), 'url' => ['/documents/index']];
@@ -15,8 +19,16 @@ foreach (array_slice($category->breadcrumbLinks, 0, -1) as $link) {
     $this->params['breadcrumbs'][] = $link;
 }
 $this->params['breadcrumbs'][] = $this->title;
+$parallaxParams = [
+    'topParallaxText' => $topParallaxText,
+    'bottomParallaxText' => $bottomParallaxText,
+    'topParallaxImageUrl' => $topParallaxImageUrl,
+    'bottomParallaxImageUrl' => $bottomParallaxImageUrl,
+];
 ?>
 <h1 class="page-title"><?= Html::encode($this->title) ?></h1>
+
+<?= $this->render('_parallax', ['position' => 'top'] + $parallaxParams) ?>
 
 <div class="layout">
 <div class="content">
@@ -44,3 +56,5 @@ $this->params['breadcrumbs'][] = $this->title;
 </div>
 <?= $this->render('_sidebar', ['rootCategories' => $rootCategories, 'category' => $category]) ?>
 </div>
+
+<?= $this->render('_parallax', ['position' => 'bottom'] + $parallaxParams) ?>

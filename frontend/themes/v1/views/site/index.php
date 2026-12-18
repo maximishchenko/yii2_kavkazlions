@@ -73,7 +73,7 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
     </section>
 <?php endif; ?>
 <div class="site-index">
-    <?= $this->render('@frontend/views/calendar/_announces', ['models' => $events, 'animate' => true]) ?>
+    <?= $this->render('@frontend/views/calendar/_announces', ['models' => $events, 'animate' => true, 'calendarLink' => true]) ?>
     <?= $this->render('@frontend/views/calendar/_map', ['models' => $events]) ?>
 
     <?php if ($advantages): ?>

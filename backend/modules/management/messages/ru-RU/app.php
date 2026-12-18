@@ -55,4 +55,8 @@ return [
     'HISTORY_PARALLAX_BOTOM_TITLE_ID' => 'ID материала текст баннера внизу страницы История',
     'PARTNERS_SERVICES_PARALLAX_TOP_TITLE_ID' => 'ID материала текст баннера Партнерские услуги',
     'PARTNERS_SERVICES_PARALLAX_BOTOM_TITLE_ID' => 'ID материала текст баннера внизу страницы Партнерские услуги',
+    'DOCUMENTS_PARALLAX_TOP_TITLE_ID' => 'ID материала текст баннера на странице "Документация"',
+    'DOCUMENTS_PARALLAX_BOTOM_TITLE_ID' => 'ID материала текст баннера внизу страницы "Документация"',
+    'DOCUMENTS_PARALLAX_TOP_IMAGE_ID' => 'ID изображения фона баннера на странице "Документация"',
+    'DOCUMENTS_PARALLAX_BOTOM_IMAGE_ID' => 'ID изображения фона баннера внизу страницы "Документация"',
 ];
