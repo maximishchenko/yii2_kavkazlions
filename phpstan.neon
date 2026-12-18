@@ -10,6 +10,7 @@ parameters:
         - common/models
         - common/modules
         - common/controllers
+        - common/services
         # Console
         - console/controllers
         - console/models
@@ -18,6 +19,7 @@ parameters:
         - backend/assets
         - backend/models
         - backend/modules
+        - backend/traits
         - backend/controllers
         # Frotnend
         - frontend/components

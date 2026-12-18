@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace backend\traits;
 
+use common\services\WebpImageConverter;
 use yii\web\UploadedFile;
 
 
@@ -12,6 +13,9 @@ use yii\web\UploadedFile;
  */
 trait FileTrait
 {
+    private const WEBP_QUALITY = 80;
+    private const WEBP_MAX_DIMENSION = 1920;
+
     private static string $frontendPath = '../../frontend/web/';
     
     private static string $frontendAlias =  '@frontend/web';
@@ -27,25 +31,29 @@ trait FileTrait
      */
     public function uploadFile(string $fileAttribute, string $fileField, string $uploadPath, bool $multiple = false): void
     {
-        /** @var \yii\db\ActiveRecord $this */
         if (!$multiple && !$this->$fileAttribute) {
            $this->$fileAttribute = UploadedFile::getInstance($this, $fileAttribute);
         } 
 
         if ($this->$fileAttribute) {
             $file = $this->setPath($this->$fileAttribute, $uploadPath);
-            if(!$this->isNewRecord && $this->$fileField) {
-                $filePath = $this->getPath($uploadPath, $this->$fileField);
-                $this->removeSingleFileIfExist($filePath);
-            }
             if ($this->$fileAttribute->saveAs($file)) {
                 $mimeType = mime_content_type($file);
                 if ($mimeType !== false && str_starts_with($mimeType, 'image/')) {
-                    $this->convertToWebp($file);
+                    $webpFile = $this->convertToWebp($file);
+                    if ($webpFile !== null) {
+                        if ($webpFile !== $file && file_exists($file)) {
+                            unlink($file);
+                        }
+                        $file = $webpFile;
+                    }
                 }
+                if (!$this->isNewRecord && $this->$fileField) {
+                    $filePath = $this->getPath($uploadPath, $this->$fileField);
+                    $this->removeSingleFileIfExist($filePath);
+                }
+                $this->$fileField = basename($file);
             }
-
-            $this->$fileField = basename($file);
         }
     }
 
@@ -73,9 +81,9 @@ trait FileTrait
      *
      * @return string|null
      */
-    public function getPath(string $path, string $file): ?string
+    public function getPath(string $path, ?string $file): ?string
     {
-        return (isset($file)) ? self::$frontendPath . $path . $file : null;
+        return $file !== null ? self::$frontendPath . $path . $file : null;
     }
 
     /**
@@ -115,50 +123,15 @@ trait FileTrait
     }
 
     /**
-     * Конвертирует изображение png/jpeg в формат webp с оптимизацией без потери качества.
-     * Исходный файл сохраняется, преобразованное изображение записывается рядом с ним.
+     * Конвертирует изображение jpeg/png/webp в формат webp с оптимизацией размера.
+     * Если файл уже имеет формат webp, он оптимизируется по тому же пути.
      *
      * @param string $sourcePath путь к исходному изображению в файловой системе
-     * @return string|null путь к созданному webp-файлу или null, если конвертация не выполнена
+     * @return string|null путь к оптимизированному webp-файлу или null, если конвертация не выполнена
      */
     public function convertToWebp(string $sourcePath): ?string
     {
-        if (!file_exists($sourcePath) || !function_exists('imagewebp')) {
-            return null;
-        }
-
-        $mimeType = mime_content_type($sourcePath);
-
-        switch ($mimeType) {
-            case 'image/jpeg':
-                $image = imagecreatefromjpeg($sourcePath);
-                break;
-            case 'image/png':
-                $image = imagecreatefrompng($sourcePath);
-                if ($image !== false) {
-                    imagepalettetotruecolor($image);
-                    imagealphablending($image, true);
-                    imagesavealpha($image, true);
-                }
-                break;
-            default:
-                return null;
-        }
-
-        if ($image === false) {
-            return null;
-        }
-
-        $webpPath = $this->getWebpPath($sourcePath);
-        if ($webpPath === null) {
-            imagedestroy($image);
-            return null;
-        }
-
-        $result = imagewebp($image, $webpPath, 100);
-        imagedestroy($image);
-
-        return $result ? $webpPath : null;
+        return (new WebpImageConverter())->convert($sourcePath, self::WEBP_QUALITY, self::WEBP_MAX_DIMENSION);
     }
 
     /**
@@ -169,13 +142,7 @@ trait FileTrait
      */
     public function getWebpPath(string $file): ?string
     {
-        $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-
-        if (!in_array($extension, ['png', 'jpg', 'jpeg'], true)) {
-            return null;
-        }
-
-        return substr($file, 0, -(strlen($extension))) . 'webp';
+        return WebpImageConverter::getWebpPath($file);
     }
 
     /**
