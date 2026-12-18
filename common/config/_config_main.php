@@ -328,4 +328,40 @@ return [
             'type' => 'number',
         ],
     ],
+    'chroniclesTopParallaxTitleID' => [
+        'path' => 'chroniclesTopParallaxTitleID',
+        'label' => Yii::t('app', "CHRONICLES_PARALLAX_TOP_TITLE_ID"),
+        'description' => Yii::t('app', "MATERIAL_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'chroniclesBottomParallaxTitleID' => [
+        'path' => 'chroniclesBottomParallaxTitleID',
+        'label' => Yii::t('app', "CHRONICLES_PARALLAX_BOTOM_TITLE_ID"),
+        'description' => Yii::t('app', "MATERIAL_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'chroniclesTopParallaxImageID' => [
+        'path' => 'chroniclesTopParallaxImageID',
+        'label' => Yii::t('app', "CHRONICLES_PARALLAX_TOP_IMAGE_ID"),
+        'description' => Yii::t('app', "MATERIALS_IMAGE_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'chroniclesBottomParallaxImageID' => [
+        'path' => 'chroniclesBottomParallaxImageID',
+        'label' => Yii::t('app', "CHRONICLES_PARALLAX_BOTOM_IMAGE_ID"),
+        'description' => Yii::t('app', "MATERIALS_IMAGE_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
 ];

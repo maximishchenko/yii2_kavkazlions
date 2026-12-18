@@ -7,7 +7,9 @@ namespace frontend\controllers;
 use frontend\controllers\BaseController;
 use frontend\models\Chronicles;
 use frontend\models\ChroniclesCategory;
+use frontend\models\MaterialsImages;
 use frontend\models\search\ChroniclesCategorySearch;
+use frontend\widgets\MaterialsBlock;
 use Yii;
 use yii\web\NotFoundHttpException;
 
@@ -18,9 +20,9 @@ final class ChroniclesController extends BaseController
         $searchModel = new ChroniclesCategorySearch();
         $dataProvider = $searchModel->search($this->request->queryParams);
 
-        return $this->render('index', [
+        return $this->render('index', array_merge([
             'dataProvider' => $dataProvider,
-        ]);
+        ], $this->getParallaxData()));
     }
 
     public function actionView(string $slug): string
@@ -110,5 +112,27 @@ final class ChroniclesController extends BaseController
         }
 
         return $category;
+    }
+
+    private function getParallaxData(): array
+    {
+        $topParallaxTextID = Yii::$app->configManager->getItemValue('chroniclesTopParallaxTitleID');
+        $bottomParallaxTextID = Yii::$app->configManager->getItemValue('chroniclesBottomParallaxTitleID');
+        $topParallaxImageID = Yii::$app->configManager->getItemValue('chroniclesTopParallaxImageID');
+        $bottomParallaxImageID = Yii::$app->configManager->getItemValue('chroniclesBottomParallaxImageID');
+
+        $findParallaxImageUrl = static function ($imageID): ?string {
+            if (!is_numeric($imageID) || (int) $imageID <= 0) {
+                return null;
+            }
+            return MaterialsImages::find()->where(['id' => (int) $imageID])->one()?->getImageUrl();
+        };
+
+        return [
+            'topParallaxText' => MaterialsBlock::widget(['id' => $topParallaxTextID]),
+            'bottomParallaxText' => MaterialsBlock::widget(['id' => $bottomParallaxTextID]),
+            'topParallaxImageUrl' => $findParallaxImageUrl($topParallaxImageID),
+            'bottomParallaxImageUrl' => $findParallaxImageUrl($bottomParallaxImageID),
+        ];
     }
 }

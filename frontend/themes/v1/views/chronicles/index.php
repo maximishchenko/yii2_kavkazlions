@@ -2,15 +2,27 @@
 
 /** @var yii\web\View $this */
 /** @var yii\data\ActiveDataProvider $dataProvider */
+/** @var string|null $topParallaxText */
+/** @var string|null $bottomParallaxText */
+/** @var string|null $topParallaxImageUrl */
+/** @var string|null $bottomParallaxImageUrl */
 
 use yii\widgets\ListView;
 
 $this->title = Yii::t('app', 'Chronicles Title');
 $this->params['breadcrumbs'][] = $this->title;
+$parallaxParams = [
+    'topParallaxText' => $topParallaxText,
+    'bottomParallaxText' => $bottomParallaxText,
+    'topParallaxImageUrl' => $topParallaxImageUrl,
+    'bottomParallaxImageUrl' => $bottomParallaxImageUrl,
+];
 ?>
 <h1 class="page-title">
     <?= $this->title ?>
 </h1>
+
+<?= $this->render('_parallax', ['position' => 'top'] + $parallaxParams) ?>
 
 <?= ListView::widget([
     'dataProvider' => $dataProvider,
@@ -27,3 +39,5 @@ $this->params['breadcrumbs'][] = $this->title;
     ],
     'emptyText' => '',
 ]) ?>
+
+<?= $this->render('_parallax', ['position' => 'bottom'] + $parallaxParams) ?>

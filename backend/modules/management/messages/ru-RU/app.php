@@ -63,4 +63,8 @@ return [
     'MANAGEMENT_PARALLAX_BOTOM_TITLE_ID' => 'ID материала текст баннера внизу страницы "Руководство"',
     'MANAGEMENT_PARALLAX_TOP_IMAGE_ID' => 'ID изображения фона баннера на странице "Руководство"',
     'MANAGEMENT_PARALLAX_BOTOM_IMAGE_ID' => 'ID изображения фона баннера внизу страницы "Руководство"',
+    'CHRONICLES_PARALLAX_TOP_TITLE_ID' => 'ID материала текст баннера на странице "Хроника событий"',
+    'CHRONICLES_PARALLAX_BOTOM_TITLE_ID' => 'ID материала текст баннера внизу страницы "Хроника событий"',
+    'CHRONICLES_PARALLAX_TOP_IMAGE_ID' => 'ID изображения фона баннера на странице "Хроника событий"',
+    'CHRONICLES_PARALLAX_BOTOM_IMAGE_ID' => 'ID изображения фона баннера внизу страницы "Хроника событий"',
 ];
