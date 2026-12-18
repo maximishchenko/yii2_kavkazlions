@@ -34,7 +34,7 @@ use hail812\adminlte\widgets\SmallBox;
                                     <?= SmallBox::widget([
                                         'title' => Yii::t('app', 'MATERIALS IMAGES'),
                                         'text' => Yii::t('app', 'MATERIALS IMAGES Edit'),
-                                        'icon' => 'fas fa-pen',
+                                        'icon' => 'fas fa-image',
                                         'theme' => 'success',
                                         'linkText' => Yii::t('app', 'GO_LINK'),
                                         'linkUrl' => Url::to(['/content/materials-images'])
@@ -154,7 +154,7 @@ use hail812\adminlte\widgets\SmallBox;
                                     <?= SmallBox::widget([
                                         'title' => Yii::t('app', 'Events'),
                                         'text' => Yii::t('app', 'Events Edit'),
-                                        'icon' => 'fas fa-book',
+                                        'icon' => 'fas fa-users',
                                         'theme' => 'success',
                                         'linkText' => Yii::t('app', 'GO_LINK'),
                                         'linkUrl' => Url::to(['/content/events'])
@@ -164,7 +164,7 @@ use hail812\adminlte\widgets\SmallBox;
                                     <?= SmallBox::widget([
                                         'title' => Yii::t('app', 'Slider'),
                                         'text' => Yii::t('app', 'Slider Edit'),
-                                        'icon' => 'fas fa-book',
+                                        'icon' => 'fas fa-flag',
                                         'theme' => 'success',
                                         'linkText' => Yii::t('app', 'GO_LINK'),
                                         'linkUrl' => Url::to(['/content/slider'])
