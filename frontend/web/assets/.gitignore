@@ -1,2 +1,11 @@
-*
+# Keep Yii's generated publication directories and local symlinks out of Git.
+/*
 !.gitignore
+
+# Deploy compiled bundles together with frontend/config/assets-prod.php.
+!/all-*.min.css
+!/all-*.min.js
+
+# Static resources referenced by the compiled CSS.
+!/fonts/
+!/img/

@@ -22,6 +22,7 @@ typing:
 	php vendor/bin/phpstan analyse
 
 compress:
+	$(GULP) copy-assets --gulpfile gulpfileTask.js
 	$(PHP) yii asset assets.php frontend/config/assets-prod.php
 
 sprite:
