@@ -8,7 +8,6 @@ use common\modules\content\models\Chronicles as CommonChronicles;
 use frontend\models\query\ChroniclesQuery;
 use Yii;
 use yii\db\Expression;
-use yii\db\Query;
 
 class Chronicles extends CommonChronicles
 {
@@ -40,29 +39,28 @@ class Chronicles extends CommonChronicles
     /** @return array<int, string[]> */
     public static function getArchiveImagesByYear(int $categoryId): array
     {
-        $year = 'YEAR(FROM_UNIXTIME(published_at))';
-        $ranked = self::find()
+        $rows = self::find()
             ->select([
                 'image',
-                'archive_year' => new Expression($year),
-                'position_in_year' => new Expression(
-                    "ROW_NUMBER() OVER (PARTITION BY $year ORDER BY published_at DESC, id DESC)"
-                ),
+                'archive_year' => new Expression('YEAR(FROM_UNIXTIME(published_at))'),
             ])
             ->andWhere(['category_id' => $categoryId])
-            ->andWhere(['not', ['published_at' => null]]);
-
-        $rows = (new Query())
-            ->select(['archive_year', 'image'])
-            ->from(['ranked' => $ranked])
-            ->where(['<=', 'position_in_year', 3])
-            ->orderBy(['archive_year' => SORT_DESC, 'position_in_year' => SORT_ASC])
-            ->all();
+            ->andWhere(['not', ['published_at' => null]])
+            ->orderBy(['published_at' => SORT_DESC, 'id' => SORT_DESC])
+            ->createCommand()
+            ->query();
 
         $archives = [];
+        $counts = [];
         foreach ($rows as $row) {
             $archiveYear = (int) $row['archive_year'];
             $archives[$archiveYear] ??= [];
+            // Считаем записи, включая те, у которых нет фотографии.
+            $counts[$archiveYear] ??= 0;
+            if ($counts[$archiveYear]++ >= 3) {
+                continue;
+            }
+
             if ($url = self::imageUrl($row['image'])) {
                 $archives[$archiveYear][] = $url;
             }
