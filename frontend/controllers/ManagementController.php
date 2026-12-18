@@ -7,7 +7,9 @@ namespace frontend\controllers;
 use frontend\controllers\BaseController;
 use frontend\models\ManagementCompany;
 use frontend\models\ManagementLeader;
+use frontend\models\MaterialsImages;
 use frontend\models\search\ManagementCompanySearch;
+use frontend\widgets\MaterialsBlock;
 use Yii;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
@@ -19,10 +21,10 @@ final class ManagementController extends BaseController
         $searchModel = new ManagementCompanySearch();
         $dataProvider = $searchModel->search($this->request->queryParams);
 
-        return $this->render('index', [
+        return $this->render('index', array_merge([
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-        ]);
+        ], $this->getParallaxData()));
     }
 
     public function actionView(string $slug): string | Response
@@ -85,5 +87,27 @@ final class ManagementController extends BaseController
         }
 
         throw new NotFoundHttpException(Yii::t('app', 'The requested page does not exist.'));
+    }
+
+    private function getParallaxData(): array
+    {
+        $topParallaxTextID = Yii::$app->configManager->getItemValue('managementTopParallaxTitleID');
+        $bottomParallaxTextID = Yii::$app->configManager->getItemValue('managementBottomParallaxTitleID');
+        $topParallaxImageID = Yii::$app->configManager->getItemValue('managementTopParallaxImageID');
+        $bottomParallaxImageID = Yii::$app->configManager->getItemValue('managementBottomParallaxImageID');
+
+        $findParallaxImageUrl = static function ($imageID): ?string {
+            if (!is_numeric($imageID) || (int) $imageID <= 0) {
+                return null;
+            }
+            return MaterialsImages::find()->where(['id' => (int) $imageID])->one()?->getImageUrl();
+        };
+
+        return [
+            'topParallaxText' => MaterialsBlock::widget(['id' => $topParallaxTextID]),
+            'bottomParallaxText' => MaterialsBlock::widget(['id' => $bottomParallaxTextID]),
+            'topParallaxImageUrl' => $findParallaxImageUrl($topParallaxImageID),
+            'bottomParallaxImageUrl' => $findParallaxImageUrl($bottomParallaxImageID),
+        ];
     }
 }

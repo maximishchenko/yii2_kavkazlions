@@ -292,4 +292,40 @@ return [
             'type' => 'number',
         ],
     ],
+    'managementTopParallaxTitleID' => [
+        'path' => 'managementTopParallaxTitleID',
+        'label' => Yii::t('app', "MANAGEMENT_PARALLAX_TOP_TITLE_ID"),
+        'description' => Yii::t('app', "MATERIAL_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'managementBottomParallaxTitleID' => [
+        'path' => 'managementBottomParallaxTitleID',
+        'label' => Yii::t('app', "MANAGEMENT_PARALLAX_BOTOM_TITLE_ID"),
+        'description' => Yii::t('app', "MATERIAL_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'managementTopParallaxImageID' => [
+        'path' => 'managementTopParallaxImageID',
+        'label' => Yii::t('app', "MANAGEMENT_PARALLAX_TOP_IMAGE_ID"),
+        'description' => Yii::t('app', "MATERIALS_IMAGE_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
+    'managementBottomParallaxImageID' => [
+        'path' => 'managementBottomParallaxImageID',
+        'label' => Yii::t('app', "MANAGEMENT_PARALLAX_BOTOM_IMAGE_ID"),
+        'description' => Yii::t('app', "MATERIALS_IMAGE_ID DESCRIPTION"),
+        'value' => "",
+        'inputOptions' => [
+            'type' => 'number',
+        ],
+    ],
 ];

@@ -63,6 +63,8 @@ class Setting extends \yii\base\Model
                 'historyBottomParallaxTitleID',
                 'documentsTopParallaxTitleID',
                 'documentsBottomParallaxTitleID',
+                'managementTopParallaxTitleID',
+                'managementBottomParallaxTitleID',
                 'partnersServicesTopParallaxTitleID',
                 'partnersServicesBottomParallaxTitleID',
             ],
@@ -75,6 +77,8 @@ class Setting extends \yii\base\Model
                 'historyParallaxImageID',
                 'documentsTopParallaxImageID',
                 'documentsBottomParallaxImageID',
+                'managementTopParallaxImageID',
+                'managementBottomParallaxImageID',
             ],
         ];
     }
