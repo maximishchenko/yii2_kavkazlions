@@ -3,9 +3,10 @@
 /** @var yii\web\View $this */
 /** @var frontend\models\ChroniclesCategory $category */
 /** @var frontend\models\ChroniclesCategory[] $categories */
-/** @var int[] $years */
+/** @var array<int, string[]> $archives */
 
 use yii\helpers\Html;
+use yii\helpers\Url;
 
 $this->title = Yii::t('app', 'Chronicle Category Title {name}', ['name' => $category->name]);
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Chronicles'), 'url' => ['/chronicles']];
@@ -17,25 +18,24 @@ $this->params['breadcrumbs'][] = $category->name;
 
 <?= $this->render('_parallax', ['category' => $category, 'animate' => true]) ?>
 
-<div class="layout" data-animate>
+<div class="layout">
     <div class="content">
         <h2><?= Yii::t('app', 'Archives By Year') ?></h2>
 
-        <?php if ($years): ?>
-            <ul class="document-categories">
-                <?php foreach ($years as $year): ?>
-                    <li class="sponsor-card">
-                        <?= Html::beginTag('a', ['href' => \yii\helpers\Url::to(['/chronicles/year', 'slug' => $category->slug, 'year' => $year]), 'class' => 'document-category-link']) ?>
-                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                            <path d="M4 10a3 3 0 0 1 3-3h8l3 4h15a3 3 0 0 1 3 3v15a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V10Z" fill="var(--brand)"/>
-                            <path d="M4 17h32v12a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V17Z" fill="white" fill-opacity=".16"/>
-                            <path d="M11 23h18M11 27h12" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                        <span class="sponsor-card-name"><?= Yii::t('app', 'Archive {year}', ['year' => $year]) ?></span>
-                        <?= Html::endTag('a') ?>
-                    </li>
+        <?php if ($archives): ?>
+            <div class="cards chronicles-cards">
+                <?php foreach ($archives as $year => $imageUrls): ?>
+                    <a class="card card-link" data-partner-service-gallery data-animate draggable="false"
+                       href="<?= Html::encode(Url::to(['/chronicles/year', 'slug' => $category->slug, 'year' => $year])) ?>">
+                        <div class="card-img partner-service-gallery">
+                            <?= $this->render('../shared/_galleryImages', ['imageUrls' => $imageUrls, 'alt' => '']) ?>
+                        </div>
+                        <div class="card-body">
+                            <h3><?= Html::encode(Yii::t('app', 'Archive {year}', ['year' => $year])) ?></h3>
+                        </div>
+                    </a>
                 <?php endforeach; ?>
-            </ul>
+            </div>
         <?php endif; ?>
     </div>
     <?= $this->render('_sidebar', ['categories' => $categories, 'category' => $category]) ?>

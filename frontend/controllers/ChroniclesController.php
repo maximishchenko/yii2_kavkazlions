@@ -29,22 +29,12 @@ final class ChroniclesController extends BaseController
     {
         $category = $this->findCategory($slug);
 
-        $years = Yii::$app->db->createCommand(
-            'SELECT DISTINCT YEAR(FROM_UNIXTIME(published_at)) AS year
-             FROM {{%chronicles}}
-             WHERE category_id = :categoryId AND status = :status AND published_at IS NOT NULL
-             ORDER BY year DESC'
-        )->bindValues([
-            'categoryId' => $category->id,
-            'status' => \common\models\Status::STATUS_ACTIVE->value,
-        ])->queryColumn();
-
         $categories = ChroniclesCategory::find()->all();
 
         return $this->render('view', [
             'category' => $category,
             'categories' => $categories,
-            'years' => $years,
+            'archives' => Chronicles::getArchiveImagesByYear((int) $category->id),
         ]);
     }
 
@@ -55,7 +45,7 @@ final class ChroniclesController extends BaseController
         $query = Chronicles::find()
             ->andWhere(['category_id' => $category->id])
             ->andWhere('YEAR(FROM_UNIXTIME(published_at)) = :year', ['year' => $year])
-            ->orderBy(['published_at' => SORT_DESC]);
+            ->orderBy(['published_at' => SORT_DESC, 'id' => SORT_DESC]);
 
         $dataProvider = new \yii\data\ActiveDataProvider([
             'query' => $query,

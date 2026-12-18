@@ -38,30 +38,14 @@ $parallaxImageStyle = $parallaxImageUrl
             'dataProvider' => $dataProvider,
             'options' => ['class' => 'cards partner-services-list'],
             'itemOptions' => ['tag' => 'article', 'class' => 'card', 'data-animate' => true],
-            'itemView' => static function ($model) {
-                $imageContent = '';
-
-                foreach ($model->partnerServicesImages as $index => $image) {
-                    $imageContent .= Html::img('/' . PartnerServicesImages::UPLOAD_PATH . $image->image, [
-                        'alt' => $model->name,
-                        'class' => $index === 0 ? 'is-active' : '',
-                        'aria-hidden' => $index === 0 ? 'false' : 'true',
-                        'loading' => 'lazy',
-                    ]);
-                }
-
-                if (count($model->partnerServicesImages) > 1) {
-                    $dots = '';
-
-                    foreach ($model->partnerServicesImages as $index => $image) {
-                        $dots .= Html::tag('span', '', ['class' => $index === 0 ? 'is-active' : '']);
-                    }
-
-                    $imageContent .= Html::tag('div', $dots, [
-                        'class' => 'partner-service-gallery-dots',
-                        'aria-hidden' => 'true',
-                    ]);
-                }
+            'itemView' => function ($model) {
+                $imageContent = $this->render('../shared/_galleryImages', [
+                    'imageUrls' => array_map(
+                        static fn ($image) => '/' . PartnerServicesImages::UPLOAD_PATH . $image->image,
+                        $model->partnerServicesImages
+                    ),
+                    'alt' => $model->name,
+                ]);
 
                 $bodyContent = Html::tag('h3', Html::encode($model->name));
 
