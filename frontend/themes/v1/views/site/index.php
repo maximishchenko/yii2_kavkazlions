@@ -52,17 +52,19 @@ $categories = array_values(array_filter($categories, fn($category) => !empty($ca
                         $caption .= Html::tag('div', $description, ['class' => 'slide-description']);
                     }
 
+                    if ($url !== '') {
+                        $target = UrlTargets::tryFrom((string) $slide->url_target) ?? UrlTargets::TARGET_SELF;
+                        $caption .= Html::a(Yii::t('app', 'Read More'), $url, [
+                            'class' => 'btn slide-more',
+                            'target' => $target->value,
+                            'rel' => $target === UrlTargets::TARGET_BLANK ? 'noopener' : null,
+                        ]);
+                    }
+
                     $slideContent = $mediaContent . Html::tag('div', $caption, ['class' => 'slide-caption' . ($n === 0 ? ' slide-caption--intro' : '')]);
                     $slideOptions = ['class' => 'slide' . ($isVideo ? ' slide-video' : '') . ($n === 0 ? ' is-active' : '')];
 
-                    if ($url !== '') {
-                        $target = UrlTargets::tryFrom((string) $slide->url_target) ?? UrlTargets::TARGET_SELF;
-                        $slideOptions['target'] = $target->value;
-                        $slideOptions['rel'] = $target === UrlTargets::TARGET_BLANK ? 'noopener' : null;
-                        echo Html::a($slideContent, $url, $slideOptions);
-                    } else {
-                        echo Html::tag('div', $slideContent, $slideOptions);
-                    }
+                    echo Html::tag('div', $slideContent, $slideOptions);
                     ?>
                 <?php endforeach; ?>
             </div>

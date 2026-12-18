@@ -365,11 +365,8 @@ h3 {
 .slide.is-active {
   pointer-events: auto;
 }
-div.slide.is-active:not(:only-child) {
+.slide.is-active:not(:only-child) {
   cursor: grab;
-}
-a.slide.is-active {
-  cursor: pointer;
 }
 .slide:focus-visible {
   outline-offset: -4px;
@@ -432,6 +429,18 @@ a.slide.is-active {
 }
 .slide-description > :last-child {
   margin-bottom: 0;
+}
+.slide-more {
+  margin-top: clamp(16px, 2vw, 32px);
+  padding: 12px 28px;
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: 0;
+}
+.slide-more:hover {
+  background: #ffffff1f;
+  border-color: #fff;
+  color: #fff;
 }
 .slider-dots {
   position: absolute;
@@ -2319,13 +2328,13 @@ body:has(.club-map__frame.is-expanded) {
   transition-delay: 0.35s;
 }
 /* Появление текста первого слайда после скрытия заставки загрузки */
-.js .home .slide-caption--intro .slide-title, .js .home .slide-caption--intro .slide-description {
+.js .home .slide-caption--intro .slide-title, .js .home .slide-caption--intro .slide-description, .js .home .slide-caption--intro .slide-more {
   opacity: 0;
   transform: translateY(36px);
   transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
-.js .home.home-ready .slide-caption--intro .slide-title, .js .home.home-ready .slide-caption--intro .slide-description {
+.js .home.home-ready .slide-caption--intro .slide-title, .js .home.home-ready .slide-caption--intro .slide-description, .js .home.home-ready .slide-caption--intro .slide-more {
   opacity: 1;
   transform: translateY(0);
   will-change: auto;
@@ -2336,8 +2345,11 @@ body:has(.club-map__frame.is-expanded) {
 .js .home.home-ready .slide-caption--intro .slide-description {
   transition-delay: 0.45s;
 }
+.js .home.home-ready .slide-caption--intro .slide-more {
+  transition-delay: 0.65s;
+}
 @media (prefers-reduced-motion: reduce) {
-  .js [data-animate], .js .home .slide-caption--intro .slide-title, .js .home .slide-caption--intro .slide-description {
+  .js [data-animate], .js .home .slide-caption--intro .slide-title, .js .home .slide-caption--intro .slide-description, .js .home .slide-caption--intro .slide-more {
     opacity: 1;
     transform: none;
     transition: none;

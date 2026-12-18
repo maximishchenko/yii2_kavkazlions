@@ -55,6 +55,7 @@ return [
     'Previous Advantage' => 'Предыдущее преимущество',
     'Next Advantage' => 'Следующее преимущество',
     'All Events' => 'Все события',
+    'Read More' => 'Подробнее',
     'Calendar Title' => 'Афиша соревнований',
     'Calendar Map' => 'География соревнований',
     'Calendar City Coordinates' => 'Координаты городов предоставлены',

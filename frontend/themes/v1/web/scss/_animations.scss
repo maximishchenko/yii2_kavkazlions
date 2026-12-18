@@ -31,7 +31,8 @@
 
 /* Появление текста первого слайда после скрытия заставки загрузки */
 .js .home .slide-caption--intro .slide-title,
-.js .home .slide-caption--intro .slide-description {
+.js .home .slide-caption--intro .slide-description,
+.js .home .slide-caption--intro .slide-more {
   opacity: 0;
   transform: translateY(36px);
   transition: opacity 1s cubic-bezier(.22, 1, .36, 1), transform 1s cubic-bezier(.22, 1, .36, 1);
@@ -39,7 +40,8 @@
 }
 
 .js .home.home-ready .slide-caption--intro .slide-title,
-.js .home.home-ready .slide-caption--intro .slide-description {
+.js .home.home-ready .slide-caption--intro .slide-description,
+.js .home.home-ready .slide-caption--intro .slide-more {
   opacity: 1;
   transform: translateY(0);
   will-change: auto;
@@ -53,10 +55,15 @@
   transition-delay: .45s;
 }
 
+.js .home.home-ready .slide-caption--intro .slide-more {
+  transition-delay: .65s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js [data-animate],
   .js .home .slide-caption--intro .slide-title,
-  .js .home .slide-caption--intro .slide-description {
+  .js .home .slide-caption--intro .slide-description,
+  .js .home .slide-caption--intro .slide-more {
     opacity: 1;
     transform: none;
     transition: none;
