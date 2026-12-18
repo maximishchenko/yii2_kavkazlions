@@ -22,7 +22,7 @@ $parallaxParams = [
     <?= $this->title ?>
 </h1>
 
-<?= $this->render('_parallax', ['position' => 'top'] + $parallaxParams) ?>
+<?= $this->render('_index_parallax', ['position' => 'top'] + $parallaxParams) ?>
 
 <?= ListView::widget([
     'dataProvider' => $dataProvider,
@@ -40,4 +40,4 @@ $parallaxParams = [
     'emptyText' => '',
 ]) ?>
 
-<?= $this->render('_parallax', ['position' => 'bottom'] + $parallaxParams) ?>
+<?= $this->render('_index_parallax', ['position' => 'bottom'] + $parallaxParams) ?>

@@ -1,26 +1,15 @@
 <?php
 
 /** @var yii\web\View $this */
-/** @var string $position 'top' or 'bottom' */
-/** @var string|null $topParallaxText */
-/** @var string|null $bottomParallaxText */
-/** @var string|null $topParallaxImageUrl */
-/** @var string|null $bottomParallaxImageUrl */
+/** @var frontend\models\ChroniclesCategory $category */
 
 use yii\helpers\Html;
 
-$isTop = $position === 'top';
-$text = $isTop ? $topParallaxText : $bottomParallaxText;
-$imageUrl = $isTop ? $topParallaxImageUrl : $bottomParallaxImageUrl;
-$imageStyle = $imageUrl
-    ? ' style="background-image: url(\'' . Html::encode($imageUrl) . '\')"'
-    : '';
-?>
-<section class="home-parallax chronicles-parallax" data-animate<?= $imageStyle ?>>
-    <div class="home-parallax-overlay"></div>
-    <div class="home-parallax-content">
-        <h2 class="home-parallax-title">
-            <?= $text ?>
-        </h2>
-    </div>
-</section>
+if ($parallaxImageUrl = $category->getParallaxImageUrl()): ?>
+    <section class="home-parallax chronicle-category-parallax"<?= !empty($animate) ? ' data-animate' : '' ?> style="background-image: url('<?= Html::encode($parallaxImageUrl) ?>')">
+        <div class="home-parallax-overlay"></div>
+        <?php if ($category->parallax_text): ?>
+            <div class="home-parallax-content prose"><?= Html::decode($category->parallax_text) ?></div>
+        <?php endif; ?>
+    </section>
+<?php endif; ?>
