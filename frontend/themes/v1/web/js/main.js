@@ -41,6 +41,7 @@
       var open = nav.classList.toggle('is-open');
       burger.setAttribute('aria-expanded', open);
       if (burgerIcon) burgerIcon.textContent = open ? '×' : '☰';
+      if (menuHeader) menuHeader.classList.toggle('is-menu-open', open);
       if (open) updateNavTop();
     });
     window.addEventListener('resize', function () {

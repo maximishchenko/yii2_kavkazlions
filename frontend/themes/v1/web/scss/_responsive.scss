@@ -66,6 +66,7 @@
   .float-btns svg { width: 44px; height: 44px; padding: 11px; }
   h1 { font-size: 1.6rem; }
   .burger { display: block; }
+  .header.is-menu-open { background-color: #000e; }
   .bar { flex-wrap: wrap; }
   .nav { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; }
   .nav.is-open { position: absolute; top: var(--nav-top, 4.75rem); left: 0; right: 0; height: calc(100vh - var(--nav-top, 4.75rem)); height: calc(100dvh - var(--nav-top, 4.75rem)); display: flex; flex-direction: column; background: #000e; overflow: hidden; }

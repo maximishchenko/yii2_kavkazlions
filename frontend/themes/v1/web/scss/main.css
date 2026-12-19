@@ -2517,6 +2517,9 @@ body:has(.club-map__frame.is-expanded) {
   .burger {
     display: block;
   }
+  .header.is-menu-open {
+    background-color: #000e;
+  }
   .bar {
     flex-wrap: wrap;
   }
