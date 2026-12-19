@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace frontend\models;
 
+use frontend\components\ImageHtml;
+
 use common\modules\content\models\Advantages as CommonAdvantages;
 use frontend\models\query\AdvantagesQuery;
 use Yii;
@@ -17,7 +19,7 @@ class Advantages extends CommonAdvantages
 
     public function getImageUrl(): ?string
     {
-        return $this->image ? '/' . self::UPLOAD_PATH . $this->image : null;
+        return $this->image ? ImageHtml::versionUrl('/' . self::UPLOAD_PATH . $this->image, $this->updated_at) : null;
     }
 
     public function getImageWebpUrl(): ?string
@@ -33,7 +35,7 @@ class Advantages extends CommonAdvantages
         }
 
         return file_exists(Yii::getAlias('@frontend/web/') . self::UPLOAD_PATH . $webpFile)
-            ? '/' . self::UPLOAD_PATH . $webpFile
+            ? ImageHtml::versionUrl('/' . self::UPLOAD_PATH . $webpFile, $this->updated_at)
             : null;
     }
 }

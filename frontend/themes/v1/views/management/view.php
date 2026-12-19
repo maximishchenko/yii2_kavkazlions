@@ -30,7 +30,7 @@ $leadersProvider = new ActiveDataProvider([
     <section class="home-parallax management-parallax" data-animate<?php if ($backgroundImageUrl = $model->getBackgroundImageUrl()): ?> style="background-image: url('<?= Html::encode($backgroundImageUrl) ?>')"<?php endif; ?>>
         <div class="home-parallax-overlay"></div>
         <div class="home-parallax-content prose">
-            <?= Html::optimizeImages(Html::decode($model->description)) ?>
+            <?= Html::optimizeImages(Html::decode($model->description), $model) ?>
         </div>
     </section>
 <?php endif; ?>

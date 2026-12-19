@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace frontend\models;
 
+use frontend\components\ImageHtml;
+
 use common\modules\content\models\ChroniclesCategory as CommonChroniclesCategory;
 use frontend\models\query\ChroniclesCategoryQuery;
 use Yii;
@@ -23,12 +25,12 @@ class ChroniclesCategory extends CommonChroniclesCategory
 
     public function getImageUrl(): ?string
     {
-        return $this->image ? '/' . self::UPLOAD_PATH . $this->image : null;
+        return $this->image ? ImageHtml::versionUrl('/' . self::UPLOAD_PATH . $this->image, $this->updated_at) : null;
     }
 
     public function getParallaxImageUrl(): ?string
     {
-        return $this->parallax_image ? '/' . self::UPLOAD_PATH . $this->parallax_image : null;
+        return $this->parallax_image ? ImageHtml::versionUrl('/' . self::UPLOAD_PATH . $this->parallax_image, $this->updated_at) : null;
     }
 
     public function getImageWebpUrl(): ?string
@@ -44,7 +46,7 @@ class ChroniclesCategory extends CommonChroniclesCategory
         }
 
         return file_exists(Yii::getAlias('@frontend/web/') . self::UPLOAD_PATH . $webpFile)
-            ? '/' . self::UPLOAD_PATH . $webpFile
+            ? ImageHtml::versionUrl('/' . self::UPLOAD_PATH . $webpFile, $this->updated_at)
             : null;
     }
 }

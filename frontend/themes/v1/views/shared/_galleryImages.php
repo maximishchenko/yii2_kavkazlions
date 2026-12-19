@@ -1,13 +1,13 @@
 <?php
 
-/** @var string[] $imageUrls */
+/** @var array<string|array{url: string, alt: string}> $imageUrls */
 /** @var string $alt */
 
 use frontend\components\ImageHtml as Html;
 ?>
 <?php foreach ($imageUrls as $index => $url): ?>
-    <?= Html::img($url, [
-        'alt' => $alt,
+    <?= Html::img(is_array($url) ? $url['url'] : $url, [
+        'alt' => is_array($url) ? $url['alt'] : $alt,
         'class' => $index === 0 ? 'is-active' : '',
         'aria-hidden' => $index === 0 ? 'false' : 'true',
         'loading' => 'lazy',

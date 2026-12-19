@@ -9,7 +9,7 @@ use frontend\components\ImageHtml as Html;
     <div class="history-item__image">
         <?= Html::img($imageUrl, [
             'class' => 'history-item__background',
-            'alt' => '',
+            'model' => $model,
             'aria-hidden' => 'true',
             'loading' => 'lazy',
         ]) ?>
@@ -19,7 +19,7 @@ use frontend\components\ImageHtml as Html;
                     <source srcset="<?= Html::encode($webpUrl) ?>" type="image/webp">
                 <?php endif; ?>
                 <?= Html::img($imageUrl, [
-                    'alt' => $model->title ?: $model->name,
+                    'model' => $model,
                     'loading' => ($index ?? 0) === 0 ? 'eager' : 'lazy',
                 ]) ?>
             </picture>
@@ -30,5 +30,5 @@ use frontend\components\ImageHtml as Html;
     <?php if ($model->title): ?>
         <h2 class="history-item__title"><?= Html::encode($model->title) ?></h2>
     <?php endif; ?>
-    <?= Html::optimizeImages(Html::decode($model->description)) ?>
+    <?= Html::optimizeImages(Html::decode($model->description), $model) ?>
 </div>

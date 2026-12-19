@@ -47,7 +47,7 @@ $parallaxImageStyle = $parallaxImageUrl
             'itemView' => function ($model) {
                 $imageContent = $this->render('../shared/_galleryImages', [
                     'imageUrls' => array_map(
-                        static fn ($image) => '/' . PartnerServicesImages::UPLOAD_PATH . $image->image,
+                        static fn ($image) => $image->getImageUrl(),
                         $model->partnerServicesImages
                     ),
                     'alt' => $model->name,

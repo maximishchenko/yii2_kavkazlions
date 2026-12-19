@@ -49,6 +49,12 @@ final class FragmentCache
         $view = Yii::$app->view;
         $file = $view->theme === null ? $template : $view->theme->applyTo($template);
 
+        // Library image names/versions can change without editing the containing text.
+        if ($id === 'materials' || $id === 'header' || $id === 'footer'
+            || $id === 'home/chronicles' || str_starts_with($id, 'content/')) {
+            $models[] = \frontend\models\MaterialsImages::class;
+        }
+
         $dependencies = [
             new ViewFilesDependency(['reusable' => true, 'paths' => [
                 dirname($file),

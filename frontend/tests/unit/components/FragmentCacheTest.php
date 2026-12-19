@@ -119,6 +119,56 @@ final class FragmentCacheTest extends TestCase
         return $pages;
     }
 
+    public function testLibraryImagesUseTheirOwnNameAndVersionInEditorMarkup(): void
+    {
+        Yii::$app->db->createCommand()->update('materials_images', [
+            'image' => 'library.webp', 'name' => 'Фото школы', 'updated_at' => 42,
+        ], ['id' => 1])->execute();
+        $owner = (object) ['name' => 'Материал', 'updated_at' => 10];
+        $html = \frontend\components\ImageHtml::optimizeImages(
+            '<img src="/uploads/materials-images/library.webp" alt="Old">', $owner
+        );
+        self::assertStringContainsString('alt="Фото школы"', $html);
+        self::assertStringContainsString('library.webp?v=42', $html);
+        $absolute = \frontend\components\ImageHtml::optimizeImages(
+            '<img src="https://example.test/uploads/materials-images/library.webp">', $owner
+        );
+        self::assertStringContainsString('library.webp?v=42', $absolute);
+        self::assertStringContainsString('alt="Фото школы"', $absolute);
+    }
+
+    public function testArchiveGalleryPreservesChronicleNameAndVersion(): void
+    {
+        Yii::$app->db->createCommand()->update('chronicles', [
+            'image' => 'event.webp', 'name' => 'Событие', 'updated_at' => 42,
+        ], ['id' => 1])->execute();
+        $archives = \frontend\models\Chronicles::getArchiveImagesByYear(1);
+        $images = array_values($archives)[0];
+        self::assertSame('Событие', $images[0]['alt']);
+        self::assertSame('/uploads/chronicles/event.webp?v=42', $images[0]['url']);
+    }
+
+    public function testChronicleAttachmentsUseRelatedChronicleVersion(): void
+    {
+        Yii::$app->db->createCommand()->update('chronicles', ['updated_at' => 42], ['id' => 1])->execute();
+        Yii::$app->db->createCommand()->update('chronicles_media', [
+            'chronicle_id' => 1, 'media' => 'photo.webp', 'media_type' => ChroniclesMedia::MEDIA_TYPE_IMAGE,
+        ], ['id' => 1])->execute();
+
+        $chronicle = \frontend\models\Chronicles::findOne(1);
+        $media = $chronicle->chroniclesMedia[0];
+        self::assertSame($chronicle, $media->chronicles);
+        self::assertSame('/uploads/chronicles-media/photo.webp?v=42', $media->getMediaUrl());
+
+        $chronicle->updated_at = 43;
+        $media->media = 'video.mp4';
+        $media->media_type = ChroniclesMedia::MEDIA_TYPE_VIDEO;
+        self::assertSame('/uploads/chronicles-media/video.mp4?v=43', $media->getMediaUrl());
+
+        $standalone = ChroniclesMedia::findOne(1);
+        self::assertSame('/uploads/chronicles-media/photo.webp?v=42', $standalone->getMediaUrl());
+    }
+
     public function testVersionsAndDataInvalidateWithoutChangingQueryCache(): void
     {
         Yii::$app->cache->set('query-sentinel', 'keep');

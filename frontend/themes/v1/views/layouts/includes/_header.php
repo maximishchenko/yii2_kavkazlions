@@ -4,13 +4,13 @@
 /** @var \frontend\models\Contacts $contacts */
 
 use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 use yii\helpers\Url;
 ?>
 <header class="header">
     <div class="container bar">
         <a class="brand" href="/">
-            <img class="logo" src="/images/static/logo.webp" width="56" height="56" alt="">
+            <?= Html::img('/images/static/logo.svg', ['class' => 'logo', 'width' => 56, 'height' => 56, 'alt' => Yii::$app->name, 'loading' => 'eager']) ?>
             <span class="brand-name">
                 <?= Yii::$app->name; ?>
             </span>

@@ -13,7 +13,7 @@ if ($imageUrl = $model->getImageUrl()) {
         $image .= Html::tag('source', '', ['srcset' => $webpUrl, 'type' => 'image/webp']);
     }
 
-    $image .= Html::img($imageUrl, ['alt' => $model->name, 'loading' => ($index ?? 0) < 2 ? 'eager' : 'lazy']);
+    $image .= Html::img($imageUrl, ['model' => $model, 'alt' => $model->name, 'loading' => ($index ?? 0) < 2 ? 'eager' : 'lazy']);
 
     $imageContent = Html::tag('picture', $image);
 }

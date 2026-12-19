@@ -14,7 +14,7 @@ use yii\helpers\Url;
             <?php endif; ?>
             <?= Html::img($imageUrl, [
                 'class' => 'avatar',
-                'alt' => $model->name,
+                'model' => $model, 'alt' => $model->name,
                 'width' => 120,
                 'height' => 120,
                 'loading' => ($index ?? 0) < 2 ? 'eager' : 'lazy',

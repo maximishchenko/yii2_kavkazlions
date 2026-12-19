@@ -48,7 +48,7 @@ $renderEvent = static function (Events $model): void {
     ?>
     <div class="events-announce-item">
         <?php if (!empty($model->image)): ?>
-            <?= Html::img('/' . Events::UPLOAD_PATH . $model->image, ['class' => 'events-announce-img', 'alt' => '']) ?>
+            <?= Html::img('/' . Events::UPLOAD_PATH . $model->image, ['class' => 'events-announce-img', 'model' => $model]) ?>
         <?php endif; ?>
         <?php if (!empty($model->slug)): ?>
             <span class="events-announce-name">

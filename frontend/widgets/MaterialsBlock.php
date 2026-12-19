@@ -48,6 +48,6 @@ final class MaterialsBlock extends Widget
             $definition = $config->getHTMLDefinition(true);
             $definition->addAttribute('a', 'data-fancybox', 'Text');
             $definition->addAttribute('a', 'data-caption', 'Text');
-        }));
+        }), $material);
     }
 }

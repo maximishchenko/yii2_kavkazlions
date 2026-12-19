@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace frontend\models;
 
+use frontend\components\ImageHtml;
+
 use common\models\Status;
 use common\modules\content\models\ManagementLeader as CommonManagementLeader;
 use frontend\models\query\ManagementCompanyQuery;
@@ -37,7 +39,7 @@ class ManagementLeader extends CommonManagementLeader
      */
     public function getImageUrl(): ?string
     {
-        return $this->image ? '/' . self::UPLOAD_PATH . $this->image : null;
+        return $this->image ? ImageHtml::versionUrl('/' . self::UPLOAD_PATH . $this->image, $this->updated_at) : null;
     }
 
     /**
@@ -58,7 +60,7 @@ class ManagementLeader extends CommonManagementLeader
         }
 
         return file_exists(Yii::getAlias('@frontend/web/') . self::UPLOAD_PATH . $webpFile)
-            ? '/' . self::UPLOAD_PATH . $webpFile
+            ? ImageHtml::versionUrl('/' . self::UPLOAD_PATH . $webpFile, $this->updated_at)
             : null;
     }
 }

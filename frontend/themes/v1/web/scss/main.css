@@ -2158,7 +2158,7 @@ body:has(.club-map__frame.is-expanded) {
   padding: 0;
   border-radius: 50%;
   border: 2px solid var(--brand);
-  background: #fff url("/images/static/logo.webp") center / 94% no-repeat;
+  background: #fff var(--club-logo-image, url("/images/static/logo.svg")) center / 94% no-repeat;
   box-shadow: 0 3px 12px #000a;
   transform: translate(-50%, -50%);
   cursor: pointer;

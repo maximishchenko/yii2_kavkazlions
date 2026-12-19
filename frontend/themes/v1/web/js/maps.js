@@ -21,31 +21,59 @@
     updateFloating();
   }
 
-  var script = document.createElement('script');
-  script.src = 'https://api-maps.yandex.ru/v3/?apikey=' + encodeURIComponent(frames[0].dataset.mapsApiKey) + '&lang=ru_RU';
-  script.onerror = unavailable;
-  script.onload = function () {
-    if (!window.ymaps3) return unavailable();
-    ymaps3.ready.then(function () {
-      frames.forEach(function (frame) {
-        try {
-          initMap(frame);
-        } catch (error) {
-          showError(frame);
-          console.error(error);
+  var apiReady;
+  var started = new WeakSet();
+
+  function loadApi() {
+    if (!apiReady) {
+      apiReady = new Promise(function (resolve, reject) {
+        if (window.ymaps3) {
+          window.ymaps3.ready.then(resolve, reject);
+          return;
         }
+        var script = document.createElement('script');
+        script.src = 'https://api-maps.yandex.ru/v3/?apikey=' + encodeURIComponent(frames[0].dataset.mapsApiKey) + '&lang=ru_RU';
+        script.async = true;
+        script.onerror = function () { reject(new Error('Map API failed to load')); };
+        script.onload = function () {
+          if (!window.ymaps3) return reject(new Error('Map API unavailable'));
+          window.ymaps3.ready.then(resolve, reject);
+        };
+        document.head.appendChild(script);
       });
-    }, unavailable);
-  };
-  document.head.appendChild(script);
+    }
+    return apiReady;
+  }
+
+  function loadMap(frame) {
+    if (started.has(frame)) return;
+    started.add(frame);
+    loadApi().then(function () {
+      try {
+        initMap(frame);
+      } catch (error) {
+        showError(frame);
+        console.error(error);
+      }
+    }, function () { showError(frame); });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        loadMap(entry.target);
+      });
+    }, {rootMargin: '300px 0px'});
+    frames.forEach(function (frame) { observer.observe(frame); });
+  } else {
+    frames.forEach(loadMap);
+  }
 
   function showError(frame) {
     frame.querySelector('.club-map__error').hidden = false;
     frame.querySelector('.club-map__tools').hidden = true;
-  }
-
-  function unavailable() {
-    frames.forEach(showError);
   }
 
   function locationFor(points, singleZoom) {
@@ -110,6 +138,16 @@
       ]
     }));
     map.addChild(new ymaps3.YMapDefaultFeaturesLayer({}));
+    // Map tiles are decorative; the map itself already has an accessible name.
+    function describeTiles() {
+      canvas.querySelectorAll('img:not([alt])').forEach(function (image) {
+        image.setAttribute('alt', '');
+      });
+    }
+    if (window.MutationObserver) {
+      new window.MutationObserver(describeTiles).observe(canvas, {childList: true, subtree: true});
+      describeTiles();
+    }
     tools.hidden = false;
     var active, markers = [], lastZoom;
     var duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 350;

@@ -36,7 +36,7 @@ $this->params['breadcrumbs'][] = $model->name;
                             <source srcset="<?= Html::encode($webpUrl) ?>" type="image/webp">
                         <?php endif; ?>
                         <?= Html::img($imageUrl, [
-                            'alt' => $model->name,
+                            'model' => $model, 'alt' => $model->name,
                             'loading' => 'eager',
                             'fetchpriority' => 'high',
                         ]) ?>
@@ -51,7 +51,7 @@ $this->params['breadcrumbs'][] = $model->name;
             <?= Html::encode($model->name) ?>
         </h1>
         <div class="prose">
-            <?= Html::optimizeImages(Html::decode($model->description)) ?>
+            <?= Html::optimizeImages(Html::decode($model->description), $model) ?>
         </div>
     </div>
 </div>
@@ -63,18 +63,19 @@ $this->params['breadcrumbs'][] = $model->name;
 <?php if ($model->chroniclesMedia): ?>
     <div class="chronicle-gallery" data-animate>
         <?php foreach ($model->chroniclesMedia as $media): ?>
+            <?php $mediaUrl = $media->getMediaUrl(); ?>
             <?php if ($media->media_type === ChroniclesMedia::MEDIA_TYPE_VIDEO): ?>
                 <?= Html::tag('video', '', [
-                    'src' => $media->getMediaUrl(),
+                    'src' => $mediaUrl,
                     'class' => 'chronicle-gallery__item',
                     'controls' => true,
                     'preload' => 'metadata',
                 ]) ?>
             <?php else: ?>
-                <a href="<?= Html::encode($media->getMediaUrl()) ?>" data-fancybox="chronicle-media" data-caption="<?= Html::encode($model->name) ?>" class="chronicle-gallery__link">
-                    <?= Html::img($media->getMediaUrl(), [
+                <a href="<?= Html::encode($mediaUrl) ?>" data-fancybox="chronicle-media" data-caption="<?= Html::encode($model->name) ?>" class="chronicle-gallery__link">
+                    <?= Html::img($mediaUrl, [
                         'class' => 'chronicle-gallery__item',
-                        'alt' => $model->name,
+                        'model' => $model, 'alt' => $model->name,
                         'loading' => 'lazy',
                     ]) ?>
                 </a>
@@ -101,7 +102,7 @@ $this->params['breadcrumbs'][] = $model->name;
                             $image .= Html::tag('source', '', ['srcset' => $webpUrl, 'type' => 'image/webp']);
                         }
 
-                        $image .= Html::img($imageUrl, ['alt' => $item->name, 'loading' => 'lazy']);
+                        $image .= Html::img($imageUrl, ['model' => $item, 'alt' => $item->name, 'loading' => 'lazy']);
 
                         $imageContent = Html::tag('picture', $image);
                     }

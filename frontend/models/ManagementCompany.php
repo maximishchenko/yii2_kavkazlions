@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace frontend\models;
 
+use frontend\components\ImageHtml;
+
 use common\modules\content\models\ManagementCompany as CommonManagementCompany;
 use frontend\models\query\ManagementCompanyQuery;
 use common\models\Status;
@@ -47,7 +49,7 @@ class ManagementCompany extends CommonManagementCompany
      */
     public function getImageUrl(): ?string
     {
-        return $this->image ? '/' . self::UPLOAD_PATH . $this->image : null;
+        return $this->image ? ImageHtml::versionUrl('/' . self::UPLOAD_PATH . $this->image, $this->updated_at) : null;
     }
 
     /**
@@ -68,7 +70,7 @@ class ManagementCompany extends CommonManagementCompany
         }
 
         return file_exists(Yii::getAlias('@frontend/web/') . self::UPLOAD_PATH . $webpFile)
-            ? '/' . self::UPLOAD_PATH . $webpFile
+            ? ImageHtml::versionUrl('/' . self::UPLOAD_PATH . $webpFile, $this->updated_at)
             : null;
     }
 
@@ -79,6 +81,6 @@ class ManagementCompany extends CommonManagementCompany
      */
     public function getBackgroundImageUrl(): ?string
     {
-        return $this->backgroundImage ? '/' . self::UPLOAD_PATH . $this->backgroundImage : null;
+        return $this->backgroundImage ? ImageHtml::versionUrl('/' . self::UPLOAD_PATH . $this->backgroundImage, $this->updated_at) : null;
     }
 }

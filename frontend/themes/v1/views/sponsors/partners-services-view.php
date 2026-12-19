@@ -65,11 +65,11 @@ $images = $model->partnerServicesImages;
                     <div class="swiper partner-service-slider">
                         <div class="swiper-wrapper">
                             <?php foreach ($images as $image): ?>
-                                <?php $imageUrl = '/' . PartnerServicesImages::UPLOAD_PATH . $image->image; ?>
+                                <?php $imageUrl = $image->getImageUrl(); ?>
                                 <div class="swiper-slide">
                                     <a href="<?= $imageUrl ?>" data-fancybox="service-gallery" data-caption="<?= Html::encode($model->name) ?>">
                                         <?= Html::img($imageUrl, [
-                                            'alt' => $model->name,
+                                            'model' => $image, 'alt' => $model->name,
                                             'loading' => 'lazy',
                                         ]) ?>
                                     </a>
@@ -89,7 +89,7 @@ $images = $model->partnerServicesImages;
             <div class="leader-profile__info">
                 <?php if ($model->description): ?>
                     <div class="prose">
-                        <?= Html::optimizeImages(Html::decode($model->description)) ?>
+                        <?= Html::optimizeImages(Html::decode($model->description), $model) ?>
                     </div>
                 <?php endif; ?>
             </div>

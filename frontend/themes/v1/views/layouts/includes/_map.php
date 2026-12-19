@@ -1,6 +1,6 @@
 <?php
 
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 use yii\helpers\Json;
 
 /** @var array $points */
@@ -19,7 +19,8 @@ $controls = [
     'fullscreen' => ['Map Fullscreen', 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5'],
 ];
 ?>
-<section class="club-map" aria-label="<?= Html::encode($title) ?>" data-kind="<?= $isCalendar ? 'events' : 'venues' ?>">
+<section class="club-map" aria-label="<?= Html::encode($title) ?>" data-kind="<?= $isCalendar ? 'events' : 'venues' ?>"
+         style="--club-logo-image: url('<?= Html::encode(Html::versionUrl('/images/static/logo.svg')) ?>')">
     <?php if ($showTitle): ?>
         <div class="section-title"><h2><?= Html::encode($title) ?></h2></div>
     <?php endif; ?>

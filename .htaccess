@@ -58,9 +58,18 @@ RewriteRule ^ api/web/index.php [L]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^(.+[^/])$ %{REQUEST_URI}/ [L,R=301]
 
-<filesMatch ".(jpg|jpeg|png|gif|ico|webp|svg)$">
-Header set Cache-Control "max-age=31536000, public"
-</filesMatch>
-<filesMatch ".(js|css|txt|ttf)$">
-Header set Cache-Control "max-age=31536000, public"
-</filesMatch>
+# Cache only successful static-file responses, never dynamic HTML or error pages.
+# A new model updated_at produces a new ?v= URL. Unversioned files remain fresh
+# for one day so files referenced by older/editor-generated markup can update.
+<IfModule mod_headers.c>
+    <FilesMatch "(?i)\.(?:avif|gif|ico|jpe?g|png|svg|webp|css|m?js|woff2?|ttf|otf|eot|mp4|webm|ogv)$">
+        Header set Cache-Control "public, max-age=86400" "expr=%{REQUEST_STATUS} == 200 || %{REQUEST_STATUS} == 206 || %{REQUEST_STATUS} == 304"
+        Header set Cache-Control "public, max-age=31536000, immutable" "expr=(%{REQUEST_STATUS} == 200 || %{REQUEST_STATUS} == 206 || %{REQUEST_STATUS} == 304) && (%{QUERY_STRING} =~ m#(^|&)v=[0-9]+(&|$)# || %{REQUEST_URI} =~ m#/all-[a-f0-9]{32}\.min\.(css|js)$#)"
+    </FilesMatch>
+</IfModule>
+
+# SVG benefits substantially from compression. Raster images, fonts and video
+# already have their own compression and are deliberately excluded.
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE image/svg+xml text/css text/javascript application/javascript application/json
+</IfModule>

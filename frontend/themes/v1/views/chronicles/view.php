@@ -5,7 +5,7 @@ use frontend\components\FragmentCache;
 /** @var yii\web\View $this */
 /** @var frontend\models\ChroniclesCategory $category */
 /** @var frontend\models\ChroniclesCategory[] $categories */
-/** @var array<int, string[]> $archives */
+/** @var array<int, array{url: string, alt: string}[]> $archives */
 
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -36,7 +36,7 @@ $archives = \frontend\models\Chronicles::getArchiveImagesByYear((int) $category-
                     <a class="card card-link" data-partner-service-gallery data-animate draggable="false"
                        href="<?= Html::encode(Url::to(['/chronicles/year', 'slug' => $category->slug, 'year' => $year])) ?>">
                         <div class="card-img partner-service-gallery">
-                            <?= $this->render('../shared/_galleryImages', ['imageUrls' => $imageUrls, 'alt' => '']) ?>
+                            <?= $this->render('../shared/_galleryImages', ['imageUrls' => $imageUrls, 'alt' => $category->name]) ?>
                         </div>
                         <div class="card-body">
                             <h3><?= Html::encode(Yii::t('app', 'Archive {year}', ['year' => $year])) ?></h3>

@@ -41,7 +41,7 @@ use frontend\components\ImageHtml as Html;
                                             $image .= Html::tag('source', '', ['srcset' => $webpUrl, 'type' => 'image/webp']);
                                         }
 
-                                        $image .= Html::img($imageUrl, ['alt' => $chronicle->name, 'loading' => 'lazy']);
+                                        $image .= Html::img($imageUrl, ['model' => $chronicle, 'alt' => $chronicle->name, 'loading' => 'lazy']);
 
                                         $imageContent = Html::tag('picture', $image);
                                     }

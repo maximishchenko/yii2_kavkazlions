@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace frontend\models;
 
 use common\modules\content\models\Chronicles as CommonChronicles;
+use frontend\components\ImageHtml;
 use frontend\models\query\ChroniclesQuery;
 use Yii;
 use yii\db\Expression;
@@ -23,12 +24,14 @@ class Chronicles extends CommonChronicles
 
     public function getChroniclesMedia(): \yii\db\ActiveQuery
     {
-        return $this->hasMany(ChroniclesMedia::class, ['chronicle_id' => 'id'])->orderBy(['sort' => SORT_ASC]);
+        return $this->hasMany(ChroniclesMedia::class, ['chronicle_id' => 'id'])
+            ->inverseOf('chronicles')
+            ->orderBy(['sort' => SORT_ASC]);
     }
 
     public function getImageUrl(): ?string
     {
-        return self::imageUrl($this->image);
+        return ImageHtml::versionUrl(self::imageUrl($this->image), $this->updated_at);
     }
 
     private static function imageUrl(?string $image): ?string
@@ -36,12 +39,14 @@ class Chronicles extends CommonChronicles
         return $image ? '/' . self::UPLOAD_PATH . $image : null;
     }
 
-    /** @return array<int, string[]> */
+    /** @return array<int, array{url: string, alt: string}[]> */
     public static function getArchiveImagesByYear(int $categoryId): array
     {
         $rows = self::find()
             ->select([
                 'image',
+                'name',
+                'updated_at',
                 'archive_year' => new Expression('YEAR(FROM_UNIXTIME(published_at))'),
             ])
             ->andWhere(['category_id' => $categoryId])
@@ -62,7 +67,10 @@ class Chronicles extends CommonChronicles
             }
 
             if ($url = self::imageUrl($row['image'])) {
-                $archives[$archiveYear][] = $url;
+                $archives[$archiveYear][] = [
+                    'url' => ImageHtml::versionUrl($url, $row['updated_at']),
+                    'alt' => $row['name'],
+                ];
             }
         }
 
@@ -82,7 +90,7 @@ class Chronicles extends CommonChronicles
         }
 
         return file_exists(Yii::getAlias('@frontend/web/') . self::UPLOAD_PATH . $webpFile)
-            ? '/' . self::UPLOAD_PATH . $webpFile
+            ? ImageHtml::versionUrl('/' . self::UPLOAD_PATH . $webpFile, $this->updated_at)
             : null;
     }
 }

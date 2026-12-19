@@ -34,7 +34,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <source srcset="<?= $webpUrl ?>" type="image/webp">
                     <?php endif; ?>
                     <?= Html::img($imageUrl, [
-                        'alt' => $model->name,
+                        'model' => $model, 'alt' => $model->name,
                         'loading' => 'eager',
                         'fetchpriority' => 'high',
                     ]) ?>
@@ -55,7 +55,7 @@ $this->params['breadcrumbs'][] = $this->title;
         </p>
         <?php if ($model->description): ?>
             <div class="prose">
-                <?= Html::optimizeImages(Html::decode($model->description)) ?>
+                <?= Html::optimizeImages(Html::decode($model->description), $model) ?>
             </div>
         <?php endif; ?>
     </div>

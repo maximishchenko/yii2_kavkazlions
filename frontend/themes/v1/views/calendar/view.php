@@ -33,7 +33,7 @@ if ($imageUrl !== null) {
             <div class="event-detail-grid">
                 <?php if ($imageUrl !== null): ?>
                     <a class="event-detail-img-link" href="<?= Html::encode($imageUrl) ?>" data-fancybox="event" data-caption="<?= Html::encode($model->name) ?>">
-                        <?= Html::img($imageUrl, ['class' => 'event-detail-img', 'alt' => $model->name, 'loading' => 'eager', 'fetchpriority' => 'high']) ?>
+                        <?= Html::img($imageUrl, ['class' => 'event-detail-img', 'model' => $model, 'alt' => $model->name, 'loading' => 'eager', 'fetchpriority' => 'high']) ?>
                     </a>
                 <?php endif; ?>
 
@@ -76,7 +76,7 @@ if ($imageUrl !== null) {
 
                 <?php if (!empty($model->description)): ?>
                     <div class="event-detail-description prose">
-                        <?= Html::optimizeImages($model->description) ?>
+                        <?= Html::optimizeImages($model->description, $model) ?>
                     </div>
                 <?php endif; ?>
             </div>

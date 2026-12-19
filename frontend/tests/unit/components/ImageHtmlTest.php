@@ -62,4 +62,40 @@ final class ImageHtmlTest extends TestCase
         self::assertSame($optimized, ImageHtml::optimizeImages($optimized));
         self::assertSame('<p>Без фото</p>', ImageHtml::optimizeImages('<p>Без фото</p>'));
     }
+
+    public function testModelNameAndUpdatedAtReachImageMarkup(): void
+    {
+        $model = (object) ['name' => 'Лагерь "Львы"', 'updated_at' => 1790000001];
+        $html = ImageHtml::img('/image.png', ['model' => $model, 'alt' => 'Old']);
+        self::assertStringContainsString('alt="Лагерь &quot;Львы&quot;"', $html);
+        self::assertStringContainsString('src="/image.png?v=1790000001"', $html);
+        self::assertStringNotContainsString('model=', $html);
+        $model->updated_at++;
+        self::assertStringContainsString('v=1790000002', ImageHtml::img('/image.png', ['model' => $model]));
+    }
+
+    public function testVersionsPreserveQueryAndFragmentAndReplaceExistingVersion(): void
+    {
+        self::assertSame('/image.png?size=small&v=42#photo', ImageHtml::versionUrl('/image.png?size=small&v=1#photo', 42));
+        self::assertSame('/missing.png?v=42', ImageHtml::versionUrl('/missing.png', 42));
+        self::assertSame('/image.png?v=12', ImageHtml::versionUrl('/image.png?v=12'));
+        self::assertSame('/image.png?v=' . filemtime($this->directory . '/image.png'), ImageHtml::versionUrl('/image.png'));
+        self::assertNull(ImageHtml::versionUrl(null, 42));
+        foreach (['https://example.test/image.png?x=1#photo', '//example.test/image.png', 'data:image/png;base64,abc'] as $url) {
+            self::assertSame($url, ImageHtml::versionUrl($url, 42));
+        }
+    }
+
+    public function testEditorImagesAndPictureSourcesUseOwnerMetadata(): void
+    {
+        $model = (object) ['name' => 'Название записи', 'updated_at' => 42];
+        $html = '<picture><source srcset="/small.webp 1x,/large.webp 2x" type="image/webp">'
+            . '<img src="/image.png?v=1" alt="Old"></picture>';
+        $optimized = ImageHtml::optimizeImages($html, $model);
+        self::assertStringContainsString('alt="Название записи"', $optimized);
+        self::assertStringContainsString('src="/image.png?v=42"', $optimized);
+        self::assertStringContainsString('srcset="/small.webp?v=42 1x,/large.webp?v=42 2x"', $optimized);
+        self::assertStringNotContainsString('<source alt=', $optimized);
+        self::assertSame($optimized, ImageHtml::optimizeImages($optimized, $model));
+    }
 }

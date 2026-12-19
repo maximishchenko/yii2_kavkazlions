@@ -56,7 +56,7 @@ $parallaxParams = [
             'src' => 'URI',
             'type' => 'Text',
         ]);
-    })) ?></div>
+    }), $document) ?></div>
 <?php endif; ?>
 <?php if ($document->attachments): ?>
     <h2 class="section-title"><?= Html::encode(Yii::t('app', 'Attachments')) ?></h2>
@@ -73,7 +73,7 @@ $parallaxParams = [
                     <div>
                         <?= Html::encode($attachment->name) ?>
                         <?php if ($attachment->description): ?>
-                            <div class="prose"><?= Html::optimizeImages(HtmlPurifier::process(Html::decode($attachment->description), ['HTML.ForbiddenElements' => ['a']])) ?></div>
+                            <div class="prose"><?= Html::optimizeImages(HtmlPurifier::process(Html::decode($attachment->description), ['HTML.ForbiddenElements' => ['a']]), $attachment) ?></div>
                         <?php endif; ?>
                     </div>
                     <?= Html::endTag('a') ?>

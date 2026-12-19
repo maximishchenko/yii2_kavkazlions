@@ -13,7 +13,7 @@ use yii\helpers\HtmlPurifier;
                 <?php foreach ($sliders as $n => $slide): ?>
                     <?php
                     $isVideo = $slide->media_type === MediaType::Video->value;
-                    $mediaUrl = '/' . Slider::UPLOAD_PATH . $slide->media;
+                    $mediaUrl = Html::versionUrl('/' . Slider::UPLOAD_PATH . $slide->media, $slide->updated_at);
                     $description = trim((string) $slide->description);
                     $url = trim((string) $slide->url);
 
@@ -27,7 +27,7 @@ use yii\helpers\HtmlPurifier;
                         ])
                         : Html::img($mediaUrl, [
                             'class' => 'slide-img',
-                            'alt' => '',
+                            'model' => $slide,
                             'loading' => $n === 0 ? 'eager' : 'lazy',
                             'fetchpriority' => $n === 0 ? 'high' : null,
                             'decoding' => 'async',
