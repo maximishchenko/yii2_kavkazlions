@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1d041cb1c7c1cc757e1c95ed2ea429d3",
+    "content-hash": "b04bff377885d0d2afea56e2d26ea8d2",
     "packages": [
         {
             "name": "almasaeed2010/adminlte",
@@ -1942,6 +1942,60 @@
             },
             "abandoned": true,
             "time": "2019-01-24T15:18:50+00:00"
+        },
+        {
+            "name": "yii2tech/crontab",
+            "version": "1.0.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/yii2tech/crontab.git",
+                "reference": "1d1c6bd20dc86b59da4d195bd1c7214366f79ec2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/yii2tech/crontab/zipball/1d1c6bd20dc86b59da4d195bd1c7214366f79ec2",
+                "reference": "1d1c6bd20dc86b59da4d195bd1c7214366f79ec2",
+                "shasum": ""
+            },
+            "require": {
+                "yiisoft/yii2": "~2.0.14"
+            },
+            "type": "yii2-extension",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "yii2tech\\crontab\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Paul Klimov",
+                    "email": "klimov.paul@gmail.com"
+                }
+            ],
+            "description": "Crontab support extension for the Yii2 framework",
+            "keywords": [
+                "cron",
+                "cronjob",
+                "crontab",
+                "yii2"
+            ],
+            "support": {
+                "forum": "http://www.yiiframework.com/forum/",
+                "issues": "https://github.com/yii2tech/crontab/issues",
+                "source": "https://github.com/yii2tech/crontab",
+                "wiki": "https://github.com/yii2tech/crontab/wiki"
+            },
+            "abandoned": true,
+            "time": "2018-09-19T10:11:05+00:00"
         },
         {
             "name": "yii2tech/sitemap",

@@ -4,7 +4,7 @@ FILE ?= .
 
 .DEFAULT_GOAL := help
 
-.PHONY: tests typing build sprite compress
+.PHONY: tests typing build sprite compress convert-images convert-video geocode-events
 
 help:
 	@echo Targets:
@@ -12,6 +12,9 @@ help:
 	@echo   make compress  		- minify JS/CSS and regenerate frontend/config/assets-prod.php
 	@echo   make build     		- sprite + compress
 	@echo   make typing			- run static type analize. Run make typing
+	@echo   make convert-images		- convert jpg/png to webp via php yii images/convert-to-webp
+	@echo   make convert-video		- convert pending video to webm via php yii video/convert
+	@echo   make geocode-events		- fill missing event coordinates via php yii events/geocode
 
 build: sprite compress
 
@@ -27,3 +30,12 @@ compress:
 
 sprite:
 	$(GULP) svg-sprite --gulpfile gulpfileTask.js
+
+convert-images:
+	$(PHP) yii images/convert-to-webp
+
+convert-video:
+	$(PHP) yii video/convert
+
+geocode-events:
+	$(PHP) yii events/geocode

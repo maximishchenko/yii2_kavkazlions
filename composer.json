@@ -27,7 +27,8 @@
         "npm-asset/swiper": "^14.4",
         "kartik-v/yii2-widget-datetimepicker": "^1.5",
         "kartik-v/yii2-date-range": "^1.7",
-        "yii2tech/sitemap": "^1.1"
+        "yii2tech/sitemap": "^1.1",
+        "yii2tech/crontab": "^1.0"
     },
     "require-dev": {
         "yiisoft/yii2-debug": "~2.1.0",
