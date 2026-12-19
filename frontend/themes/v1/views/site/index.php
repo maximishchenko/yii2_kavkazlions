@@ -25,6 +25,7 @@ document.querySelectorAll('.chronicles-main-slider').forEach(function (el) {
             1280: { slidesPerView: 4.3 },
         },
         navigation: {
+            addIcons: false,
             nextEl: el.querySelector('.swiper-button-next'),
             prevEl: el.querySelector('.swiper-button-prev'),
         },
