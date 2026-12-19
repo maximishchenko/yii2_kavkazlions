@@ -461,10 +461,31 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      }, { threshold: 0 });
       revealSections.forEach(function (section) {
         revealObserver.observe(section);
       });
+
+      // Initial observer notifications can be delayed on mobile. Reveal visible
+      // content explicitly, including blocks taller than the viewport.
+      var revealVisibleSections = function () {
+        var viewportHeight = window.innerHeight || root.clientHeight;
+        var viewportWidth = window.innerWidth || root.clientWidth;
+        revealSections.forEach(function (section) {
+          if (section.classList.contains('is-visible')) return;
+          var bounds = section.getBoundingClientRect();
+          if (bounds.bottom > 0 && bounds.top < viewportHeight && bounds.right > 0 && bounds.left < viewportWidth) {
+            section.classList.add('is-visible');
+            revealObserver.unobserve(section);
+          }
+        });
+      };
+      revealVisibleSections();
+      window.requestAnimationFrame(revealVisibleSections);
+      window.addEventListener('load', revealVisibleSections, {once: true});
+      window.addEventListener('pageshow', revealVisibleSections);
+      window.addEventListener('resize', revealVisibleSections);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(revealVisibleSections);
     }
   }
 
