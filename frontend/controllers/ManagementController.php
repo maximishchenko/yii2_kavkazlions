@@ -18,13 +18,16 @@ final class ManagementController extends BaseController
 {
     public function actionIndex(): string
     {
-        $searchModel = new ManagementCompanySearch();
-        $dataProvider = $searchModel->search($this->request->queryParams);
-
-        return $this->render('index', array_merge([
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-        ], $this->getParallaxData()));
+        return $this->render('index', [
+            'loadFragmentData' => function (): array {
+                $searchModel = new ManagementCompanySearch();
+                $dataProvider = $searchModel->search($this->request->queryParams);
+                return array_merge([
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                ], $this->getParallaxData());
+            },
+        ]);
     }
 
     public function actionView(string $slug): string | Response
@@ -72,7 +75,7 @@ final class ManagementController extends BaseController
 
         throw new NotFoundHttpException(Yii::t('app', 'The requested page does not exist.'));
     }
- 
+
     /**
      * Производит поиск модели по значению $slug
      *

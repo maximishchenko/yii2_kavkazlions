@@ -1,5 +1,7 @@
 <?php
 
+use frontend\components\FragmentCache;
+
 /** @var yii\web\View $this */
 
 use yii\helpers\Html;
@@ -17,6 +19,8 @@ $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Management Title'), 
 $this->params['breadcrumbs'][] = ['label' => $company->name, 'url' => ['/management/view', 'slug' => $company->slug]];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
+<?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
+
 <h1 class="page-title">
     <?= Html::encode($this->title) ?>
 </h1>
@@ -55,3 +59,6 @@ $this->params['breadcrumbs'][] = $this->title;
         <?php endif; ?>
     </div>
 </div>
+
+<?php $this->endCache(); ?>
+<?php endif; ?>

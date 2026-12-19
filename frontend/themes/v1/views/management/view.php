@@ -1,5 +1,7 @@
 <?php
 
+use frontend\components\FragmentCache;
+
 /** @var yii\web\View $this */
 
 use yii\data\ActiveDataProvider;
@@ -18,6 +20,8 @@ $leadersProvider = new ActiveDataProvider([
     'sort' => false,
 ]);
 ?>
+<?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
+
 <h1 class="page-title">
     <?= $this->title ?>
 </h1>
@@ -47,3 +51,5 @@ $leadersProvider = new ActiveDataProvider([
     ],
     'emptyText' => '',
 ]) ?>
+<?php $this->endCache(); ?>
+<?php endif; ?>

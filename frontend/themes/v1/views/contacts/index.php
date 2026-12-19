@@ -1,5 +1,7 @@
 <?php
 
+use frontend\components\FragmentCache;
+
 /** @var yii\web\View $this */
 
 use frontend\models\Contacts;
@@ -12,13 +14,17 @@ use yii\helpers\Html;
 /** @var string $contactsBottomParallaxTitle */
 /** @var string $contactsBottomParallaxSubTitle */
 
-$contactsParallaxImageStyle = $contactsParallaxImageUrl
-    ? ' style="background-image: url(\'' . Html::encode($contactsParallaxImageUrl) . '\')"'
-    : '';
-
 $this->title = Yii::t('app', 'Contact Title');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
+<?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
+<?php
+extract($loadFragmentData(), EXTR_SKIP);
+$contactsParallaxImageStyle = $contactsParallaxImageUrl
+    ? ' style="background-image: url(\'' . Html::encode($contactsParallaxImageUrl) . '\')"'
+    : '';
+?>
+
 <h1 class="page-title">
     <?= $this->title ?>
 </h1>
@@ -147,3 +153,5 @@ $this->params['breadcrumbs'][] = $this->title;
     </div>
 
 </div>
+<?php $this->endCache(); ?>
+<?php endif; ?>

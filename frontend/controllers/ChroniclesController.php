@@ -17,24 +17,24 @@ final class ChroniclesController extends BaseController
 {
     public function actionIndex(): string
     {
-        $searchModel = new ChroniclesCategorySearch();
-        $dataProvider = $searchModel->search($this->request->queryParams);
-
-        return $this->render('index', array_merge([
-            'dataProvider' => $dataProvider,
-        ], $this->getParallaxData()));
+        return $this->render('index', [
+            'loadFragmentData' => function (): array {
+                $searchModel = new ChroniclesCategorySearch();
+                $dataProvider = $searchModel->search($this->request->queryParams);
+                return array_merge([
+                    'dataProvider' => $dataProvider,
+                ], $this->getParallaxData());
+            },
+        ]);
     }
 
     public function actionView(string $slug): string
     {
         $category = $this->findCategory($slug);
 
-        $categories = ChroniclesCategory::find()->all();
-
         return $this->render('view', [
             'category' => $category,
-            'categories' => $categories,
-            'archives' => Chronicles::getArchiveImagesByYear((int) $category->id),
+            'loadFragmentData' => static fn (): array => ['categories' => ChroniclesCategory::find()->all()],
         ]);
     }
 
@@ -42,24 +42,24 @@ final class ChroniclesController extends BaseController
     {
         $category = $this->findCategory($slug);
 
-        $query = Chronicles::find()
-            ->andWhere(['category_id' => $category->id])
-            ->andWhere('YEAR(FROM_UNIXTIME(published_at)) = :year', ['year' => $year])
-            ->orderBy(['published_at' => SORT_DESC, 'id' => SORT_DESC]);
-
-        $dataProvider = new \yii\data\ActiveDataProvider([
-            'query' => $query,
-            'sort' => false,
-            'pagination' => ['pageSize' => 21],
-        ]);
-
-        $categories = ChroniclesCategory::find()->all();
-
         return $this->render('year', [
             'category' => $category,
-            'categories' => $categories,
             'year' => $year,
-            'dataProvider' => $dataProvider,
+            'loadFragmentData' => static function () use ($category, $year): array {
+                $query = Chronicles::find()
+                    ->andWhere(['category_id' => $category->id])
+                    ->andWhere('YEAR(FROM_UNIXTIME(published_at)) = :year', ['year' => $year])
+                    ->orderBy(['published_at' => SORT_DESC, 'id' => SORT_DESC]);
+
+                return [
+                    'categories' => ChroniclesCategory::find()->all(),
+                    'dataProvider' => new \yii\data\ActiveDataProvider([
+                        'query' => $query,
+                        'sort' => false,
+                        'pagination' => ['pageSize' => 21],
+                    ]),
+                ];
+            },
         ]);
     }
 
@@ -75,19 +75,16 @@ final class ChroniclesController extends BaseController
             throw new NotFoundHttpException(Yii::t('app', 'The requested page does not exist.'));
         }
 
-        $latest = Chronicles::find()
-            ->andWhere(['!=', 'id', $model->id])
-            ->orderBy(['published_at' => SORT_DESC])
-            ->limit(6)
-            ->all();
-
-        $categories = ChroniclesCategory::find()->all();
-
         return $this->render('detail', [
             'category' => $category,
-            'categories' => $categories,
             'model' => $model,
-            'latest' => $latest,
+            'loadFragmentData' => static fn (): array => [
+                'categories' => ChroniclesCategory::find()->all(),
+                'latest' => Chronicles::find()
+                    ->andWhere(['!=', 'id', $model->id])
+                    ->orderBy(['published_at' => SORT_DESC])
+                    ->limit(6)->all(),
+            ],
         ]);
     }
 

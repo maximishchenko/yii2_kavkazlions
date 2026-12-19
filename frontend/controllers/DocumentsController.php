@@ -17,14 +17,17 @@ final class DocumentsController extends BaseController
 {
     public function actionIndex(): string
     {
-        $dataProvider = new ActiveDataProvider([
-            'query' => DocumentsCategory::find()->andWhere(['parent_id' => 0])->orderBy(['sort' => SORT_ASC, 'id' => SORT_ASC]),
-            'pagination' => false,
+        return $this->render('index', [
+            'loadFragmentData' => function (): array {
+                $dataProvider = new ActiveDataProvider([
+                    'query' => DocumentsCategory::find()->andWhere(['parent_id' => 0])->orderBy(['sort' => SORT_ASC, 'id' => SORT_ASC]),
+                    'pagination' => false,
+                ]);
+                return array_merge([
+                    'dataProvider' => $dataProvider,
+                ], $this->getParallaxData());
+            },
         ]);
-
-        return $this->render('index', array_merge([
-            'dataProvider' => $dataProvider,
-        ], $this->getParallaxData()));
     }
 
     public function actionCategory(string $slug): string
@@ -34,36 +37,46 @@ final class DocumentsController extends BaseController
             throw new NotFoundHttpException(Yii::t('app', 'The requested page does not exist.'));
         }
 
-        $categories = new ActiveDataProvider([
-            'query' => DocumentsCategory::find()->andWhere(['parent_id' => $category->id])->orderBy(['sort' => SORT_ASC, 'id' => SORT_ASC]),
-            'pagination' => false,
+        return $this->render('category', [
+            'category' => $category,
+            'loadFragmentData' => function () use ($category): array {
+                $categories = new ActiveDataProvider([
+                    'query' => DocumentsCategory::find()->andWhere(['parent_id' => $category->id])->orderBy(['sort' => SORT_ASC, 'id' => SORT_ASC]),
+                    'pagination' => false,
+                ]);
+                $documents = new ActiveDataProvider([
+                    'query' => Documents::find()->andWhere(['category_id' => $category->id])->orderBy(['sort' => SORT_ASC, 'id' => SORT_ASC]),
+                    'pagination' => false,
+                ]);
+                $rootCategories = $this->findRootCategories();
+                return array_merge(compact('categories', 'documents', 'rootCategories'), $this->getParallaxData());
+            },
         ]);
-        $documents = new ActiveDataProvider([
-            'query' => Documents::find()->andWhere(['category_id' => $category->id])->orderBy(['sort' => SORT_ASC, 'id' => SORT_ASC]),
-            'pagination' => false,
-        ]);
-        $rootCategories = DocumentsCategory::find()
-            ->andWhere(['parent_id' => 0])
-            ->orderBy(['sort' => SORT_ASC, 'id' => SORT_ASC])
-            ->all();
-
-        return $this->render('category', array_merge(compact('category', 'categories', 'documents', 'rootCategories'), $this->getParallaxData()));
     }
 
     public function actionView(string $slug): string
     {
-        $document = Documents::find()->andWhere(['slug' => $slug])->with('attachments')->one();
+        $document = Documents::find()->andWhere(['slug' => $slug])->one();
         if ($document === null) {
             throw new NotFoundHttpException(Yii::t('app', 'The requested page does not exist.'));
         }
 
         $category = DocumentsCategory::find()->andWhere(['id' => $document->category_id])->one();
-        $rootCategories = DocumentsCategory::find()
+        return $this->render('view', [
+            'document' => $document,
+            'category' => $category,
+            'loadFragmentData' => fn (): array => array_merge([
+                'rootCategories' => $this->findRootCategories(),
+            ], $this->getParallaxData()),
+        ]);
+    }
+
+    private function findRootCategories(): array
+    {
+        return DocumentsCategory::find()
             ->andWhere(['parent_id' => 0])
             ->orderBy(['sort' => SORT_ASC, 'id' => SORT_ASC])
             ->all();
-
-        return $this->render('view', array_merge(compact('document', 'category', 'rootCategories'), $this->getParallaxData()));
     }
 
     private function getParallaxData(): array

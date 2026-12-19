@@ -6,6 +6,8 @@ use backend\modules\management\Module as ManagementModule;
 use backend\modules\content\Module as ContentModule;
 use backend\modules\seo\Module as SeoModule;
 
+$frontendCache = require __DIR__ . '/../../common/config/frontend-cache.php';
+
 $params = array_merge(
     require __DIR__ . '/../../common/config/params.php',
     require __DIR__ . '/../../common/config/params-local.php',
@@ -33,6 +35,11 @@ return [
         ],
     ],
     'components' => [
+        'frontendCache' => $frontendCache['queryCache'],
+        'frontendFragmentCache' => $frontendCache['fragmentCache'],
+        'serverCache' => [
+            'class' => 'backend\components\ServerCache',
+        ],
         'request' => [
             'csrfParam' => '_csrf-backend',
             'baseUrl' => '/admin',

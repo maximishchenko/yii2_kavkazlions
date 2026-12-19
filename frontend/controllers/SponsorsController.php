@@ -18,65 +18,78 @@ final class SponsorsController extends BaseController
 
     public function actionIndex(): string
     {
-        $searchModel = new PartnersSearch();
-        $dataProvider = $searchModel->search($this->request->queryParams);
-
         return $this->render('index', [
-            'dataProvider' => $dataProvider,
-            'parallaxImageUrl' => $this->getParallaxImageUrl('sponsorsIndexParallaxImageID'),
+            'loadFragmentData' => function (): array {
+                $searchModel = new PartnersSearch();
+                $dataProvider = $searchModel->search($this->request->queryParams);
+                return [
+                    'dataProvider' => $dataProvider,
+                    'parallaxImageUrl' => $this->getParallaxImageUrl('sponsorsIndexParallaxImageID'),
+                ];
+            },
         ]);
     }
 
     public function actionProposal(): string
     {
-        $materialID = Yii::$app->configManager->getItemValue('sponsorsProposalId');
-        $materialBottomID = Yii::$app->configManager->getItemValue('sponsorsProposalBottomId');
-        $sponsorsProposal = MaterialsBlock::widget(['id' => $materialID]);
-        $sponsorsBottomProposal = MaterialsBlock::widget(['id' => $materialBottomID]);
-        
-        $searchModel = new PartnersSearch();
-        $dataProvider = $searchModel->search($this->request->queryParams);
-        
         return $this->render('proposal', [
-            'sponsorsProposal' => $sponsorsProposal,
-            'sponsorsBottomProposal' => $sponsorsBottomProposal,
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-            'parallaxImageUrl' => $this->getParallaxImageUrl('sponsorsProposalParallaxImageID'),
+            'loadFragmentData' => function (): array {
+                $materialID = Yii::$app->configManager->getItemValue('sponsorsProposalId');
+                $materialBottomID = Yii::$app->configManager->getItemValue('sponsorsProposalBottomId');
+                $sponsorsProposal = MaterialsBlock::widget(['id' => $materialID]);
+                $sponsorsBottomProposal = MaterialsBlock::widget(['id' => $materialBottomID]);
+
+                $searchModel = new PartnersSearch();
+                $dataProvider = $searchModel->search($this->request->queryParams);
+
+                return [
+                    'sponsorsProposal' => $sponsorsProposal,
+                    'sponsorsBottomProposal' => $sponsorsBottomProposal,
+                    'searchModel' => $searchModel,
+                    'dataProvider' => $dataProvider,
+                    'parallaxImageUrl' => $this->getParallaxImageUrl('sponsorsProposalParallaxImageID'),
+                ];
+            },
         ]);
     }
 
     public function actionPartnersServices(): string
     {
-
-        $materialID = Yii::$app->configManager->getItemValue('partnersServicesTopParallaxTitleID');
-        $materialBottomID = Yii::$app->configManager->getItemValue('partnersServicesBottomParallaxTitleID');
-        $sponsorsServices = MaterialsBlock::widget(['id' => $materialID]);
-        $sponsorsBottomServices = MaterialsBlock::widget(['id' => $materialBottomID]);
-
-        $searchModel = new PartnerServicesSearch();
-        $dataProvider = $searchModel->search($this->request->queryParams);
         return $this->render('partners-services', [
-            'sponsorsServices' => $sponsorsServices,
-            'sponsorsBottomServices' => $sponsorsBottomServices,
-            'dataProvider' => $dataProvider,
-            'parallaxImageUrl' => $this->getParallaxImageUrl('partnersServicesParallaxImageID'),
+            'loadFragmentData' => function (): array {
+                $materialID = Yii::$app->configManager->getItemValue('partnersServicesTopParallaxTitleID');
+                $materialBottomID = Yii::$app->configManager->getItemValue('partnersServicesBottomParallaxTitleID');
+                $sponsorsServices = MaterialsBlock::widget(['id' => $materialID]);
+                $sponsorsBottomServices = MaterialsBlock::widget(['id' => $materialBottomID]);
+
+                $searchModel = new PartnerServicesSearch();
+                $dataProvider = $searchModel->search($this->request->queryParams);
+                return [
+                    'sponsorsServices' => $sponsorsServices,
+                    'sponsorsBottomServices' => $sponsorsBottomServices,
+                    'dataProvider' => $dataProvider,
+                    'parallaxImageUrl' => $this->getParallaxImageUrl('partnersServicesParallaxImageID'),
+                ];
+            },
         ]);
     }
 
     public function actionPartnersServicesView(string $slug): string
     {
-        $materialID = Yii::$app->configManager->getItemValue('partnersServicesTopParallaxTitleID');
-        $materialBottomID = Yii::$app->configManager->getItemValue('partnersServicesBottomParallaxTitleID');
-        $sponsorsServices = MaterialsBlock::widget(['id' => $materialID]);
-        $sponsorsBottomServices = MaterialsBlock::widget(['id' => $materialBottomID]);
-
         $model = $this->findModel($slug);
         return $this->render('partners-services-view', [
-            'sponsorsServices' => $sponsorsServices,
-            'sponsorsBottomServices' => $sponsorsBottomServices,
             'model' => $model,
-            'parallaxImageUrl' => $this->getParallaxImageUrl('partnersServicesViewParallaxImageID'),
+            'loadFragmentData' => function (): array {
+                return [
+                    'sponsorsServices' => MaterialsBlock::widget([
+                        'id' => Yii::$app->configManager->getItemValue('partnersServicesTopParallaxTitleID'),
+                    ]),
+                    'sponsorsBottomServices' => MaterialsBlock::widget([
+                        'id' => Yii::$app->configManager->getItemValue('partnersServicesBottomParallaxTitleID'),
+                    ]),
+                    'parallaxImageUrl' => $this->getParallaxImageUrl('partnersServicesViewParallaxImageID'),
+                ];
+            },
         ]);
     }
 

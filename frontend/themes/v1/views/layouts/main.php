@@ -4,6 +4,7 @@
 /** @var string $content */
 
 use frontend\models\Contacts;
+use frontend\components\FragmentCache;
 use frontend\modules\seo\components\SeoProperties\PagePropertyManager;
 use frontend\modules\seo\components\SeoScripts\SeoScriptsManager;
 use frontend\themes\v1\assets\AppAsset;
@@ -14,9 +15,8 @@ use yii\bootstrap5\Html;
 (new PagePropertyManager($this))->register();
 (new SeoScriptsManager($this))->register();
 
-
 AppAsset::register($this);
-$contacts = Contacts::find()->all();
+$contacts = null;
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -36,7 +36,10 @@ $contacts = Contacts::find()->all();
 
 <?= $this->render('includes/_loading') ?>
 
-<?= $this->render('includes/_header', ['contacts' => $contacts]) ?>
+<?php if ($this->beginCache('header', FragmentCache::options('header', __DIR__ . '/includes/_header.php', [], [Contacts::class]))): ?>
+    <?= $this->render('includes/_header', ['contacts' => $contacts ?? ($contacts = Contacts::find()->all())]) ?>
+    <?php $this->endCache(); ?>
+<?php endif; ?>
 
 <main id="content">
     <div class="container">
@@ -45,7 +48,10 @@ $contacts = Contacts::find()->all();
     </div>
 </main>
 
-<?= $this->render('includes/_footer', ['contacts' => $contacts]) ?>
+<?php if ($this->beginCache('footer', FragmentCache::options('footer', __DIR__ . '/includes/_footer.php', [], [Contacts::class, \frontend\models\Materials::class]))): ?>
+    <?= $this->render('includes/_footer', ['contacts' => $contacts ?? ($contacts = Contacts::find()->all())]) ?>
+    <?php $this->endCache(); ?>
+<?php endif; ?>
 
 <?= $this->render('includes/_floating-buttons') ?>
 

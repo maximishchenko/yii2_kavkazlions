@@ -1,5 +1,7 @@
 <?php
 
+use frontend\components\FragmentCache;
+
 use common\modules\content\enums\EventLevels;
 use frontend\assets\FancyboxAsset;
 use frontend\models\Events;
@@ -19,6 +21,8 @@ if ($imageUrl !== null) {
     $this->registerJs('Fancybox.bind("[data-fancybox=\'event\']");');
 }
 ?>
+<?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
+
 <h1 class="page-title">
     <?= Html::encode($model->name) ?>
 </h1>
@@ -79,3 +83,6 @@ if ($imageUrl !== null) {
         </article>
     </div>
 </div>
+
+<?php $this->endCache(); ?>
+<?php endif; ?>

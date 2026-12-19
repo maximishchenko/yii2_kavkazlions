@@ -1,5 +1,7 @@
 <?php
 
+use frontend\components\FragmentCache;
+
 use frontend\models\DocumentsAttach;
 use yii\helpers\Html;
 use yii\helpers\HtmlPurifier;
@@ -21,6 +23,10 @@ if ($category !== null) {
     }
 }
 $this->params['breadcrumbs'][] = $this->title;
+?>
+<?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
+<?php
+extract($loadFragmentData(), EXTR_SKIP);
 $parallaxParams = [
     'topParallaxText' => $topParallaxText,
     'bottomParallaxText' => $bottomParallaxText,
@@ -28,6 +34,7 @@ $parallaxParams = [
     'bottomParallaxImageUrl' => $bottomParallaxImageUrl,
 ];
 ?>
+
 <h1 class="page-title"><?= Html::encode($document->name) ?></h1>
 
 <?= $this->render('_parallax', ['position' => 'top'] + $parallaxParams) ?>
@@ -80,3 +87,6 @@ $parallaxParams = [
 </div>
 
 <?= $this->render('_parallax', ['position' => 'bottom'] + $parallaxParams) ?>
+
+<?php $this->endCache(); ?>
+<?php endif; ?>

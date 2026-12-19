@@ -1,10 +1,11 @@
 <?php
 
 use yii\caching\DummyCache;
-use yii\caching\FileCache;
 use yii\i18n\PhpMessageSource;
 use yii\log\FileTarget;
 use frontend\modules\seo\Module as SeoModule;
+
+$frontendCache = require __DIR__ . '/../../common/config/frontend-cache.php';
 
 $params = array_merge(
     require __DIR__ . '/../../common/config/params.php',
@@ -29,7 +30,7 @@ return [
     // 'on beforeRequest' => function () {
     //     if (Yii::$app->configManager->getItemValue('isWebSiteOffline') == true) {
     //         Yii::$app->catchAll = [
-    //           'site/offline', 
+    //           'site/offline',
     //           'name' => "Обслуживание",
     //           'message' => "Производится обслуживание сайта"
     //         ];
@@ -51,9 +52,8 @@ return [
         'session' => [
             'name' => 'advanced-frontend',
         ],
-        'cache' => [
-            'class' => YII_ENV_PROD ? FileCache::class : DummyCache::class,
-        ],
+        'cache' => YII_ENV_PROD ? $frontendCache['queryCache'] : ['class' => DummyCache::class],
+        'fragmentCache' => $frontendCache['fragmentCache'],
         'assetManager' => [
             'bundles' => YII_ENV_PROD ? require(__DIR__.'/assets-prod.php') : [],
             'linkAssets' => true,
@@ -88,7 +88,7 @@ return [
                 ],
                 'on missingTranslation' => ['common\components\TranslationEventHandler', 'handleMissingTranslation']
             ],
-        ], 
+        ],
         'log' => [
             'traceLevel' => YII_DEBUG ? 3 : 0,
             'targets' => [

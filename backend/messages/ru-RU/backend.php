@@ -2,6 +2,10 @@
 
 
 return [
+    'Clear server cache' => 'Очистить серверный кэш',
+    'Clear query and fragment caches' => 'Очистить кэш запросов и HTML-фрагментов',
+    'Server cache cleared.' => 'Серверный кэш запросов и HTML-фрагментов очищен.',
+    'Could not clear all server caches. See application logs.' => 'Не удалось полностью очистить серверный кэш. Подробности в журнале приложения.',
     'Login' => 'Авторизация',
     'Username' => 'Имя пользователя',
     'Password' => 'Пароль',

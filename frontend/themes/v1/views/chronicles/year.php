@@ -1,5 +1,7 @@
 <?php
 
+use frontend\components\FragmentCache;
+
 /** @var yii\web\View $this */
 /** @var frontend\models\ChroniclesCategory $category */
 /** @var frontend\models\ChroniclesCategory[] $categories */
@@ -14,6 +16,9 @@ $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Chronicles'), 'url' 
 $this->params['breadcrumbs'][] = ['label' => $category->name, 'url' => ['/chronicles/view', 'slug' => $category->slug]];
 $this->params['breadcrumbs'][] = (string) $year;
 ?>
+<?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
+<?php extract($loadFragmentData(), EXTR_SKIP); ?>
+
 <div class="chronicles-year-head">
     <h1 class="page-title">
         <?= Yii::t('app', 'Archive {year}', ['year' => $year]) ?>
@@ -30,3 +35,6 @@ $this->params['breadcrumbs'][] = (string) $year;
     'emptyText' => '',
 ]) ?>
 <?= LinkPager::widget(['pagination' => $dataProvider->getPagination()]) ?>
+
+<?php $this->endCache(); ?>
+<?php endif; ?>

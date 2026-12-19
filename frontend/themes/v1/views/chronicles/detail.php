@@ -1,5 +1,7 @@
 <?php
 
+use frontend\components\FragmentCache;
+
 /** @var yii\web\View $this */
 /** @var frontend\models\ChroniclesCategory $category */
 /** @var frontend\models\Chronicles $model */
@@ -19,6 +21,9 @@ $this->params['breadcrumbs'][] = ['label' => $category->name, 'url' => ['/chroni
 $this->params['breadcrumbs'][] = ['label' => date('Y', (int) $model->published_at), 'url' => ['/chronicles/year', 'slug' => $category->slug, 'year' => date('Y', (int) $model->published_at)]];
 $this->params['breadcrumbs'][] = $model->name;
 ?>
+<?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
+<?php extract($loadFragmentData(), EXTR_SKIP); ?>
+
 <div class="layout" data-animate>
     <div class="content">
         <div class="chronicle-detail">
@@ -111,4 +116,7 @@ $this->params['breadcrumbs'][] = $model->name;
             <button type="button" class="benefits-btn benefits-next" aria-label="Вперёд">›</button>
         </div>
     </section>
+<?php endif; ?>
+
+<?php $this->endCache(); ?>
 <?php endif; ?>

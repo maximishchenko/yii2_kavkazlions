@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace frontend\widgets;
 
 use backend\modules\content\models\Materials;
+use frontend\components\FragmentCache;
 use yii\base\Widget;
 use yii\helpers\HtmlPurifier;
 
@@ -30,7 +31,14 @@ final class MaterialsBlock extends Widget
             ? ['slug' => $this->slug]
             : ['id' => $this->id];
 
-        $material = Materials::findOne([$cond]);
+        return FragmentCache::remember('materials', __FILE__, function () use ($cond): string {
+            return $this->renderMaterial($cond);
+        }, $cond, [Materials::class]);
+    }
+
+    private function renderMaterial(array $cond): string
+    {
+        $material = Materials::findOne($cond);
         if (!$material) {
             return '';
         }

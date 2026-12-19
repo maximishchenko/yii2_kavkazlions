@@ -1,5 +1,7 @@
 <?php
 
+use frontend\components\FragmentCache;
+
 use common\modules\content\enums\EventLevels;
 use frontend\models\Events;
 use yii\helpers\Html;
@@ -8,7 +10,12 @@ use yii\helpers\Html;
 
 $this->title = Yii::t('app', 'Calendar Title');
 $this->params['breadcrumbs'][] = $this->title;
-
+?>
+<?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
+<?php
+extract($loadFragmentData(), EXTR_SKIP);
+?>
+<?php
 /** @var Events[] $models */
 $models = $dataProvider->getModels();
 
@@ -18,6 +25,7 @@ foreach ($models as $model) {
     $eventsByYear[$year][] = $model;
 }
 ?>
+
 <h1 class="page-title">
     <?= $this->title ?>
 </h1>
@@ -79,3 +87,6 @@ foreach ($models as $model) {
         <?= $this->render('_map', ['models' => $models]) ?>
     </div>
 </div>
+
+<?php $this->endCache(); ?>
+<?php endif; ?>

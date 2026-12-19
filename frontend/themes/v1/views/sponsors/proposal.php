@@ -1,5 +1,7 @@
 <?php
 
+use frontend\components\FragmentCache;
+
 use yii\helpers\Html;
 
 /** @var yii\web\View $this */
@@ -7,14 +9,18 @@ use yii\helpers\Html;
 /** @var mixed $sponsorsBottomProposal */
 /** @var string|null $parallaxImageUrl */
 
-$parallaxImageStyle = $parallaxImageUrl
-    ? ' style="background-image: url(\'' . Html::encode($parallaxImageUrl) . '\')"'
-    : '';
-
 $this->title = Yii::t('app', 'Sponsors Proposal Title');
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Sponsors'), 'url' => ['/sponsors']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
+<?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
+<?php
+extract($loadFragmentData(), EXTR_SKIP);
+$parallaxImageStyle = $parallaxImageUrl
+    ? ' style="background-image: url(\'' . Html::encode($parallaxImageUrl) . '\')"'
+    : '';
+?>
+
 <h1 class="page-title">
     <?= $this->title ?>
 </h1>
@@ -47,3 +53,6 @@ $this->params['breadcrumbs'][] = $this->title;
         </h2>
     </div>
 </section>
+
+<?php $this->endCache(); ?>
+<?php endif; ?>

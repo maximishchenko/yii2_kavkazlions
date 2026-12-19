@@ -14,14 +14,17 @@ final class CalendarController extends BaseController
 {
     public function actionIndex(): string
     {
-        $dataProvider = new ActiveDataProvider([
-            'query' => Events::find()->orderBy(['date_start' => SORT_DESC]),
-            'pagination' => false,
-            'sort' => false,
-        ]);
-
         return $this->render('index', [
-            'dataProvider' => $dataProvider,
+            'loadFragmentData' => function (): array {
+                $dataProvider = new ActiveDataProvider([
+                    'query' => Events::find()->orderBy(['date_start' => SORT_DESC]),
+                    'pagination' => false,
+                    'sort' => false,
+                ]);
+                return [
+                    'dataProvider' => $dataProvider,
+                ];
+            },
         ]);
     }
 

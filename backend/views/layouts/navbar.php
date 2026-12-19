@@ -1,6 +1,7 @@
 <?php
 
 use yii\helpers\Html;
+use yii\helpers\Url;
 
 ?>
 <!-- Navbar -->
@@ -15,6 +16,18 @@ use yii\helpers\Html;
 
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
+
+        <?php if (!Yii::$app->user->isGuest): ?>
+        <li class="nav-item">
+            <?= Html::beginForm(['/cache/flush'], 'post', ['class' => 'm-0']) ?>
+            <?= Html::hiddenInput('returnUrl', Url::current()) ?>
+            <?= Html::submitButton(
+                '<i class="fas fa-broom" aria-hidden="true"></i> ' . Html::encode(Yii::t('app', 'Clear server cache')),
+                ['class' => 'btn btn-link nav-link', 'title' => Yii::t('app', 'Clear query and fragment caches')]
+            ) ?>
+            <?= Html::endForm() ?>
+        </li>
+        <?php endif; ?>
 
         <li class="nav-item">
             <?= Html::a('<i class="fas fa-sign-out-alt"></i>', ['/site/logout'], ['data-method' => 'post', 'class' => 'nav-link']) ?>

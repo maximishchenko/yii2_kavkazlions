@@ -1,5 +1,7 @@
 <?php
 
+use frontend\components\FragmentCache;
+
 use frontend\assets\FancyboxAsset;
 use frontend\assets\SwiperAsset;
 use frontend\models\PartnerServices;
@@ -11,10 +13,6 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var PartnerServices $model */
 /** @var string|null $parallaxImageUrl */
-
-$parallaxImageStyle = $parallaxImageUrl
-    ? ' style="background-image: url(\'' . Html::encode($parallaxImageUrl) . '\')"'
-    : '';
 
 FancyboxAsset::register($this);
 SwiperAsset::register($this);
@@ -37,9 +35,16 @@ $this->title = Yii::t('app', 'Sponsors Partner Service Title {service}', ['servi
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Sponsors'), 'url' => ['/sponsors']];
 $this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Sponsors Partners Services'), 'url' => ['/sponsors/partners-services']];
 $this->params['breadcrumbs'][] = $this->title;
-
+?>
+<?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
+<?php
+extract($loadFragmentData(), EXTR_SKIP);
+$parallaxImageStyle = $parallaxImageUrl
+    ? ' style="background-image: url(\'' . Html::encode($parallaxImageUrl) . '\')"'
+    : '';
 $images = $model->partnerServicesImages;
 ?>
+
 <h1 class="page-title">
     <?= Html::encode($this->title) ?>
 </h1>
@@ -102,3 +107,5 @@ $images = $model->partnerServicesImages;
         </h2>
     </div>
 </section>
+<?php $this->endCache(); ?>
+<?php endif; ?>

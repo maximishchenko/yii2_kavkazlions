@@ -15,22 +15,26 @@ final class HistoryController extends BaseController
 
     public function actionIndex(): string
     {
-        $historyTopParallaxTextID = Yii::$app->configManager->getItemValue('historyTopParallaxTitleID');
-        $historyBottomParallaxTextID = Yii::$app->configManager->getItemValue('historyBottomParallaxTitleID');
-        $historyParallaxImageID = Yii::$app->configManager->getItemValue('historyParallaxImageID');
-        $historyTopParallaxText = MaterialsBlock::widget(['id' => $historyTopParallaxTextID]);
-        $historyBottomParallaxText = MaterialsBlock::widget(['id' => $historyBottomParallaxTextID]);
-        $parallaxImage = is_numeric($historyParallaxImageID) && (int) $historyParallaxImageID > 0
-            ? MaterialsImages::find()->where(['id' => (int) $historyParallaxImageID])->one()
-            : null;
-
-        $searchModel = new HistorySearch();
-        $dataProvider = $searchModel->search($this->request->queryParams);
         return $this->render('index', [
-            'dataProvider' => $dataProvider,
-            'historyTopParallaxText' => $historyTopParallaxText,
-            'historyBottomParallaxText' => $historyBottomParallaxText,
-            'parallaxImageUrl' => $parallaxImage?->getImageUrl(),
+            'loadFragmentData' => function (): array {
+                $historyTopParallaxTextID = Yii::$app->configManager->getItemValue('historyTopParallaxTitleID');
+                $historyBottomParallaxTextID = Yii::$app->configManager->getItemValue('historyBottomParallaxTitleID');
+                $historyParallaxImageID = Yii::$app->configManager->getItemValue('historyParallaxImageID');
+                $historyTopParallaxText = MaterialsBlock::widget(['id' => $historyTopParallaxTextID]);
+                $historyBottomParallaxText = MaterialsBlock::widget(['id' => $historyBottomParallaxTextID]);
+                $parallaxImage = is_numeric($historyParallaxImageID) && (int) $historyParallaxImageID > 0
+                    ? MaterialsImages::find()->where(['id' => (int) $historyParallaxImageID])->one()
+                    : null;
+
+                $searchModel = new HistorySearch();
+                $dataProvider = $searchModel->search($this->request->queryParams);
+                return [
+                    'dataProvider' => $dataProvider,
+                    'historyTopParallaxText' => $historyTopParallaxText,
+                    'historyBottomParallaxText' => $historyBottomParallaxText,
+                    'parallaxImageUrl' => $parallaxImage?->getImageUrl(),
+                ];
+            },
         ]);
     }
 }

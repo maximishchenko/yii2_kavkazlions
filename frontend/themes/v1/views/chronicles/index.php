@@ -1,5 +1,7 @@
 <?php
 
+use frontend\components\FragmentCache;
+
 /** @var yii\web\View $this */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 /** @var string|null $topParallaxText */
@@ -11,6 +13,10 @@ use yii\widgets\ListView;
 
 $this->title = Yii::t('app', 'Chronicles Title');
 $this->params['breadcrumbs'][] = $this->title;
+?>
+<?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
+<?php
+extract($loadFragmentData(), EXTR_SKIP);
 $parallaxParams = [
     'topParallaxText' => $topParallaxText,
     'bottomParallaxText' => $bottomParallaxText,
@@ -18,6 +24,7 @@ $parallaxParams = [
     'bottomParallaxImageUrl' => $bottomParallaxImageUrl,
 ];
 ?>
+
 <h1 class="page-title">
     <?= $this->title ?>
 </h1>
@@ -41,3 +48,6 @@ $parallaxParams = [
 ]) ?>
 
 <?= $this->render('_index_parallax', ['position' => 'bottom'] + $parallaxParams) ?>
+
+<?php $this->endCache(); ?>
+<?php endif; ?>

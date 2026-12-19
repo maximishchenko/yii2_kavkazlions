@@ -1,5 +1,7 @@
 <?php
 
+use frontend\components\FragmentCache;
+
 /** @var yii\web\View $this */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 /** @var string | null $historyTopParallaxText */
@@ -15,11 +17,15 @@ $this->registerJs('Fancybox.bind("[data-fancybox]");', \yii\web\View::POS_END);
 
 $this->title = Yii::t('app', 'History Title');
 $this->params['breadcrumbs'][] = $this->title;
-
+?>
+<?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
+<?php
+extract($loadFragmentData(), EXTR_SKIP);
 $parallaxImageStyle = $parallaxImageUrl
     ? ' style="background-image: url(\'' . Html::encode($parallaxImageUrl) . '\')"'
     : '';
 ?>
+
 <h1 class="page-title">
     <?= $this->title ?>
 </h1>
@@ -67,3 +73,6 @@ $parallaxImageStyle = $parallaxImageUrl
         </h2>
     </div>
 </section>
+
+<?php $this->endCache(); ?>
+<?php endif; ?>
