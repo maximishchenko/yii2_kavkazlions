@@ -3,7 +3,7 @@
 use common\modules\content\enums\MediaType;
 use common\modules\content\enums\UrlTargets;
 use frontend\models\Slider;
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 use yii\helpers\HtmlPurifier;
 ?>
 <?php if ($sliders): ?>
@@ -28,7 +28,8 @@ use yii\helpers\HtmlPurifier;
                         : Html::img($mediaUrl, [
                             'class' => 'slide-img',
                             'alt' => '',
-                            'loading' => $n === 0 ? null : 'lazy',
+                            'loading' => $n === 0 ? 'eager' : 'lazy',
+                            'fetchpriority' => $n === 0 ? 'high' : null,
                             'decoding' => 'async',
                         ]);
 

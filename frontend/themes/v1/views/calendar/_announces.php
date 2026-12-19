@@ -1,7 +1,7 @@
 <?php
 
 use frontend\models\Events;
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 
 /** @var yii\web\View $this */
 /** @var Events[] $models */
@@ -48,7 +48,7 @@ $renderEvent = static function (Events $model): void {
     ?>
     <div class="events-announce-item">
         <?php if (!empty($model->image)): ?>
-            <img class="events-announce-img" src="/<?= Events::UPLOAD_PATH . Html::encode($model->image) ?>" alt="" loading="lazy">
+            <?= Html::img('/' . Events::UPLOAD_PATH . $model->image, ['class' => 'events-announce-img', 'alt' => '']) ?>
         <?php endif; ?>
         <?php if (!empty($model->slug)): ?>
             <span class="events-announce-name">

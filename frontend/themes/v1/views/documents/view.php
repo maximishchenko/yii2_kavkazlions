@@ -3,7 +3,7 @@
 use frontend\components\FragmentCache;
 
 use frontend\models\DocumentsAttach;
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 use yii\helpers\HtmlPurifier;
 
 /** @var yii\web\View $this */
@@ -42,7 +42,7 @@ $parallaxParams = [
 <div class="layout">
 <div class="content">
 <?php if ($document->description): ?>
-    <div class="prose" data-animate><?= HtmlPurifier::process(Html::decode($document->description), static function ($config) {
+    <div class="prose" data-animate><?= Html::optimizeImages(HtmlPurifier::process(Html::decode($document->description), static function ($config) {
         $definition = $config->getHTMLDefinition(true);
         $definition->addElement('video', 'Inline', 'Flow', 'Common', [
             'src' => 'URI',
@@ -56,7 +56,7 @@ $parallaxParams = [
             'src' => 'URI',
             'type' => 'Text',
         ]);
-    }) ?></div>
+    })) ?></div>
 <?php endif; ?>
 <?php if ($document->attachments): ?>
     <h2 class="section-title"><?= Html::encode(Yii::t('app', 'Attachments')) ?></h2>
@@ -73,7 +73,7 @@ $parallaxParams = [
                     <div>
                         <?= Html::encode($attachment->name) ?>
                         <?php if ($attachment->description): ?>
-                            <div class="prose"><?= HtmlPurifier::process(Html::decode($attachment->description), ['HTML.ForbiddenElements' => ['a']]) ?></div>
+                            <div class="prose"><?= Html::optimizeImages(HtmlPurifier::process(Html::decode($attachment->description), ['HTML.ForbiddenElements' => ['a']])) ?></div>
                         <?php endif; ?>
                     </div>
                     <?= Html::endTag('a') ?>

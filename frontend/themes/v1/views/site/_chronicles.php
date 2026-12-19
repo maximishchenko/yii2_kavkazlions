@@ -1,6 +1,6 @@
 <?php
 
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 ?>
     <?php if ($categories): ?>
         <section class="chronicles-main-section">

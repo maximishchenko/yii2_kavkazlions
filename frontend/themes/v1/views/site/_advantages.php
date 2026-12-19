@@ -1,6 +1,6 @@
 <?php
 
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 ?>
     <?php if ($advantages): ?>
         <section class="home-benefits" aria-labelledby="benefits-title" data-animate>

@@ -10,7 +10,7 @@ use frontend\components\FragmentCache;
 
 use frontend\assets\FancyboxAsset;
 use frontend\models\ChroniclesMedia;
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 
 FancyboxAsset::register($this);
 $this->registerJs('Fancybox.bind("[data-fancybox]");', \yii\web\View::POS_END);
@@ -22,17 +22,7 @@ $this->params['breadcrumbs'][] = ['label' => date('Y', (int) $model->published_a
 $this->params['breadcrumbs'][] = $model->name;
 ?>
 <?php if ($this->beginCache('content/' . Yii::$app->controller->route, FragmentCache::pageOptions(__FILE__))): ?>
-<?php
-extract($loadFragmentData(), EXTR_SKIP);
-
-// Read local image headers only when rendering an uncached fragment.
-$imageDimensions = static function (string $url): array {
-    $path = Yii::getAlias('@frontend/web') . $url;
-    $size = is_file($path) ? @getimagesize($path) : false;
-
-    return $size ? ['width' => $size[0], 'height' => $size[1]] : [];
-};
-?>
+<?php extract($loadFragmentData(), EXTR_SKIP); ?>
 
 <div class="layout" data-animate>
     <div class="content">
@@ -45,11 +35,11 @@ $imageDimensions = static function (string $url): array {
                         <?php if ($webpUrl = $model->getImageWebpUrl()): ?>
                             <source srcset="<?= Html::encode($webpUrl) ?>" type="image/webp">
                         <?php endif; ?>
-                        <?= Html::img($imageUrl, array_merge($imageDimensions($imageUrl), [
+                        <?= Html::img($imageUrl, [
                             'alt' => $model->name,
                             'loading' => 'eager',
                             'fetchpriority' => 'high',
-                        ])) ?>
+                        ]) ?>
                     </picture>
                 </a>
             </div>
@@ -61,7 +51,7 @@ $imageDimensions = static function (string $url): array {
             <?= Html::encode($model->name) ?>
         </h1>
         <div class="prose">
-            <?= Html::decode($model->description) ?>
+            <?= Html::optimizeImages(Html::decode($model->description)) ?>
         </div>
     </div>
 </div>
@@ -82,11 +72,11 @@ $imageDimensions = static function (string $url): array {
                 ]) ?>
             <?php else: ?>
                 <a href="<?= Html::encode($media->getMediaUrl()) ?>" data-fancybox="chronicle-media" data-caption="<?= Html::encode($model->name) ?>" class="chronicle-gallery__link">
-                    <?= Html::img($media->getMediaUrl(), array_merge($imageDimensions($media->getMediaUrl()), [
+                    <?= Html::img($media->getMediaUrl(), [
                         'class' => 'chronicle-gallery__item',
                         'alt' => $model->name,
                         'loading' => 'lazy',
-                    ])) ?>
+                    ]) ?>
                 </a>
             <?php endif; ?>
         <?php endforeach; ?>
@@ -111,7 +101,7 @@ $imageDimensions = static function (string $url): array {
                             $image .= Html::tag('source', '', ['srcset' => $webpUrl, 'type' => 'image/webp']);
                         }
 
-                        $image .= Html::img($imageUrl, array_merge($imageDimensions($imageUrl), ['alt' => $item->name, 'loading' => 'lazy']));
+                        $image .= Html::img($imageUrl, ['alt' => $item->name, 'loading' => 'lazy']);
 
                         $imageContent = Html::tag('picture', $image);
                     }

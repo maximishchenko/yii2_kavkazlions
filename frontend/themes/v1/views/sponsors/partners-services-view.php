@@ -6,7 +6,7 @@ use frontend\assets\FancyboxAsset;
 use frontend\assets\SwiperAsset;
 use frontend\models\PartnerServices;
 use frontend\models\PartnerServicesImages;
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 /** @var mixed $sponsorsServices */
 /** @var mixed $sponsorsBottomServices */
 
@@ -89,7 +89,7 @@ $images = $model->partnerServicesImages;
             <div class="leader-profile__info">
                 <?php if ($model->description): ?>
                     <div class="prose">
-                        <?= Html::decode($model->description) ?>
+                        <?= Html::optimizeImages(Html::decode($model->description)) ?>
                     </div>
                 <?php endif; ?>
             </div>

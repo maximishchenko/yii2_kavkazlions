@@ -3,7 +3,7 @@
 /** @var string[] $imageUrls */
 /** @var string $alt */
 
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 ?>
 <?php foreach ($imageUrls as $index => $url): ?>
     <?= Html::img($url, [

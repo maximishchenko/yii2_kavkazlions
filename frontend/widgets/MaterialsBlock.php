@@ -6,6 +6,7 @@ namespace frontend\widgets;
 
 use backend\modules\content\models\Materials;
 use frontend\components\FragmentCache;
+use frontend\components\ImageHtml;
 use yii\base\Widget;
 use yii\helpers\HtmlPurifier;
 
@@ -43,10 +44,10 @@ final class MaterialsBlock extends Widget
             return '';
         }
 
-        return HtmlPurifier::process($material->text, function ($config) {
+        return ImageHtml::optimizeImages(HtmlPurifier::process($material->text, function ($config) {
             $definition = $config->getHTMLDefinition(true);
             $definition->addAttribute('a', 'data-fancybox', 'Text');
             $definition->addAttribute('a', 'data-caption', 'Text');
-        });
+        }));
     }
 }

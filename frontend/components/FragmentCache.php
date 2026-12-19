@@ -56,6 +56,7 @@ final class FragmentCache
                 Yii::getAlias('@frontend/messages'),
                 Yii::getAlias('@frontend/runtime/app_config.php'),
                 __FILE__,
+                __DIR__ . '/ImageHtml.php',
             ]]),
         ];
         if ($fragment['invalidateOnDataChange'] ?? $settings['invalidateOnDataChange']) {

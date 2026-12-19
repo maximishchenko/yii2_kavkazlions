@@ -4,7 +4,7 @@ use frontend\components\FragmentCache;
 
 /** @var yii\web\View $this */
 
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 use yii\helpers\Url;
 use frontend\assets\FancyboxAsset;
 
@@ -35,7 +35,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php endif; ?>
                     <?= Html::img($imageUrl, [
                         'alt' => $model->name,
-                        'loading' => 'lazy',
+                        'loading' => 'eager',
+                        'fetchpriority' => 'high',
                     ]) ?>
                 </picture>
             </a>
@@ -54,7 +55,7 @@ $this->params['breadcrumbs'][] = $this->title;
         </p>
         <?php if ($model->description): ?>
             <div class="prose">
-                <?= Html::decode($model->description) ?>
+                <?= Html::optimizeImages(Html::decode($model->description)) ?>
             </div>
         <?php endif; ?>
     </div>

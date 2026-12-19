@@ -2,7 +2,7 @@
 
 /** @var frontend\models\History $model */
 
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 
 ?>
 <?php if ($imageUrl = $model->getImageUrl()): ?>
@@ -20,7 +20,7 @@ use yii\helpers\Html;
                 <?php endif; ?>
                 <?= Html::img($imageUrl, [
                     'alt' => $model->title ?: $model->name,
-                    'loading' => 'lazy',
+                    'loading' => ($index ?? 0) === 0 ? 'eager' : 'lazy',
                 ]) ?>
             </picture>
         </a>
@@ -30,5 +30,5 @@ use yii\helpers\Html;
     <?php if ($model->title): ?>
         <h2 class="history-item__title"><?= Html::encode($model->title) ?></h2>
     <?php endif; ?>
-    <?= Html::decode($model->description) ?>
+    <?= Html::optimizeImages(Html::decode($model->description)) ?>
 </div>

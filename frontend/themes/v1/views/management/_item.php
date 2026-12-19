@@ -1,6 +1,6 @@
 <?php
 
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 use yii\helpers\Url;
 
 /** @var yii\web\View $this */
@@ -17,7 +17,7 @@ use yii\helpers\Url;
                 'alt' => $model->name,
                 'width' => 120,
                 'height' => 120,
-                'loading' => 'lazy',
+                'loading' => ($index ?? 0) < 2 ? 'eager' : 'lazy',
             ]) ?>
         </picture>
     <?php else: ?>

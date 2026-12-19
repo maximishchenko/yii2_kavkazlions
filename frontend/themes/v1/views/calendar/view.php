@@ -5,7 +5,7 @@ use frontend\components\FragmentCache;
 use common\modules\content\enums\EventLevels;
 use frontend\assets\FancyboxAsset;
 use frontend\models\Events;
-use yii\helpers\Html;
+use frontend\components\ImageHtml as Html;
 
 /** @var Events $model */
 
@@ -33,7 +33,7 @@ if ($imageUrl !== null) {
             <div class="event-detail-grid">
                 <?php if ($imageUrl !== null): ?>
                     <a class="event-detail-img-link" href="<?= Html::encode($imageUrl) ?>" data-fancybox="event" data-caption="<?= Html::encode($model->name) ?>">
-                        <img class="event-detail-img" src="<?= Html::encode($imageUrl) ?>" alt="<?= Html::encode($model->name) ?>">
+                        <?= Html::img($imageUrl, ['class' => 'event-detail-img', 'alt' => $model->name, 'loading' => 'eager', 'fetchpriority' => 'high']) ?>
                     </a>
                 <?php endif; ?>
 
@@ -76,7 +76,7 @@ if ($imageUrl !== null) {
 
                 <?php if (!empty($model->description)): ?>
                     <div class="event-detail-description prose">
-                        <?= $model->description ?>
+                        <?= Html::optimizeImages($model->description) ?>
                     </div>
                 <?php endif; ?>
             </div>
