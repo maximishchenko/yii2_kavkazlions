@@ -16,7 +16,7 @@ use yii\helpers\Url;
             </span>
         </a>
         <button class="burger" type="button" aria-controls="nav" aria-expanded="false">
-            ☰ <?= Yii::t('app', 'Menu') ?>
+            <span class="burger-icon" aria-hidden="true">☰</span> <?= Yii::t('app', 'Menu') ?>
         </button>
         <nav class="nav" id="nav" aria-label="Главное меню">
             <ul>

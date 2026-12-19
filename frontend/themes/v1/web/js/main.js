@@ -32,6 +32,7 @@
   var nav = document.getElementById('nav');
   var menuHeader = document.querySelector('.header');
   if (burger && nav) {
+    var burgerIcon = burger.querySelector('.burger-icon');
     var updateNavTop = function () {
       if (!menuHeader) return;
       menuHeader.style.setProperty('--nav-top', Math.ceil(menuHeader.getBoundingClientRect().height) + 'px');
@@ -39,6 +40,7 @@
     burger.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       burger.setAttribute('aria-expanded', open);
+      if (burgerIcon) burgerIcon.textContent = open ? '×' : '☰';
       if (open) updateNavTop();
     });
     window.addEventListener('resize', function () {
