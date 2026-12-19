@@ -5,6 +5,7 @@ namespace console\controllers;
 use Yii;
 use yii\console\Controller;
 use yii2tech\crontab\CronTab;
+use yii\console\ExitCode;
 
 class CronController extends Controller
 {
@@ -18,14 +19,14 @@ class CronController extends Controller
             [
                 'line' => '0 22 * * * cd ' . Yii::getAlias('@app') . '/.. && php yii events/geocode',
             ],
-            [
-                'line' => '0 23 * * * cd ' . Yii::getAlias('@app') . '/.. && php8.3 yii video/convert',
-            ],
+            // [
+            //     'line' => '0 23 * * * cd ' . Yii::getAlias('@app') . '/.. && php8.3 yii video/convert',
+            // ],
         ]);
         $cronTab->apply();
 
         $this->stdout("Crontab applied.\n");
 
-        return self::EXIT_CODE_NORMAL;
+        return ExitCode::OK;
     }
 }
