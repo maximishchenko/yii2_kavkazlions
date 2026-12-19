@@ -6,6 +6,7 @@ namespace backend\tests\unit\traits;
 
 use backend\traits\FileTrait;
 use PHPUnit\Framework\TestCase;
+use Yii;
 use yii\base\Model;
 use yii\web\UploadedFile;
 
@@ -14,13 +15,22 @@ final class FileTraitTest extends TestCase
     private string $uploadPath = 'uploads/test-file-trait/';
     private string $testDir;
     private string $previousCwd;
+    private ?\yii\base\Application $previousApp;
     /** @var string[] */
     private array $tempFiles = [];
 
     protected function setUp(): void
     {
-        $this->previousCwd = (string) getcwd();
+        $this->previousApp = Yii::$app;
         $projectRoot = str_replace('\\', '/', dirname(__DIR__, 4));
+        if (Yii::$app === null) {
+            new \yii\console\Application([
+                'id' => 'file-trait-test',
+                'basePath' => $projectRoot . '/backend',
+                'params' => require $projectRoot . '/common/config/params.php',
+            ]);
+        }
+        $this->previousCwd = (string) getcwd();
         chdir($projectRoot . '/backend/web');
         $this->testDir = $projectRoot . '/frontend/web/' . $this->uploadPath;
         if (!is_dir($this->testDir)) {
@@ -30,6 +40,7 @@ final class FileTraitTest extends TestCase
 
     protected function tearDown(): void
     {
+        Yii::$app = $this->previousApp;
         chdir($this->previousCwd);
         foreach (array_merge(glob($this->testDir . '*') ?: [], $this->tempFiles) as $file) {
             if (is_file($file)) {
@@ -120,15 +131,30 @@ final class FileTraitTest extends TestCase
         self::assertLessThan($losslessSize, filesize($storedPath));
     }
 
-    public function testNonImageFileIsSavedWithoutConversion(): void
+    public function testVideoIsSavedAsOriginalForDeferredConversion(): void
     {
         $source = $this->createTempFile('mp4');
-        file_put_contents($source, 'fake-video-content');
+        $this->generateVideo($source);
 
         $model = $this->createModel('clip.mp4', $source, 'video/mp4');
         $model->uploadFile('imageFile', 'image', $this->uploadPath);
 
         self::assertStringEndsWith('.mp4', $model->image);
+        $storedPath = $this->testDir . $model->image;
+        self::assertFileExists($storedPath);
+        self::assertCount(1, glob($this->testDir . '*'));
+        self::assertSame('video/mp4', mime_content_type($storedPath));
+    }
+
+    public function testDocumentFileIsSavedWithoutVideoConversion(): void
+    {
+        $source = $this->createTempFile('pdf');
+        file_put_contents($source, '%PDF-1.4 fake document');
+
+        $model = $this->createModel('doc.pdf', $source, 'application/pdf');
+        $model->uploadFile('imageFile', 'image', $this->uploadPath);
+
+        self::assertStringEndsWith('.pdf', $model->image);
         self::assertFileExists($this->testDir . $model->image);
     }
 
@@ -190,5 +216,24 @@ final class FileTraitTest extends TestCase
         $this->tempFiles[] = $path;
 
         return $path;
+    }
+
+    private function generateVideo(string $path): void
+    {
+        if (!function_exists('exec')) {
+            self::markTestSkipped('PHP exec() is unavailable.');
+        }
+
+        $command = sprintf(
+            'ffmpeg -y -hide_banner -loglevel error -f lavfi -i testsrc=duration=1:size=320x240:rate=24 ' .
+            '-f lavfi -i sine=frequency=440:duration=1 -c:v libx264 -pix_fmt yuv420p -c:a aac %s 2>&1',
+            escapeshellarg($path)
+        );
+        $output = [];
+        $exitCode = 1;
+        exec($command, $output, $exitCode);
+        if ($exitCode !== 0) {
+            self::markTestSkipped('FFmpeg is unavailable: ' . implode("\n", $output));
+        }
     }
 }

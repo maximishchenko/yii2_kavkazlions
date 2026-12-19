@@ -7,6 +7,7 @@ return [
         'adminEmail' => 'admin@example.com',
         'geonamesUsername' => '',
         'user.passwordResetTokenExpire' => 3600,
+        'ffmpegPath' => 'ffmpeg',
     ],
     'components' => [
         'db' => ['class' => yii\db\Connection::class],

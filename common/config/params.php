@@ -9,4 +9,5 @@ return [
     'user.passwordMinLength' => 8,
     'bsVersion' => '5.x',
     'geonamesUsername' => getenv('GEONAMES_USERNAME') ?: '',
+    'ffmpegPath' => getenv('FFMPEG_PATH') ?: 'ffmpeg',
 ];
