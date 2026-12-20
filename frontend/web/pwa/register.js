@@ -4,9 +4,12 @@
 
     var installEvent = null;
     var installedThisSession = false;
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem('pwa-install-dismissed') === '1'; } catch (error) {}
     var container = document.getElementById('pwa-install');
     var button = document.getElementById('pwa-install-button');
     var help = document.getElementById('pwa-install-help');
+    var closeButton = document.getElementById('pwa-install-close');
     var standalone = window.matchMedia('(display-mode: standalone)');
     var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -18,7 +21,7 @@
 
     function updateButton() {
         // Chrome may withhold the install event. Keep manual instructions available.
-        if (container) container.hidden = installed();
+        if (container) container.hidden = installed() || dismissed;
     }
 
     function showHelp(visible) {
@@ -37,8 +40,16 @@
 
     window.addEventListener('beforeinstallprompt', function (event) {
         if (!container || !button || installed()) return;
-        event.preventDefault();
+        // Keep Chrome's automatic installation promotion enabled.
         installEvent = event;
+        // The native browser UI may consume the prompt without our button.
+        event.userChoice.then(function (choice) {
+            if (installEvent === event) installEvent = null;
+            if (choice.outcome === 'accepted') installedThisSession = true;
+            updateButton();
+        }).catch(function () {
+            if (installEvent === event) installEvent = null;
+        });
         showHelp(false);
         updateButton();
     });
@@ -50,6 +61,12 @@
         updateButton();
     });
     if (standalone.addEventListener) standalone.addEventListener('change', updateButton);
+
+    if (closeButton) closeButton.addEventListener('click', function () {
+        dismissed = true;
+        try { sessionStorage.setItem('pwa-install-dismissed', '1'); } catch (error) {}
+        updateButton();
+    });
 
     if (button) button.addEventListener('click', async function () {
         if (!installEvent) {

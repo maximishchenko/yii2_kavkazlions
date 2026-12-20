@@ -1,0 +1,26 @@
+#pwa-install[hidden], #pwa-install-help[hidden] { display: none !important; }
+.pwa-install {
+    position: fixed;
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 16px;
+    z-index: 1050;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #444;
+    border-radius: 14px;
+    background: #161616;
+    color: #f2f2f2;
+    box-shadow: 0 8px 32px #0006;
+    font: 16px/1.4 system-ui, sans-serif;
+}
+.pwa-install-summary { display: flex; align-items: center; gap: 12px; padding-right: 28px; }
+.pwa-install-summary img { flex: 0 0 48px; border-radius: 8px; }
+.pwa-install-summary strong { font-size: 18px; }
+.pwa-install-summary p { margin: 4px 0 0; font-size: 14px; }
+.pwa-install-action { display: block; width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 8px; background: #c8102e; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.pwa-install-action:disabled { opacity: .6; cursor: wait; }
+.pwa-install-close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #fff; font: 28px/1 system-ui, sans-serif; cursor: pointer; }
+.pwa-install button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.pwa-install-help { margin: 12px 0 0; font-size: 14px; }
