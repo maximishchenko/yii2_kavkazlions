@@ -11,6 +11,7 @@
     var help = document.getElementById('pwa-install-help');
     var closeButton = document.getElementById('pwa-install-close');
     var standalone = window.matchMedia('(display-mode: standalone)');
+    var mobileView = window.matchMedia('(max-width: 760px)');
     var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var android = /Android/i.test(navigator.userAgent);
@@ -21,7 +22,7 @@
 
     function updateButton() {
         // Chrome may withhold the install event. Keep manual instructions available.
-        if (container) container.hidden = installed() || dismissed;
+        if (container) container.hidden = !mobileView.matches || installed() || dismissed;
     }
 
     function showHelp(visible) {
@@ -40,7 +41,8 @@
 
     window.addEventListener('beforeinstallprompt', function (event) {
         if (!container || !button || installed()) return;
-        // Keep Chrome's automatic installation promotion enabled.
+        // Allow browser promotion only in the site's mobile layout.
+        if (!mobileView.matches) event.preventDefault();
         installEvent = event;
         // The native browser UI may consume the prompt without our button.
         event.userChoice.then(function (choice) {
@@ -61,6 +63,7 @@
         updateButton();
     });
     if (standalone.addEventListener) standalone.addEventListener('change', updateButton);
+    if (mobileView.addEventListener) mobileView.addEventListener('change', updateButton);
 
     if (closeButton) closeButton.addEventListener('click', function () {
         dismissed = true;
@@ -69,6 +72,7 @@
     });
 
     if (button) button.addEventListener('click', async function () {
+        if (!mobileView.matches || installed() || dismissed) return;
         if (!installEvent) {
             if (help) showHelp(help.hidden);
             return;
