@@ -16,6 +16,11 @@ use yii\bootstrap5\Html;
 (new SeoScriptsManager($this))->register();
 
 AppAsset::register($this);
+$this->registerLinkTag(['rel' => 'manifest', 'href' => '/manifest.webmanifest']);
+$this->registerMetaTag(['name' => 'theme-color', 'content' => '#493331']);
+$this->registerMetaTag(['name' => 'apple-mobile-web-app-capable', 'content' => 'yes']);
+$this->registerMetaTag(['name' => 'apple-mobile-web-app-title', 'content' => 'Львы Кавказа']);
+$this->registerJsFile('/pwa/register.js', ['defer' => true]);
 $contacts = null;
 ?>
 <?php $this->beginPage() ?>

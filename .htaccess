@@ -73,3 +73,13 @@ RewriteRule ^(.+[^/])$ %{REQUEST_URI}/ [L,R=301]
 <IfModule mod_deflate.c>
     AddOutputFilterByType DEFLATE image/svg+xml text/css text/javascript application/javascript application/json
 </IfModule>
+
+# PWA metadata and worker must revalidate independently of static asset caching.
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "^(sw\.js|manifest\.webmanifest|register\.js)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
