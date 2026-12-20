@@ -20,7 +20,8 @@ $this->registerLinkTag(['rel' => 'manifest', 'href' => '/manifest.webmanifest'])
 $this->registerMetaTag(['name' => 'theme-color', 'content' => '#493331']);
 $this->registerMetaTag(['name' => 'apple-mobile-web-app-capable', 'content' => 'yes']);
 $this->registerMetaTag(['name' => 'apple-mobile-web-app-title', 'content' => 'Львы Кавказа']);
-$this->registerJsFile('/pwa/register.js', ['defer' => true]);
+$this->registerJsFile('/pwa/register.js?v=2', ['defer' => true]);
+$this->registerCss('#pwa-install[hidden], #pwa-install-help[hidden] { display: none !important; } .pwa-install { padding: 20px; text-align: center; background: #161616; color: #f2f2f2; } .pwa-install p { max-width: 520px; margin: 12px auto 0; }');
 $contacts = null;
 ?>
 <?php $this->beginPage() ?>
@@ -57,6 +58,8 @@ $contacts = null;
     <?= $this->render('includes/_footer', ['contacts' => $contacts ?? ($contacts = Contacts::find()->all())]) ?>
     <?php $this->endCache(); ?>
 <?php endif; ?>
+
+<?= $this->render('includes/_pwa-install') ?>
 
 <?= $this->render('includes/_floating-buttons') ?>
 
